@@ -1,7 +1,7 @@
 import { getItemCategory, meetsRequirements, computeRunicRarity, getRarityAcBonus } from "./utils.js";
 import { ABILITY_OPTIONS } from "./rune-registry.js";
 import { getRuneDef } from "./rune-store.js";
-import { toEffectData, effectChanges } from "./compat.js";
+import { toEffectData, effectChanges, acKey } from "./compat.js";
 
 const MODULE_ID = "gm-runic-items";
 const DRAIN_ROUND_CAP = 5;
@@ -16,6 +16,14 @@ function empowermentIcon(item) {
   if (category === "ranged" || item.system?._source?.actionType === "rwak") return "icons/weapons/ammunition/arrowhead-glowing-blue.webp";
   if (item.type === "equipment") return "icons/magic/defensive/shield-barrier-blue.webp";
   return item.img ?? "icons/svg/aura.svg";
+}
+
+// a duplicated actor's effects still point at the original item
+function derivedFor(actor, item, key) {
+  return actor.effects.filter(e => {
+    const flags = e.flags?.[MODULE_ID];
+    return flags?.effectKey === key && ((e.origin === item.uuid) || (flags.sourceItem === item.id));
+  }).sort((a, b) => (b.origin === item.uuid) - (a.origin === item.uuid));
 }
 
 async function pruneExtras(actor, type, docs) {
@@ -89,7 +97,9 @@ async function removeLeftovers(actor, id, uuid) {
     const flags = e.flags?.[MODULE_ID];
     return !!flags && ((e.origin === uuid) || (DERIVED_EFFECTS.includes(flags.effectKey) && (flags.sourceItem === id)));
   }).map(e => e.id);
-  const itemIds = actor.items.filter(i => i.flags?.[MODULE_ID]?.sourceItemId === id).map(i => i.id);
+  const granted = actor.items.filter(i => i.flags?.[MODULE_ID]?.sourceItemId === id);
+  const itemIds = granted.map(i => i.id);
+  if (granted.length) console.log(`[${MODULE_ID}] ${actor.name} loses ${granted.map(i => i.name).join(", ")}, the runic item it came from isn't on them`);
   try {
     if (effectIds.length) await actor.deleteEmbeddedDocuments("ActiveEffect", effectIds);
     if (itemIds.length) await actor.deleteEmbeddedDocuments("Item", itemIds);
@@ -199,15 +209,13 @@ async function syncArmorAcEffect(item, actor, active) {
     .some(id => getRuneDef(id)?.passiveAc === true);
   const want = active && hasWard && bonus > 0;
 
-  const existing = await pruneExtras(actor, "ActiveEffect", actor.effects.filter(e =>
-    e.origin === item.uuid && e.flags?.[MODULE_ID]?.effectKey === "armorAc"
-  ));
+  const existing = await pruneExtras(actor, "ActiveEffect", derivedFor(actor, item, "armorAc"));
 
   if (existing) {
     if (!want) { await actor.deleteEmbeddedDocuments("ActiveEffect", [existing.id]); return; }
-    const existingBonus = effectChanges(existing).find(c => c.key === "system.attributes.ac.bonus")?.value;
+    const existingBonus = effectChanges(existing).find(c => c.key === acKey(actor))?.value;
     // v14 stores the value as a number
-    if (String(existingBonus) === String(bonus)) return;
+    if ((String(existingBonus) === String(bonus)) && (existing.origin === item.uuid)) return;
     await actor.deleteEmbeddedDocuments("ActiveEffect", [existing.id]);
   } else if (!want) {
     return;
@@ -218,16 +226,14 @@ async function syncArmorAcEffect(item, actor, active) {
     img: "icons/magic/defensive/shield-barrier-glowing-blue.webp",
     origin: item.uuid,
     disabled: false,
-    changes: [{ key: "system.attributes.ac.bonus", type: "add", value: String(bonus), priority: 20 }],
+    changes: [{ key: acKey(actor), type: "add", value: String(bonus), priority: 20 }],
     description: game.i18n.format(`${MODULE_ID}.effects.armorAc`, { bonus }),
     flags: { [MODULE_ID]: { effectKey: "armorAc", sourceItem: item.id } }
   })]);
 }
 
 async function syncEmpowermentEffect(item, actor, active) {
-  const existing = await pruneExtras(actor, "ActiveEffect", actor.effects.filter(e =>
-    e.origin === item.uuid && e.flags?.[MODULE_ID]?.effectKey === "empowerment"
-  ));
+  const existing = await pruneExtras(actor, "ActiveEffect", derivedFor(actor, item, "empowerment"));
 
   const flags = item.flags[MODULE_ID] ?? {};
   const boosts = Array.from({ length: 5 }, (_, i) => flags[`emp-${i}`]).filter(Boolean);
@@ -252,7 +258,7 @@ async function syncEmpowermentEffect(item, actor, active) {
     const match =
       existingChanges.length === changes.length &&
       changes.every(c => existingChanges.some(e => e.key === c.key && String(e.value) === c.value));
-    if (match) return;
+    if (match && (existing.origin === item.uuid)) return;
     await actor.deleteEmbeddedDocuments("ActiveEffect", [existing.id]);
   }
 
@@ -275,20 +281,28 @@ async function syncLegacyGrants(item, actor, active) {
   await syncGrantedItem(actor, item, "legacy-spell", flags["legacy-spell"] ?? null, active, resolveSpell);
 }
 
+const keptKey = grantKey => `kept-${grantKey}`;
+
 async function syncGrantedItem(actor, sourceItem, grantKey, refId, active, resolver) {
   const existing = await pruneExtras(actor, "Item", actor.items.filter(i =>
     i.flags?.[MODULE_ID]?.grantKey === grantKey &&
     i.flags?.[MODULE_ID]?.sourceItemId === sourceItem.id
   ));
+  const current = existing?.flags[MODULE_ID]?.refId === refId;
 
-  if (existing && (!active || !refId || existing.flags[MODULE_ID]?.refId !== refId)) {
+  const stored = sourceItem.flags[MODULE_ID]?.[keptKey(grantKey)];
+  const kept = stored?.item && !!refId && stored.refId === refId && stored.owner === actor.uuid ? stored : null;
+  if (stored && (!kept || current)) await sourceItem.unsetFlag(MODULE_ID, keptKey(grantKey));
+
+  if (existing && (!active || !refId || !current)) {
     if (actor.items.has(existing.id)) {
+      if (!active && current) await sourceItem.setFlag(MODULE_ID, keptKey(grantKey), { refId, owner: actor.uuid, item: existing.toObject() });
       await actor.deleteEmbeddedDocuments("Item", [existing.id]).catch(() => {});
       await resyncSiblingLegacyGrants(actor, sourceItem.id, grantKey);
     }
   }
   if (!active || !refId) return;
-  if (existing?.flags[MODULE_ID]?.refId === refId) return;
+  if (current) return;
 
   const dupe = actor.items.find(i =>
     i.flags?.[MODULE_ID]?.grantKey === grantKey &&
@@ -296,6 +310,19 @@ async function syncGrantedItem(actor, sourceItem, grantKey, refId, active, resol
     i.flags?.[MODULE_ID]?.sourceItemId !== sourceItem.id
   );
   if (dupe) return;
+
+  if (kept) {
+    const back = foundry.utils.deepClone(kept.item);
+    delete back._id;
+    back.flags = back.flags ?? {};
+    back.flags[MODULE_ID] = { grantKey, sourceItemId: sourceItem.id, refId };
+    const made = await actor.createEmbeddedDocuments("Item", [back]).catch(err => {
+      console.warn(`[${MODULE_ID}] couldn't bring ${back.name} back as it was left, granting it fresh`, err);
+      return [];
+    });
+    await sourceItem.unsetFlag(MODULE_ID, keptKey(grantKey));
+    if (made.length) return;
+  }
 
   const data = await resolver(refId);
   if (!data) return;
@@ -306,6 +333,31 @@ async function syncGrantedItem(actor, sourceItem, grantKey, refId, active, resol
     data.system.description.value += `<p><em>${game.i18n.format(`${MODULE_ID}.notify.grantedBy`, { item: sourceItem.name })}</em></p>`;
   }
   await actor.createEmbeddedDocuments("Item", [data]);
+}
+
+export async function recoverKeptGrants(actor, config) {
+  if (typeof actor?._getRestItemUsesRecovery !== "function") return;
+  const kept = new Map();
+  for (const item of actor.items) {
+    for (const grantKey of ["legacy-feat", "legacy-spell"]) {
+      const stored = item.flags?.[MODULE_ID]?.[keptKey(grantKey)];
+      if (stored?.item?._id && stored.owner === actor.uuid) kept.set(stored.item._id, { item, grantKey, stored });
+    }
+  }
+  if (!kept.size) return;
+  const result = { updateItems: [], deleteItems: [], rolls: [] };
+  try {
+    // dnd5e recovers the items of whichever actor it's called on
+    const stand = actor.clone({ items: [...kept.values()].map(entry => entry.stored.item) }, { keepId: true });
+    await stand._getRestItemUsesRecovery(config, result);
+  } catch (err) {
+    console.warn(`[${MODULE_ID}] couldn't recover the uses of ${actor.name}'s stored grants`, err);
+    return;
+  }
+  for (const { _id, ...changes } of result.updateItems) {
+    const entry = kept.get(_id);
+    if (entry) await entry.item.update({ [`flags.${MODULE_ID}.${keptKey(entry.grantKey)}.item`]: changes });
+  }
 }
 
 async function resyncSiblingLegacyGrants(actor, excludeItemId, grantKey) {
@@ -427,7 +479,14 @@ export async function reconcileAllEffects() {
   // unlinked tokens own their derived documents too
   for (const scene of game.scenes) {
     for (const tokenDoc of scene.tokens) {
-      if (!tokenDoc.actorLink && tokenDoc.actor) await clearOrphans(tokenDoc.actor);
+      if (tokenDoc.actorLink) continue;
+      const delta = tokenDoc.delta?._source;
+      if (delta && !delta.items?.length && !delta.effects?.length) continue;
+      const actor = tokenDoc.actor;
+      if (!actor) continue;
+      await clearOrphans(actor);
+      if (delta && !delta.effects?.length) continue;
+      for (const item of actor.items) if (item.flags?.[MODULE_ID] && getItemCategory(item)) await evaluateItem(item);
     }
   }
 }

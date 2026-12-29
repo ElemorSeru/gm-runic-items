@@ -21,6 +21,7 @@ export const RUNE_REGISTRY = {
       color: "#a04000",
       glyph: "M12,2L22,20L2,20ZM12,2L12,22M6,14L18,14",
       get description() { const d = pipDistance(); return rrI18n("stonecleft.description", { pip: d.value, unit: d.unit }); },
+      get descriptionNoDc() { const d = pipDistance(); return rrI18n("stonecleft.descriptionNoDc", { pip: d.value, unit: d.unit }); },
       effectKey: "stonecleft"
     },
     {
@@ -45,6 +46,7 @@ export const RUNE_REGISTRY = {
       color: "#6c3483",
       glyph: "M4,4H20V20H4ZM4,12H20M12,4V20",
       get description() { const d = pipDistance(); return rrI18n("sandgrasp.description", { pip: d.value, unit: d.unit }); },
+      get descriptionNoDc() { const d = pipDistance(); return rrI18n("sandgrasp.descriptionNoDc", { pip: d.value, unit: d.unit }); },
       effectKey: "sandgrasp"
     },
     {
@@ -91,6 +93,7 @@ export const RUNE_REGISTRY = {
       color: "#229954",
       glyph: "M12,4A8,8,0,1,1,11.99,4M6,8L4,6M18,8L20,6M18,16L20,18M6,16L4,18",
       get description() { return rrI18n("ashcloud.description"); },
+      get descriptionNoDc() { return rrI18n("ashcloud.descriptionNoDc"); },
       effectKey: "ashcloud"
     },
     {
@@ -115,6 +118,7 @@ export const RUNE_REGISTRY = {
       color: "#1e8449",
       glyph: "M4,7L8,4L12,7L16,4L20,7M4,14L8,11L12,14L16,11L20,14M12,14L12,22",
       get description() { return rrI18n("wasteblight.description"); },
+      get descriptionNoDc() { return rrI18n("wasteblight.descriptionNoDc"); },
       effectKey: "wasteblight"
     }
   ],
@@ -149,6 +153,7 @@ export const RUNE_REGISTRY = {
       color: "#5dade2",
       glyph: "M12,3A9,9,0,1,1,11.99,3M12,6A6,6,0,1,1,11.99,6M12,12V20",
       get description() { return rrI18n("wardpulse.description"); },
+      get descriptionNoDc() { return rrI18n("wardpulse.descriptionNoDc"); },
       effectKey: "wardpulse"
     },
     {

@@ -1,0 +1,1110 @@
+{
+  "gm-runic-items": {
+    "panel": {
+      "title": "索瓦里亚符文工艺",
+      "power": "符文之力",
+      "empowerment": "符文强化",
+      "empowermentHint": "每道铭刻为所选属性+1",
+      "legacy": "符文传承",
+      "feat": "专长",
+      "spell": "法术"
+    },
+    "rarity": {
+      "Common": "普通",
+      "Uncommon": "非普通",
+      "Rare": "珍稀",
+      "VeryRare": "极珍稀",
+      "Legendary": "传说"
+    },
+    "picker": {
+      "title": "选择哪个目标？",
+      "intro": "{item}命中了多个目标。选择它的符文作用于哪一个。",
+      "away": "相距{distance}{unit}",
+      "declined": "{item}的符文效果没有生效。",
+      "remove": "移除",
+      "searchFeats": "搜索专长...",
+      "searchSpells": "搜索法术...",
+      "loading": "正在载入合集数据...",
+      "showingFirst": "显示{total}个中的前{limit}个 - 输入以筛选",
+      "countAvailable": "可用{type}：{total}个",
+      "noMatch": "没有与“{query}”匹配的{type}",
+      "typeFeats": "专长",
+      "typeSpells": "法术",
+      "featInscribed": "专长已铭刻进这件物品。",
+      "spellInscribed": "{level}环法术已铭刻进这件物品。"
+    },
+    "notify": {
+      "legacyGranted": "符文传承：已将“{name}”给予{actor}。",
+      "legacyEquipRequired": "符文传承：必须装备“{item}”，给予才会生效。",
+      "legacyAttuneRequired": "符文传承：必须装备并同调“{item}”，给予才会生效。",
+      "grantedBy": "由{item}给予",
+      "cacheCleared": "[Runic Items] 合集缓存已清除。",
+      "cacheReady": "[Runic Items] 缓存就绪：{packs}个合集中有{feats}个专长、{spells}个法术。"
+    },
+    "settings": {
+      "minRoleToEdit": {
+        "name": "编辑符文所需的最低身份",
+        "hint": "能打开符文选择器并分配符文的最低用户身份。所选等级及以上的身份都可使用。例如选择受信玩家，GM助手和GM也能使用。默认只有GM。"
+      },
+      "cacheInfo": {
+        "name": "合集缓存",
+        "hint": "专长和法术会在首次使用时从已载入的合集中建立索引。用下面的按钮手动管理缓存。"
+      },
+      "cacheLabel": "合集缓存",
+      "clearCache": "清除缓存",
+      "refreshCache": "刷新缓存",
+      "refreshing": "刷新中...",
+      "cacheNotes": "专长和法术会在每次会话首次使用时从已载入的合集中建立索引。清除会清空缓存。刷新会清空并从当前载入的合集重新建立。",
+      "automationMode": {
+        "name": "符文自动化",
+        "hint": "自动会在符文触发时立即结算。聊天卡片会把每个符文的规则发到聊天中，并提供按钮来掷骰和应用结果。",
+        "auto": "自动",
+        "cards": "聊天卡片"
+      },
+      "narrateUntargeted": {
+        "name": "描述没有目标的符文攻击",
+        "hint": "当符文武器的攻击没有选定任何目标时，在聊天中发一张卡片。“自动”会掷好骰子并描述它的符文本应造成的效果，而“聊天卡片”会等你选择目标。掷出自然1时不会发卡片。"
+      },
+      "forgeWindowLabel": "符文熔炉窗口",
+      "forgeWindowReset": "重置窗口大小",
+      "forgeWindowNotes": "将符文熔炉恢复为屏幕中央的默认大小。窗口过大或无法够到时使用。",
+      "forgeWindowDone": "已重置符文熔炉窗口大小。"
+    },
+    "presets": {
+      "save": "保存预设",
+      "load": "载入预设",
+      "dialogTitle": "保存符文预设",
+      "namePlaceholder": "预设名称...",
+      "saved": "预设“{name}”已保存。",
+      "applied": "预设“{name}”已应用。",
+      "deleted": "预设“{name}”已删除。",
+      "empty": "这种物品类型没有保存的预设。",
+      "settingsTitle": "符文预设",
+      "settingsHint": "查看并删除已保存的符文预设配置。",
+      "delete": "删除",
+      "melee": "近战",
+      "ranged": "远程",
+      "armor": "护甲",
+      "noneForCategory": "还没有{category}预设。",
+      "confirmDelete": "删除预设“{name}”吗？",
+      "metaEmp": "强化铭刻：{count}",
+      "metaFeat": "已铭刻专长",
+      "metaSpell": "已铭刻法术"
+    },
+    "combo": {
+      "label": "组合",
+      "description": {
+        "ember-surge": "Emberbrand重击时，目标燃烧期间Ruinmark造成的AC裂痕对所有攻击生效，Forgebell会同时召唤附近所有盟友前进。",
+        "rift-break": "Stonecleft命中时，Sandgrasp无需豁免检定即生效，Mirageward在本轮让整个队伍免受借机攻击。",
+        "crystal-anchor": "Undertow的拉扯会自动触发Sandhold，让速度降为零，同时Burntrace造成的迷乱扩展到所有属性检定。",
+        "blight-field": "Ashcloud的云会跟随被感染的目标移动。云中的任何人都会失去掩护和隐形。",
+        "ironwall": "Emberveil的推开会触发Wardpulse且无需豁免检定，Forgeshield的AC加值扩展到{radius}{unit}内的所有盟友。",
+        "morrains-resolve": "守护者冲锋变为自由动作，每轮一次。守护者冲去保护盟友，不消耗反应。"
+      }
+    },
+    "crack": {
+      "statOverCap": "{stats}超出上限(30)",
+      "featMissing": "合集中已找不到这个专长",
+      "spellMissing": "合集中已找不到这个法术",
+      "featDuplicate": "这个专长已由{item}给予",
+      "spellDuplicate": "这个法术已由{item}给予"
+    },
+    "combat": {
+      "emberveil": {
+        "pushed": "{target}的Emberveil把{attacker}推开{distance}{unit}，使其无法再进入该格。"
+      },
+      "forgeshield": {
+        "allies": "{target}周围{radius}{unit}内的盟友因Forgeshield获得+2 AC，持续2轮。"
+      },
+      "wardpulse": {
+        "blocked": "{attacker}体质豁免失败，失去附赠动作。",
+        "resisted": "{attacker}抵抗了Wardpulse。"
+      },
+      "vanguard": {
+        "dialogTitle": "Vanguard - 守护者冲锋",
+        "dialogContent": "<p>{actor}：使用守护者冲锋保护{ally}吗？</p>",
+        "dialogFreeAction": "<p>{actor}：使用守护者冲锋(自由动作)保护{ally}吗？</p>",
+        "noPosition": "{actor}找不到有效的相邻位置。",
+        "rushed": "{actor}冲去保护{ally}。{attacker}在本轮结束前的所有攻击都具有劣势。",
+        "partial": "{actor}冲向{ally}，但没能及时赶到。{attacker}不受惩罚。"
+      },
+      "stonewarden": {
+        "flared": "{name}进入浴血状态时，其Stonewarden符文亮起，恢复{total}点HP。",
+        "prone": "{name}在浴血状态下倒地时，Stonewarden脉动，恢复{total}点HP。"
+      },
+      "ashenmantle": {
+        "erupted": "{name}的Ashen Mantle爆发。本轮获得对所有伤害的抗性，且无法被移动或击倒。"
+      },
+      "stonecleft": {
+        "pushed": "Stonecleft把{target}推开{distance}{unit}，使其踉跄。",
+        "resisted": "{target}抵抗了Stonecleft。",
+        "autofail": "Stonecleft的重击把{target}击退{distance}{unit}。"
+      },
+      "mirageward": {
+        "active": "Mirageward在{target}周围闪烁。在{attacker}的下个回合前，其无法进行借机攻击。"
+      },
+      "emberbrand": {
+        "ignited": "{target}被烙上余烬之火。在{actor}的下个回合前，{actor}和盟友每次命中它都额外造成{die}点{dtype}伤害。",
+        "tick": "{name}因Emberbrand额外受到{total}点{dtype}伤害。"
+      },
+      "sandgrasp": {
+        "seized": "沙漠之握抓住了{target}。其速度降低{penalty}{unit}。",
+        "resisted": "{target}抵抗了Sandgrasp。"
+      },
+      "ruinmark": {
+        "cracked": "Ruinmark击破了{target}的防御。AC -2，持续{rounds}轮。"
+      },
+      "forgebell": {
+        "rang": "Forgebell响起。{ally}可以用反应朝目标移动至多{distance}{unit}。",
+        "moved": "Forgebell响起。{ally}自动朝{target}移动{distance}{unit}，{ally}还剩{remaining}{unit}的反应移动可用。",
+        "blocked": "Forgebell响起，但{ally}没有通往{target}的通路。完整的{distance}{unit}反应移动仍可使用。",
+        "dialogTitle": "Forgebell - 反应",
+        "anAlly": "一名盟友",
+        "noAllies": "范围内没有盟友",
+        "nearbyAllies": "附近的盟友"
+      },
+      "burntrace": {
+        "marked": "Burntrace标记了{target}，其攻击具有劣势，持续1轮。"
+      },
+      "sandhold": {
+        "held": "Sandhold使{target}的移动降低{penalty}{unit}。"
+      },
+      "ashcloud": {
+        "erupted": "Ashcloud爆发。云中攻击者的敌人必须通过豁免检定，否则中毒。",
+        "failed": "{name}豁免失败，受到{total}点毒素伤害。"
+      },
+      "undertow": {
+        "pulled": "Undertow把{target}朝{actor}拖动{distance}{unit}。"
+      },
+      "scorcheye": {
+        "stripped": "Scorcheye剥去了{target}的隐蔽。在你的下个回合前，其无法利用掩护或隐形。"
+      },
+      "wasteblight": {
+        "poisoned": "Wasteblight感染了{target}。在它旁边结束回合的攻击者的敌人有可能被传染腐化。",
+        "spread": "{name}豁免失败，因Wasteblight扩散受到{total}点毒素伤害。",
+        "resisted": "{name}抵抗了Wasteblight的扩散。"
+      },
+      "noGm": "无法运行符文。需要有GM在线。"
+    },
+    "effects": {
+      "emberveilBlocked": "被Emberveil推开。在自己的下个回合开始前无法进入{target}所在的格子。",
+      "wardpulseBlock": "附赠动作被Wardpulse封锁，直到自己的下个回合结束。",
+      "forgeshield": "因Forgeshield灵光，AC +2，持续2轮。",
+      "vanguardDisadvantage": "因守护者冲锋，本轮结束前所有攻击检定具有劣势。",
+      "stonecleft": "因Stonecleft，1轮内移动速度减半。",
+      "mirageward": "因Mirageward，在{attacker}的下个回合开始前无法进行借机攻击。",
+      "miragewardParty": "因Mirageward，在{attacker}的下个回合开始前免受借机攻击。",
+      "ruinmark": "因Ruinmark，AC -2，持续{rounds}轮。",
+      "emberbranded": "被Emberbrand标记。烙印者及其盟友每次命中这个生物都额外造成{die}点{dtype}伤害。",
+      "sandgrasp": "因Sandgrasp，移动速度降低{penalty}{unit}。",
+      "burntrace": "被Burntrace标记。攻击检定具有劣势，持续1轮。",
+      "burntraceAnchored": "被Burntrace标记。攻击检定和属性检定具有劣势，持续1轮。",
+      "sandhold": "因Sandhold，移动速度降低{penalty}{unit}。",
+      "sandholdAnchored": "因Sandhold(锚定)，移动速度降为0。",
+      "scorcheye": "隐蔽被Scorcheye剥去。在{attacker}的下个回合开始前无法从掩护或隐形中获益。",
+      "scorcheyeBlightField": "站在疫病地带时，隐蔽被Scorcheye剥去。无法从掩护或隐形中获益。",
+      "wasteblight": "被Wasteblight感染并中毒。感染者的敌人在它旁边结束回合时有可能被传染腐化。",
+      "ashenmantleResistance": "因Ashen Mantle，1轮内对所有伤害类型具有抗性。",
+      "ashenmantleImmovable": "因Ashen Mantle，1轮内无法被移动、推动或击倒。",
+      "armorAc": "因符文守护，AC +{bonus}。"
+    },
+    "common": {
+      "close": "关闭",
+      "cancel": "取消",
+      "confirm": "确认"
+    },
+    "effectNames": {
+      "emberveilBlocked": "被Emberveil阻挡",
+      "bonusActionBlocked": "附赠动作被封锁",
+      "forgeshield": "Forgeshield",
+      "vanguardDisadvantage": "劣势(守护者冲锋)",
+      "stonecleft": "踉跄(Stonecleft)",
+      "mirageward": "Mirageward",
+      "miragewardParty": "Mirageward(队伍)",
+      "ruinmark": "Ruinmark(AC破裂)",
+      "emberbranded": "Emberbranded",
+      "sandgrasp": "Sandgrasp",
+      "burntrace": "Burntrace",
+      "burntraceAnchored": "Burntrace(锚定)",
+      "sandhold": "Sandhold",
+      "sandholdAnchored": "Sandhold(锚定)",
+      "scorcheye": "Scorcheye",
+      "scorcheyeBlightField": "Scorcheye(Blight Field)",
+      "wasteblight": "Wasteblight",
+      "ashenmantle": "Ashen Mantle",
+      "ashenmantleImmovable": "Ashen Mantle(不可移动)",
+      "armorAc": "符文守护({item})",
+      "empowerment": "符文强化({item})"
+    },
+    "saves": {
+      "wardpulse": "Wardpulse(DC {dc})",
+      "wardpulseNoDc": "Wardpulse",
+      "stonecleft": "Stonecleft(DC {dc})",
+      "stonecleftNoDc": "Stonecleft",
+      "sandgrasp": "Sandgrasp(DC {dc})",
+      "sandgraspNoDc": "Sandgrasp",
+      "ashcloud": "Ashcloud(DC {dc})",
+      "ashcloudNoDc": "Ashcloud",
+      "wasteblight": "Wasteblight扩散(DC {dc})",
+      "wasteblightNoDc": "Wasteblight扩散"
+    },
+    "engine": {
+      "saveFlavor": "{rune}(DC {dc})",
+      "saveFlavorNoDc": "{rune}",
+      "resisted": "{name}抵抗了{rune}。",
+      "pushed": "{name}被推开{distance}{unit}。",
+      "pulled": "{name}被拖动{distance}{unit}。",
+      "moveBlocked": "{name}无法被移动。没有通路。",
+      "damaged": "{name}受到{total}点{type}伤害。",
+      "damagedHalf": "{name}受到{total}点{type}伤害(因豁免减半)。",
+      "healed": "{name}恢复{total}点HP。",
+      "tempHp": "{name}获得{total}点临时HP。",
+      "status": "{name}陷入{status}状态。",
+      "reminder": "{name}：{text}。",
+      "cloud": "{rune}在冲击点留下一片持续的云。",
+      "cloudTick": "{name}豁免失败，在{rune}的云中受到{total}点伤害。",
+      "cloudTickTyped": "{name}豁免失败，在{rune}的云中受到{total}点{dtype}伤害。",
+      "light": "{name}在{radius}{unit}半径内发出明亮光照。",
+      "lightDesc": "因{rune}发出明亮光照。",
+      "statAcBonus": "{name}获得+2 AC。",
+      "statAcBonusDesc": "因{rune}，AC +2。",
+      "statAcPenalty": "{name}的AC降低2。",
+      "statAcPenaltyDesc": "因{rune}，AC -2。",
+      "statSpeedPenalty": "{name}的速度降低{penalty}{unit}。",
+      "statSpeedPenaltyDesc": "因{rune}，移动速度降低{penalty}{unit}。",
+      "statSpeedPenaltyWalk": "{name}的步行速度降低{penalty}{unit}。",
+      "statSpeedPenaltyWalkDesc": "因{rune}，步行速度降低{penalty}{unit}。",
+      "statSpeedHalf": "{name}的移动减半。",
+      "statSpeedHalfDesc": "因{rune}，移动速度减半。",
+      "statSpeedHalfWalk": "{name}的步行速度减半。",
+      "statSpeedHalfWalkDesc": "因{rune}，步行速度减半。",
+      "statSpeedZero": "{name}的速度降为0。",
+      "statSpeedZeroDesc": "因{rune}，移动速度降为0。",
+      "statSpeedZeroWalk": "{name}的步行速度降为0。",
+      "statSpeedZeroWalkDesc": "因{rune}，步行速度降为0。",
+      "statDisadvAttack": "{name}的攻击检定具有劣势。",
+      "statDisadvAttackDesc": "因{rune}，攻击检定具有劣势。",
+      "statInitAdv": "{name}以优势进行先攻检定。",
+      "statInitAdvDesc": "因{rune}，先攻具有优势。",
+      "statResistAll": "{name}获得对所有伤害的抗性。",
+      "statResistAllDesc": "因{rune}，对所有伤害类型具有抗性。",
+      "statDisadvCheck": "{name}的属性检定具有劣势。",
+      "statDisadvCheckDesc": "因{rune}，属性检定具有劣势。",
+      "lastsRound": "持续1轮。",
+      "lastsRounds": "持续{rounds}轮。",
+      "brand": "{name}被烙印：{by}及其盟友的命中额外造成{die}点伤害。",
+      "brandTyped": "{name}被烙印：{by}及其盟友的命中额外造成{die}点{dtype}伤害。",
+      "brandDesc": "{by}及其盟友命中这个生物时额外造成{die}点伤害({rune})。",
+      "brandDescTyped": "{by}及其盟友命中这个生物时额外造成{die}点{dtype}伤害({rune})。",
+      "brandTick": "{name}因{rune}额外受到{total}点伤害。",
+      "brandTickTyped": "{name}因{rune}额外受到{total}点{dtype}伤害。",
+      "contagion": "{name}变得具有传染性。",
+      "contagionDesc": "在这个生物旁边结束回合的生物必须通过豁免检定，否则受到影响({rune})。",
+      "contagionWhileDesc": "这个生物处于{status}状态时，在它旁边结束回合的生物必须通过豁免检定，否则受到影响({rune})。",
+      "contagionSpread": "{name}受到{rune}影响，受到{total}点伤害。",
+      "contagionSpreadTyped": "{name}受到{rune}影响，受到{total}点{dtype}伤害。",
+      "contagionResisted": "{name}抵抗了{rune}。",
+      "allyDashNone": "符文发出召唤，但范围内没有盟友能回应(至多{distance}{unit})。",
+      "allyDashPick": "选择一名盟友朝目标移动至多{distance}{unit}。",
+      "allyDashMoved": "{ally}朝{target}移动{distance}{unit}。",
+      "allyDashBlocked": "{ally}找不到通往{target}的路径(至多{distance}{unit})。",
+      "guardianRushConfirm": "{actor}：使用你的反应冲到{ally}身边吗？",
+      "guardianRushNoPath": "{name}无法到达与盟友相邻的位置。",
+      "guardianRushPartial": "{name}冲向{ally}，但没能到达其身边。",
+      "guardianRush": "{name}冲到{ally}身边。{attacker}的攻击具有劣势，持续1轮。",
+      "misconfigured": "{name}配置有误，已跳过。打开符文熔炉修复它。",
+      "statDenyBonus": "{name}失去附赠动作。",
+      "statDenyReaction": "{name}失去反应。",
+      "statDenyBonusDesc": "附赠动作被{rune}剥夺。",
+      "statDenyReactionDesc": "反应被{rune}剥夺。",
+      "statImmovable": "{name}无法被移动或击倒。",
+      "statImmovableDesc": "因{rune}，无法被移动或击倒。",
+      "teleportToward": "{name}闪现靠近{distance}{unit}。",
+      "teleportAway": "{name}闪现远离{distance}{unit}。",
+      "teleportBlocked": "{name}无法闪现。那个方向没有可见的空间。"
+    },
+    "runeforge": {
+      "title": "符文熔炉",
+      "openTitle": "打开符文熔炉",
+      "keybind": "打开符文熔炉",
+      "missingRune": "未知符文",
+      "missingRuneDesc": "这个世界中没有这枚符文的定义。重新导入它或清空这个槽位。",
+      "cursedName": "未鉴定的符文",
+      "cursedDesc": "它的刻痕拒绝被解读。",
+      "tabs": {
+        "library": "符文库",
+        "editor": "符文编辑器",
+        "combo": "组合编辑器"
+      },
+      "lib": {
+        "new": "+ 锻造新符文",
+        "import": "导入JSON",
+        "export": "全部导出",
+        "coreMelee": "核心 - 近战",
+        "coreRanged": "核心 - 远程",
+        "coreArmor": "核心 - 护甲",
+        "empty": "这里还什么都没有。",
+        "core": "核心",
+        "customBadge": "自定义",
+        "confirmDelete": "删除符文“{name}”吗？使用它的物品将显示未知符文槽位。",
+        "deleted": "符文“{name}”已删除。",
+        "saved": "符文“{name}”已锻造。",
+        "importResult": "已导入{runes}枚符文和{combos}个组合。",
+        "importErrors": "跳过了部分条目：{errors}",
+        "exportDone": "自定义符文已导出为JSON文件。",
+        "customMelee": "自定义 - 近战",
+        "customRanged": "自定义 - 远程",
+        "customArmor": "自定义 - 护甲",
+        "collapseAll": "全部折叠",
+        "expandAll": "全部展开",
+        "filterAll": "全部",
+        "filterCustom": "自定义",
+        "filterCore": "核心"
+      },
+      "locked": {
+        "text": "这是核心符文。它随模组提供，无法编辑。复制一份即可作为起点。",
+        "duplicate": "复制",
+        "copySuffix": "(副本)",
+        "new": "改为新建"
+      },
+      "step": {
+        "identity": "基本信息",
+        "trigger": "触发条件",
+        "save": "豁免检定",
+        "limit": "使用限制",
+        "actions": "动作 - 从上到下执行"
+      },
+      "identity": {
+        "namePh": "符文名称...",
+        "browse": "浏览SVG文件...",
+        "cursed": "诅咒 - 在物品被鉴定前隐藏符文的真名和效果",
+        "cursedShort": "诅咒",
+        "passiveAc": "被动AC - 装备时提供稀有度对应的AC加值"
+      },
+      "trigger": {
+        "onHit": {
+          "name": "命中时",
+          "desc": "每当这把武器的攻击命中时触发。"
+        },
+        "onCrit": {
+          "name": "重击时",
+          "desc": "只在重击时触发。"
+        },
+        "whenStruck": {
+          "name": "被击中时",
+          "desc": "佩戴者被近战攻击命中时触发。"
+        },
+        "halfHp": {
+          "name": "浴血",
+          "desc": "伤害使佩戴者进入浴血状态时触发。除非你的世界另有设置，浴血是指HP降到一半或更低。"
+        },
+        "turnStart": {
+          "name": "回合开始灵光",
+          "desc": "在持有者回合开始时触发，影响{radius}{unit}内的生物。"
+        },
+        "onMiss": {
+          "name": "未命中时",
+          "desc": "这把武器的攻击未命中时触发。"
+        },
+        "onKill": {
+          "name": "击杀时",
+          "desc": "这把武器把目标的HP降到0时触发。"
+        },
+        "onSpellCast": {
+          "name": "施法时",
+          "desc": "持用者施放法术时触发。"
+        },
+        "whenMissed": {
+          "name": "被打偏时",
+          "desc": "近战攻击未命中佩戴者时触发。"
+        },
+        "concBreak": {
+          "name": "专注结束",
+          "desc": "佩戴者的专注结束时触发。"
+        },
+        "proximity": {
+          "name": "敌人接近",
+          "desc": "战斗中，敌人首次进入佩戴者{radius}{unit}内时触发。"
+        },
+        "combatStart": {
+          "name": "战斗开始",
+          "desc": "战斗开始时为持有者触发一次。"
+        },
+        "turnEnd": {
+          "name": "回合结束灵光",
+          "desc": "在持有者回合结束时触发，影响{radius}{unit}内的生物。"
+        },
+        "allyStruck": {
+          "name": "盟友被击中",
+          "desc": "战斗中的盟友被近战攻击命中时，为佩戴者触发。"
+        },
+        "whenProne": {
+          "name": "倒地时",
+          "desc": "佩戴者被击倒在地时触发。"
+        }
+      },
+      "save": {
+        "enable": "可以用豁免检定抵抗这枚符文",
+        "who": "由谁豁免",
+        "ability": "属性",
+        "dc": "DC",
+        "critAuto": "重击时豁免检定自动失败"
+      },
+      "who": {
+        "target": "被击中的目标",
+        "attacker": "攻击者",
+        "self": "持用者",
+        "selfArmor": "佩戴者",
+        "allies": "范围内的盟友",
+        "enemies": "范围内的敌人",
+        "area": "区域内的生物"
+      },
+      "limit": {
+        "none": "无限制",
+        "round": "每轮一次",
+        "combat": "每场战斗一次",
+        "rest": "每次休息一次",
+        "lands": "豁免检定成功时不消耗使用次数"
+      },
+      "act": {
+        "add": "+ 添加动作",
+        "applies": "作用于",
+        "onSave": "豁免成功时",
+        "negate": "无效",
+        "half": "减半",
+        "full": "总是生效",
+        "remove": "删除",
+        "radius": "半径",
+        "feet": "{value}{unit}",
+        "duration": "持续时间",
+        "rounds": "{rounds}轮",
+        "roundsDie": "稀有度骰",
+        "affects": "影响",
+        "immediate": "放置后立即爆发",
+        "status": "豁免失败时的状态",
+        "statusNone": "无",
+        "distance": "距离",
+        "direction": "方向",
+        "effect": "效果",
+        "speeds": "速度类型",
+        "mode": "模式",
+        "damageType": "伤害类型",
+        "damageTypeNone": "无",
+        "condition": "状态",
+        "dieRange": {
+          "damage": "{min} - {max}点伤害",
+          "healing": "治疗{min} - {max}点HP",
+          "tempHp": "{min} - {max}点临时HP",
+          "cloudDamage": "每轮{min} - {max}点伤害",
+          "rounds": "{min} - {max}轮"
+        },
+        "die": "指定骰子",
+        "diePlaceholder": "骰子数值",
+        "dieDefault": "使用物品的稀有度骰",
+        "dieInvalid": "不是有效的骰子公式",
+        "dieWarn": "最高可掷出{max}，远高于平常的{ceiling}。请确认这是你想要的。",
+        "dieRangeDistance": "{min} - {max}{unit}",
+        "durationDie": "指定持续时间"
+      },
+      "action": {
+        "move": {
+          "label": "推开 / 拉近指示物"
+        },
+        "stat": {
+          "label": "修改数值"
+        },
+        "damage": {
+          "label": "伤害 / 治疗"
+        },
+        "status": {
+          "label": "施加状态"
+        },
+        "reminder": {
+          "label": "提醒效果"
+        },
+        "cloud": {
+          "label": "持续的云"
+        },
+        "light": {
+          "label": "指示物光源"
+        },
+        "teleport": {
+          "label": "传送"
+        },
+        "brand": {
+          "label": "烙印"
+        },
+        "contagion": {
+          "label": "传染"
+        },
+        "allyDash": {
+          "label": "盟友冲刺"
+        },
+        "guardianRush": {
+          "label": "守护者冲锋"
+        }
+      },
+      "opt": {
+        "move": {
+          "away": "推开",
+          "toward": "拉近"
+        },
+        "stat": {
+          "acBonus": "AC +2",
+          "acPenalty": "AC -2",
+          "speedPenalty": "速度减值",
+          "speedHalf": "速度减半",
+          "speedZero": "速度为0",
+          "disadvAttack": "攻击劣势",
+          "tempHp": "临时HP",
+          "resistAll": "抗性全部",
+          "initAdv": "先攻优势",
+          "disadvCheck": "检定劣势",
+          "denyBonus": "剥夺附赠动作",
+          "denyReaction": "剥夺反应",
+          "immovable": "无法被移动"
+        },
+        "damage": {
+          "damage": "伤害",
+          "heal": "治疗"
+        },
+        "affects": {
+          "all": "所有生物",
+          "enemies": "只有敌人",
+          "allies": "只有盟友"
+        },
+        "teleport": {
+          "away": "闪现远离",
+          "toward": "闪现靠近"
+        },
+        "speeds": {
+          "all": "所有速度",
+          "walk": "仅步行"
+        }
+      },
+      "reminderPh": "提醒文字，例如：无法进行借机攻击...",
+      "cloudNote": "留在冲击点。在云中开始回合的生物要进行这里设定的豁免，失败则受到伤害。",
+      "preview": {
+        "title": "实时预览",
+        "locked": "核心(已锁定)",
+        "forge": "锻造符文",
+        "forged": "已锻造",
+        "export": "导出JSON",
+        "noActions": "至少添加一个动作来定义这枚符文的作用。"
+      },
+      "svg": {
+        "title": "从SVG导入字形",
+        "path": "提取路径",
+        "silhouette": "剪影着色",
+        "pathNote": "可改色的线条，保留描绘动画。最适合线条图标。",
+        "silhouetteNote": "用符文颜色填充的形状。适用于复杂的图案。",
+        "failed": "无法读取这个SVG：{error}",
+        "pickImage": "选择一个.svg文件。"
+      },
+      "combo": {
+        "trio": "选择三枚",
+        "identity": "组合信息",
+        "existing": "已有的自定义组合",
+        "pickHint": "选择同一类别的三枚符文。三枚都在同一件物品的力量槽位中时，组合生效。",
+        "complete": "三枚已齐。命名后在下方锻造。",
+        "namePh": "组合名称...",
+        "descPh": "三枚一起镶嵌时会有什么变化...",
+        "skipSave": "组合生效时，移除成员符文的豁免检定",
+        "skipSaveFor": "{name}必定生效(无豁免)",
+        "keepsExtra": "来自文件的额外动作：{count}个。重新锻造组合时会保留。",
+        "save": "锻造组合",
+        "saved": "组合“{name}”已锻造。",
+        "edit": "编辑",
+        "confirmDelete": "删除组合“{name}”吗？",
+        "empty": "还没有自定义组合。",
+        "issuesHead": "还不能锻造：",
+        "issueName": "给这个组合起个名字。",
+        "issueRunes": "用同一类别的三枚不同符文填满三个槽位。",
+        "issueDescription": "描述这个组合镶嵌后会发生什么。",
+        "issueOther": "{message}",
+        "category": "类别"
+      },
+      "err": {
+        "invalid": "无法锻造：{errors}"
+      },
+      "phrase": {
+        "listSep": "，",
+        "listLast": "，并",
+        "sentence": {
+          "save": "{lead}{who}进行一次DC {dc}的{ability}豁免。",
+          "saveOr": "{lead}{who}必须通过DC {dc}的{ability}豁免，否则{effects}。",
+          "group": "{who}{effects}{suffix}。",
+          "lead": "{lead}{rest}"
+        },
+        "critAuto": "重击时豁免检定自动失败。",
+        "onSaveHalf": "(豁免成功则减半)",
+        "onSaveFull": "(无论豁免结果如何)",
+        "onSaveFail": "(豁免失败时)",
+        "trigger": {
+          "onHit": "命中时，",
+          "onCrit": "重击时，",
+          "whenStruck": "佩戴者被近战攻击命中时，",
+          "halfHp": "佩戴者进入浴血状态时，",
+          "turnStart": "在持有者回合开始时，",
+          "onMiss": "攻击未命中时，",
+          "onKill": "目标被击杀时，",
+          "onSpellCast": "持用者施放法术时，",
+          "whenMissed": "近战攻击未命中佩戴者时，",
+          "concBreak": "佩戴者的专注结束时，",
+          "proximity": "敌人首次进入佩戴者{radius}{unit}内时，",
+          "combatStart": "战斗开始时，",
+          "turnEnd": "在持有者回合结束时，",
+          "allyStruck": "盟友被近战攻击命中时，",
+          "whenProne": "佩戴者被击倒在地时，"
+        },
+        "limit": {
+          "round": "每轮一次。",
+          "combat": "每场战斗一次。",
+          "rest": "每次休息一次。",
+          "lands": "豁免检定成功时不消耗使用次数。"
+        },
+        "who": {
+          "target": "目标",
+          "attacker": "攻击者",
+          "self": "持用者",
+          "selfArmor": "佩戴者",
+          "allies": "{radius}{unit}内的盟友",
+          "enemies": "{radius}{unit}内的敌人",
+          "area": "{radius}{unit}内的每个生物"
+        },
+        "action": {
+          "move": {
+            "away": "被推开至多{die}×{pip}{unit}",
+            "toward": "被朝冲击点拖动至多{die}×{pip}{unit}"
+          },
+          "stat": {
+            "acBonus": "获得+2 AC",
+            "acPenalty": "AC降低2",
+            "speedPenalty": "速度降低{die}×{pip}{unit}",
+            "speedPenaltyWalk": "步行速度降低{die}×{pip}{unit}",
+            "speedHalf": "移动减半",
+            "speedHalfWalk": "步行速度减半",
+            "speedZero": "速度降为0",
+            "speedZeroWalk": "步行速度降为0",
+            "disadvAttack": "攻击检定具有劣势",
+            "tempHp": "获得{die}点临时HP",
+            "resistAll": "获得对所有伤害的抗性",
+            "initAdv": "以优势进行先攻检定",
+            "disadvCheck": "属性检定具有劣势",
+            "denyBonus": "失去附赠动作",
+            "denyReaction": "失去反应",
+            "immovable": "无法被移动或击倒"
+          },
+          "damage": "受到{die}点{type}伤害",
+          "heal": "恢复{die}点HP",
+          "status": "陷入{status}状态",
+          "cloud": "一片{radius}{unit}的云留在冲击点，持续{rounds}轮。在云中开始回合的生物必须通过DC {dc}的{ability}豁免，否则受到{die}点伤害。",
+          "cloudOne": "一片{radius}{unit}的云在冲击点停留1轮。在云中开始回合的生物必须通过DC {dc}的{ability}豁免，否则受到{die}点伤害。",
+          "cloudTyped": "一片{radius}{unit}的云留在冲击点，持续{rounds}轮。在云中开始回合的生物必须通过DC {dc}的{ability}豁免，否则受到{die}点{type}伤害。",
+          "cloudTypedOne": "一片{radius}{unit}的云在冲击点停留1轮。在云中开始回合的生物必须通过DC {dc}的{ability}豁免，否则受到{die}点{type}伤害。",
+          "cloudStatus": "豁免失败时还会陷入{status}状态。",
+          "light": "在{radius}{unit}半径内发出明亮光照，持续1轮",
+          "teleport": {
+            "away": "闪现远离至多{radius}{unit}，落到可见的空间",
+            "toward": "闪现靠近至多{radius}{unit}，落到可见的空间"
+          },
+          "brand": "被烙印 - 烙印持续期间，你和你的盟友每次命中它都额外造成{die}点伤害",
+          "brandTyped": "被烙印 - 烙印持续期间，你和你的盟友每次命中它都额外造成{die}点{type}伤害",
+          "contagion": "变得具有传染性 - 在它旁边结束回合的生物必须通过DC {dc}的{ability}豁免，否则受到影响并受到{die}点伤害",
+          "contagionWhile": "处于{status}状态时具有传染性 - 在它旁边结束回合的生物必须通过DC {dc}的{ability}豁免，否则受到影响并受到{die}点伤害",
+          "contagionTyped": "变得具有传染性 - 在它旁边结束回合的生物必须通过DC {dc}的{ability}豁免，否则受到影响并受到{die}点{type}伤害",
+          "contagionWhileTyped": "处于{status}状态时具有传染性 - 在它旁边结束回合的生物必须通过DC {dc}的{ability}豁免，否则受到影响并受到{die}点{type}伤害",
+          "allyDash": "附近一名盟友可以立即朝目标移动至多{die}×{pip}{unit}。",
+          "guardianRush": "佩戴者可以用反应移动到被击中的盟友旁边。若能到达，攻击者的攻击具有劣势，持续1轮。"
+        },
+        "forRound": "，持续1轮",
+        "forRounds": "，持续{rounds}轮",
+        "forRoundsDie": "，持续{die}轮",
+        "passiveAc": "装备时根据符文稀有度提供被动AC加值。"
+      },
+      "brandNote": "标记目标。烙印持续期间，之后每次命中它都额外造成一颗稀有度骰的伤害。",
+      "contagionNote": "在目标旁边结束回合的生物有可能被传染所选状态。",
+      "guardianNote": "佩戴者可以用反应移动到被击中的盟友旁边。若能到达，攻击者的攻击具有劣势。",
+      "tmpl": {
+        "mirageward": "在你的下个回合开始前无法进行借机攻击。",
+        "scorcheye": "在你的下个回合开始前无法从掩护或隐形中获益。",
+        "emberveil": "在其下个回合开始前无法再进入你所在的格子。",
+        "wardpulse": "在其下个回合结束前失去附赠动作。"
+      },
+      "issues": {
+        "head": "还不能锻造：",
+        "name": "给这枚符文起个名字。",
+        "actionsNone": "至少添加一个动作。",
+        "reminderText": "动作{index}(提醒)需要填写文字。",
+        "actionTrigger": "动作{index}的目标或类型已不适合当前的触发条件。",
+        "trigger": "选择一个适用于这个类别的触发条件。",
+        "other": "{message}"
+      }
+    },
+    "UpdateCheck": {
+      "Title": "Runic Items更新",
+      "Tooltip": "有可用更新：{version}",
+      "ViewHistory": "在GitHub上查看完整历史",
+      "NoNotes": "这个版本没有更新说明。",
+      "Close": "关闭"
+    },
+    "migration": {
+      "warnFound": "[Runic Items] 有{count}件物品引用了已不存在的符文。详情请看控制台。",
+      "magicalMissed": "[Runic Items] 有些符文武器未能标记为魔法武器。请重新加载后再试一次。",
+      "attuneFirst": "[Runic Items] 这些武器现在是魔法武器，需要同调后符文才会生效：{names}"
+    },
+    "rune": {
+      "stonecleft": {
+        "description": "命中时，目标进行一次DC 13的力量豁免，失败则被推开{die}×{pip}{unit}，且1轮内移动减半。重击时，其豁免自动失败。",
+        "descriptionNoDc": "命中时，目标进行一次力量豁免，失败则被推开{die}×{pip}{unit}，且1轮内移动减半。重击时，其豁免自动失败。"
+      },
+      "mirageward": {
+        "description": "命中时，目标在你的下个回合开始前失去进行借机攻击的能力。"
+      },
+      "emberbrand": {
+        "description": "重击时，目标被烙上余烬之火。在你的下个回合开始前，你和盟友每次命中目标都额外造成{die}点火焰或光耀伤害，伤害类型在烙印时随机决定。"
+      },
+      "sandgrasp": {
+        "description": "命中时，目标进行一次DC 15的力量豁免，失败则速度降低{die}×{pip}{unit}，直到其下个回合结束。",
+        "descriptionNoDc": "命中时，目标进行一次力量豁免，失败则速度降低{die}×{pip}{unit}，直到其下个回合结束。"
+      },
+      "ruinmark": {
+        "description": "命中时，目标的护甲出现裂痕。其AC降低2，持续{die}轮。任何攻击者都能利用这个破绽。"
+      },
+      "forgebell": {
+        "description": "命中时，符文如熔炉之钟般鸣响。{radius}{unit}内的一名盟友可以用反应朝目标移动至多{die}×{pip}{unit}。"
+      },
+      "burntrace": {
+        "description": "命中时，在目标身上留下焦痕。其攻击检定具有劣势，持续1轮。"
+      },
+      "sandhold": {
+        "description": "命中时，沙漠之沙在目标周围硬化。其移动速度降低{die}×{pip}{unit}，持续1轮。"
+      },
+      "ashcloud": {
+        "description": "命中时，一团裂隙灰烬在冲击点爆发，并持续3轮。云中你的敌人必须通过DC 14的体质豁免，否则中毒并受到{die}点毒素伤害，在云中开始回合时还要再豁免一次。",
+        "descriptionNoDc": "命中时，一团裂隙灰烬在冲击点爆发，并持续3轮。云中你的敌人必须通过体质豁免，否则中毒并受到{die}点毒素伤害，在云中开始回合时还要再豁免一次。"
+      },
+      "undertow": {
+        "description": "命中时，裂隙之力把目标朝你拖动{die}×{pip}{unit}。"
+      },
+      "scorcheye": {
+        "description": "命中时，沙漠热浪般的清晰视野剥去隐蔽。在你的下个回合开始前，目标无法从掩护或隐形中获益。"
+      },
+      "wasteblight": {
+        "description": "命中时，裂隙腐化在目标体内蔓延。在目标中毒期间，在它旁边结束回合的你的敌人必须通过DC 13的体质豁免，否则中毒并受到{die}点毒素伤害。",
+        "descriptionNoDc": "命中时，裂隙腐化在目标体内蔓延。在目标中毒期间，在它旁边结束回合的你的敌人必须通过体质豁免，否则中毒并受到{die}点毒素伤害。"
+      },
+      "emberveil": {
+        "description": "根据符文稀有度提供被动AC加值。被近战攻击命中时，攻击者被直线推开{die}×{pip}{unit}，并在其下个回合开始前无法再进入你所在的格子。"
+      },
+      "stonewarden": {
+        "description": "佩戴者进入浴血状态时，符文亮起并恢复{die}点HP。佩戴者在浴血状态下倒地时，符文也会亮起。每场战斗一次。"
+      },
+      "vanguard": {
+        "description": "盟友被近战攻击命中时，佩戴者可以用反应移动到那名盟友旁边。如果到达了盟友身边，攻击者在本轮结束前的所有攻击具有劣势。每场战斗一次。"
+      },
+      "wardpulse": {
+        "description": "被近战攻击命中时，攻击者进行一次DC 14的体质豁免，失败则失去附赠动作，直到其下个回合结束。每轮一次。",
+        "descriptionNoDc": "被近战攻击命中时，攻击者进行一次体质豁免，失败则失去附赠动作，直到其下个回合结束。每轮一次。"
+      },
+      "forgeshield": {
+        "description": "被近战攻击命中时，佩戴者{radius}{unit}内的盟友获得+2 AC，持续2轮。"
+      },
+      "ashenmantle": {
+        "description": "佩戴者首次进入浴血状态时，获得对所有伤害类型的抗性，持续1轮，且抗性生效期间无法被移动或击倒。每次休息一次。"
+      },
+      "ability": {
+        "str": {
+          "description": "每道铭刻的力量印记为所选属性+1。"
+        },
+        "dex": {
+          "description": "每道铭刻的敏捷印记为所选属性+1。"
+        },
+        "con": {
+          "description": "每道铭刻的体质印记为所选属性+1。"
+        },
+        "int": {
+          "description": "每道铭刻的智力印记为所选属性+1。"
+        },
+        "wis": {
+          "description": "每道铭刻的感知印记为所选属性+1。"
+        },
+        "cha": {
+          "description": "每道铭刻的魅力印记为所选属性+1。"
+        }
+      }
+    },
+    "validate": {
+      "notObject": "不是有效的符文定义。",
+      "name": "名称为必填项(最多60个字符)。",
+      "category": "类别必须是近战、远程或护甲。",
+      "color": "颜色必须是有效的十六进制值。",
+      "glyph": "字形为必填项。",
+      "glyphMode": "字形模式必须是路径或剪影。",
+      "glyphView": "字形视图必须是有效的SVG viewBox。",
+      "passiveAcType": "被动AC必须是true或false。",
+      "passiveAcCategory": "被动AC只适用于护甲符文。",
+      "triggerUnknown": "未知的触发条件：{trigger}。",
+      "triggerCategory": "{trigger}不适用于这个类别。",
+      "saveType": "豁免必须是对象或为空。",
+      "saveWho": "豁免方必须是目标、攻击者或自身。",
+      "saveWhoTrigger": "{who}不适用于这个触发条件。",
+      "saveAbility": "豁免属性无效。",
+      "saveDc": "豁免DC必须在5到30之间。",
+      "saveCritType": "重击自动失败必须是true或false。",
+      "usesPer": "使用限制必须是每轮、每场战斗或每次休息。",
+      "usesLands": "使用限制的豁免检定成功选项必须是开或关。",
+      "actionsCount": "添加1到8个动作。",
+      "actionType": "动作{index}的类型未知。",
+      "actionKey": "动作{index}需要一个键。",
+      "actionTypeTrigger": "动作{index}不适用于这个触发条件。",
+      "actionRounds": "动作{index}的持续时间必须是1到10轮。",
+      "actionRadius": "动作{index}的半径必须是{min}到{max}{unit}。",
+      "actionDc": "动作{index}的DC必须在5到30之间。",
+      "actionAbility": "动作{index}的豁免属性无效。",
+      "actionStatus": "动作{index}的状态未知。",
+      "actionAffectsCloud": "动作{index}的目标必须是全部或敌人。",
+      "actionImmediate": "动作{index}的立即标记必须是true或false。",
+      "actionAffectsContagion": "动作{index}的目标无效。",
+      "actionTargetPoint": "动作{index}必须以一个点为目标。",
+      "actionTargetTrigger": "动作{index}的目标不适用于这个触发条件。",
+      "actionOnSave": "动作{index}的豁免结果无效。",
+      "actionOnSaveHalf": "只有伤害动作可以因豁免减半。",
+      "actionDir": "动作{index}的方向必须是远离或靠近。",
+      "actionStat": "动作{index}的数值选项未知。",
+      "actionSpeeds": "动作{index}的速度选项未知。",
+      "actionKind": "动作{index}必须是伤害或治疗。",
+      "actionDtype": "动作{index}的伤害类型未知。",
+      "actionText": "动作{index}需要填写提醒文字。",
+      "actionDieType": "动作{index}的骰子公式必须是不超过40个字符的文字。",
+      "actionDieFormula": "动作{index}的骰子公式（{die}）无效。",
+      "comboGlyph": "组合字形为必填项。",
+      "comboRunesCount": "正好选择3枚不同的符文。",
+      "comboRuneUnresolved": "符文“{id}”已不存在。",
+      "comboRuneCategory": "三枚符文必须属于同一类别。",
+      "comboSkipSaveFor": "必定生效列表必须引用这三枚符文。",
+      "comboExtraActions": "最多添加4个额外动作。",
+      "comboDescription": "描述为必填项(最多400个字符)。",
+      "actionDistance": "动作{index}的传送距离必须是{options}{unit}之一。"
+    },
+    "store": {
+      "invalidJson": "无效的JSON：{message}",
+      "newerSchema": "这个文件需要更新版本的模组(结构版本{fileVersion}，当前安装最高支持{maxSchema})。",
+      "emptyImport": "文件中没有符文或组合。",
+      "runeImportError": "符文“{name}”：{errors}",
+      "comboImportError": "组合“{name}”：{message}",
+      "trioCoreCombo": "这三枚已构成一个核心组合。",
+      "trioCustomCombo": "这三枚已构成一个自定义组合。"
+    },
+    "narrate": {
+      "header": "{item}没有命中任何选定的目标。请手动结算：",
+      "saveGate": "{who}必须进行一次DC {dc}的{ability}豁免。",
+      "scripted": "{rune}对其目标结算。",
+      "teleport": {
+        "away": "{name}闪现远离至多{radius}{unit}。",
+        "toward": "{name}闪现靠近至多{radius}{unit}。"
+      },
+      "allyDash": "{radius}{unit}内的一名盟友可以朝目标移动至多{distance}{unit}。",
+      "guardianRush": "佩戴者可以用反应移动到被击中的盟友旁边。",
+      "contagionSave": "相邻的生物必须进行一次DC {dc}的{ability}豁免。",
+      "who": {
+        "self": "佩戴者",
+        "target": "目标",
+        "attacker": "攻击者",
+        "allies": "{radius}{unit}内的每名盟友",
+        "enemies": "{radius}{unit}内的每名敌人",
+        "area": "{radius}{unit}内的每个生物"
+      }
+    },
+    "cards": {
+      "trigger": {
+        "onHit": "{actor}命中{target}。",
+        "onCrit": "{actor}对{target}造成重击。",
+        "onMiss": "{actor}未命中{target}。",
+        "onKill": "{actor}将{target}的HP降至0。",
+        "onSpellCast": "{actor}施展了一个法术。",
+        "whenStruck": "{attacker}的近战攻击命中{actor}。",
+        "whenMissed": "{attacker}的近战攻击未命中{actor}。",
+        "halfHp": "{actor}进入浴血状态。",
+        "concBreak": "{actor}的专注结束。",
+        "proximity": "{attacker}进入{actor}的{distance}{unit}范围内。",
+        "allyStruck": "{attacker}的近战攻击命中{target}。",
+        "whenProne": "{actor}被击倒。",
+        "combatStart": "战斗开始。",
+        "turnStart": "{actor}的回合开始。",
+        "turnEnd": "{actor}的回合结束。",
+        "brandTick": "{actor}命中带有烙印的{target}。",
+        "cloudTick": "{target}在云中开始回合。",
+        "contagionSpread": "{target}在{attacker}旁边结束回合。",
+        "untargeted": "{actor}未选择目标就发动了攻击。",
+        "onHitSeveral": "{actor}命中了不止一个生物。",
+        "onCritSeveral": "{actor}对不止一个生物造成重击。"
+      },
+      "roll": {
+        "distance": "掷距离",
+        "speedLoss": "掷速度降低值",
+        "runeDamage": "掷符文伤害",
+        "healing": "掷治疗",
+        "duration": "掷持续时间",
+        "tempHp": "掷临时HP"
+      },
+      "rolled": {
+        "distance": "距离",
+        "speedLoss": "速度降低",
+        "runeDamage": "符文伤害",
+        "healing": "治疗",
+        "duration": "持续时间",
+        "tempHp": "临时HP"
+      },
+      "rollFlavor": "{rune}：{label}",
+      "rollSave": "掷{ability}豁免",
+      "savingThrow": "{ability}豁免，DC {dc}",
+      "savingThrowNoDc": "{ability}豁免",
+      "savePassed": "{name}豁免成功。",
+      "saveFailed": "{name}豁免失败。",
+      "saveAtTable": "请在桌上结算DC {dc}的{ability}豁免。",
+      "saveAtTableNoDc": "请在桌上结算{ability}豁免。",
+      "critFails": "重击使豁免自动失败。",
+      "alwaysLands": "组合取消了这次豁免。",
+      "noEffect": "豁免成功则无效果。",
+      "noDamage": "减半后{name}不受伤害。",
+      "push": "推离{from}，最多{distance}{unit}",
+      "speedHalved": "移动在1轮内减半",
+      "speedReduced": "速度降低{distance}{unit}，直到其下个回合结束",
+      "noOpportunity": "在{from}的下个回合开始前无法进行借机攻击",
+      "shielded": "在{from}的下个回合开始前免受借机攻击",
+      "rush": "移动到{ally}旁边",
+      "disadvantage": "本轮结束前的攻击检定具有劣势",
+      "mustReach": "{name}必须先到达{ally}旁边。",
+      "damage": "{total}点{type}伤害",
+      "damageHalf": "{total}点{type}伤害，因豁免成功而减半",
+      "heal": "恢复{total}点HP",
+      "moved": "移动了{distance}{unit}",
+      "targets": "目标",
+      "button": {
+        "applyPush": "应用推离",
+        "applyEffect": "应用效果",
+        "addReminder": "添加提醒",
+        "applyDamage": "应用伤害",
+        "applyHealing": "应用治疗",
+        "applyDisadvantage": "应用劣势",
+        "move": "移动{name}",
+        "useReaction": "使用反应",
+        "rush": "使用守护者冲锋",
+        "applyPull": "应用拉近",
+        "applyBlink": "应用闪现",
+        "applyTempHp": "应用临时HP",
+        "applyCondition": "应用状态",
+        "applyLight": "应用光照",
+        "placeCloud": "放置云",
+        "useTarget": "使用目标指示物",
+        "pick": "选择"
+      },
+      "chose": {
+        "useReaction": "已使用反应。",
+        "rush": "已使用守护者冲锋。"
+      },
+      "chosen": {
+        "useReaction": "{name}为{rune}使用了反应。",
+        "rush": "{name}使用了{rune}。"
+      },
+      "applied": "已应用",
+      "kept": "{name}身上更强的{effect}保留。",
+      "expired": "这次机会已经过去。",
+      "used": {
+        "round": "本轮已使用。",
+        "combat": "本场战斗已使用。",
+        "rest": "休息前已使用。"
+      },
+      "gmOnly": "GM可以替{name}操作。",
+      "ownerOnly": "{name}的玩家或GM可以操作。",
+      "gone": "{name}已不在这个场景中。",
+      "hiddenCreature": "一个隐藏的生物",
+      "notHere": "{name}不在你正在查看的场景中。请查看其所在的场景后再应用。",
+      "notOnLevel": "{name}在你没有查看的层级上。请查看该层级后再应用。",
+      "receipt": {
+        "moved": "{name}移动{distance}{unit}。",
+        "blocked": "{name}无法沿这条路继续前进。",
+        "held": "Ashen Mantle持续期间，{name}无法被移动或击倒。",
+        "heldBy": "{rune}持续期间，{name}无法被移动或击倒。",
+        "effect": "{name}获得{effect}。",
+        "damage": "{name}受到{amount}点{type}伤害。",
+        "heal": "{name}恢复{amount}点HP。",
+        "rolled": "掷出的是{rolled}。",
+        "rolledSaved": "掷出的是{rolled}，豁免后为{saved}。",
+        "damagePlain": "{name}受到{amount}点伤害。",
+        "cloud": "云已放置在符文生效时{name}所在的位置。",
+        "cloudHere": "云已放置在{name}处。"
+      },
+      "noSheet": "{name}没有角色卡，因此无法对其结算符文。",
+      "failed": "无法完成这一步。请确认指示物仍在场景中，然后重试。",
+      "gmLeft": "GM在应用时离开了。再次点击前，请先确认是否已经生效。",
+      "stat": {
+        "statAcBonus": "+2 AC",
+        "statAcPenalty": "AC降低2",
+        "statSpeedHalf": "移动减半",
+        "statSpeedHalfWalk": "步行速度减半",
+        "statSpeedZero": "速度降为0",
+        "statSpeedZeroWalk": "步行速度降为0",
+        "statDisadvAttack": "攻击检定具有劣势",
+        "statDisadvCheck": "属性检定具有劣势",
+        "statResistAll": "对所有伤害的抗性",
+        "statInitAdv": "先攻检定具有优势",
+        "statDenyBonus": "无附赠动作",
+        "statDenyReaction": "无反应",
+        "statImmovable": "无法被移动或击倒"
+      },
+      "slowed": "速度降低{distance}{unit}",
+      "slowedWalk": "步行速度降低{distance}{unit}",
+      "tempHp": "{total}点临时HP",
+      "condition": "状态：{status}",
+      "pull": "拉向{from}，最多{distance}{unit}",
+      "blinkAway": "闪现远离{from}，最多{distance}{unit}",
+      "blinkToward": "闪现接近{from}，最多{distance}{unit}",
+      "light": "{radius}{unit}半径的明亮光照",
+      "forRound": "{what}（1轮）",
+      "forRounds": "{what}（{rounds}轮）",
+      "untilTurnStart": "{what}（直到{name}的下个回合开始）",
+      "untilTurnEnd": "{what}（直到{name}的下个回合结束）",
+      "noConcealment": "无法受益于掩护或隐形",
+      "noReentry": "在自己的下个回合开始前无法进入{name}的空间",
+      "immovable": "无法被强制移动",
+      "disadvAttackCheck": "攻击检定和属性检定具有劣势",
+      "dash": "向{to}移动，最多{distance}{unit}",
+      "cloud": "以符文生效时{name}所在位置为中心、{radius}{unit}半径的云",
+      "cloudHere": "以{name}为中心、{radius}{unit}半径的云",
+      "branded": "每次被{by}或盟友命中时受到{die}点{type}伤害",
+      "brandedPlain": "每次被{by}或盟友命中时受到{die}点伤害",
+      "contagion": "可能传给在它旁边结束回合的生物",
+      "contagionWhile": "处于{status}状态时，可能传给在它旁边结束回合的生物",
+      "damagePlain": "{total}点伤害",
+      "applying": "{user}正在应用。",
+      "unfinished": "{user}开始应用后没有完成。再次应用前请先确认。",
+      "swing": {
+        "subtitle": "等待目标",
+        "rule": "掷这次攻击时没有选定目标，所以它的符文在等待。把被攻击的生物选为目标，然后点击“使用目标指示物”。掷骰结果会与该生物的AC比较，符文从那里继续。",
+        "what": "把掷骰结果与你选为目标的指示物比较，并发出武器符文的卡片。",
+        "targetFirst": "没有选定目标。先把被攻击的生物选为目标，再点一次。",
+        "otherScene": "这次攻击是在另一个场景掷的。请查看那个场景来选择目标。",
+        "aimed": "{actor}的攻击与{targets}比较。",
+        "hit": "命中",
+        "miss": "未命中",
+        "waiting": "需要有GM在线才能结算。",
+        "subtitleDone": "已选择目标",
+        "ruleDone": "掷这次攻击时没有选定目标。目标是之后选的。要把符文用在另一个生物上，把它选为目标，再点一次“使用目标指示物”。已经应用的内容会保留。",
+        "pickRule": "这次攻击命中了不止一个生物，而它的符文只影响其中一个。点击该生物旁边的“选择”，符文从那里继续。",
+        "pickRuleDone": "这次攻击命中了不止一个生物，而它的符文只影响其中一个。要把符文用在另一个生物上，点击它旁边的“选择”。已经应用的内容会保留。",
+        "pickWhat": "掷骰结果命中了不止一个生物。“选择”会为该生物发出武器符文的卡片。",
+        "pickFor": "选择{name}",
+        "picked": "{actor}的符文为{target}发出。"
+      },
+      "byHand": {
+        "rule": "{gm}当时正在查看另一个场景，所以这次移动没有执行。查看该场景后点击按钮，或手动移动指示物。",
+        "ruleLevel": "{gm}当时正在查看另一个层级，所以这次移动没有执行。查看该层级后点击按钮，或手动移动指示物。"
+      }
+    },
+    "movement": {
+      "forced": "强制移动"
+    }
+  }
+}

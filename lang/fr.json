@@ -1,0 +1,1110 @@
+{
+  "gm-runic-items": {
+    "panel": {
+      "title": "Runecraft solvarien",
+      "power": "Pouvoir runique",
+      "empowerment": "Renforcement runique",
+      "empowermentHint": "chaque inscription ajoute +1 à la caractéristique choisie",
+      "legacy": "Héritage runique",
+      "feat": "Don",
+      "spell": "Sort"
+    },
+    "rarity": {
+      "Common": "Commun",
+      "Uncommon": "Peu commun",
+      "Rare": "Rare",
+      "VeryRare": "Très rare",
+      "Legendary": "Légendaire"
+    },
+    "picker": {
+      "title": "Quelle cible ?",
+      "intro": "{item} a touché plusieurs cibles. Choisissez celle que ses runes affectent.",
+      "away": "à {distance} {unit}",
+      "declined": "Aucun effet de rune de {item} n'a été appliqué.",
+      "remove": "Retirer",
+      "searchFeats": "Rechercher des dons...",
+      "searchSpells": "Rechercher des sorts...",
+      "loading": "Chargement des données des compendiums...",
+      "showingFirst": "Affichage des {limit} premiers sur {total} - tapez pour filtrer",
+      "countAvailable": "{total} {type} disponibles",
+      "noMatch": "Aucun {type} ne correspond à « {query} »",
+      "typeFeats": "dons",
+      "typeSpells": "sorts",
+      "featInscribed": "Don gravé dans cet objet.",
+      "spellInscribed": "Sort de niveau {level} gravé dans cet objet."
+    },
+    "notify": {
+      "legacyGranted": "Héritage runique : « {name} » accordé à {actor}.",
+      "legacyEquipRequired": "Héritage runique : « {item} » doit être équipé pour que l'octroi prenne effet.",
+      "legacyAttuneRequired": "Héritage runique : « {item} » doit être équipé et harmonisé pour que l'octroi prenne effet.",
+      "grantedBy": "Accordé par {item}",
+      "cacheCleared": "[Runic Items] Cache des compendiums vidé.",
+      "cacheReady": "[Runic Items] Cache prêt : {feats} dons et {spells} sorts dans {packs} compendiums."
+    },
+    "settings": {
+      "minRoleToEdit": {
+        "name": "Rôle minimum pour modifier les runes",
+        "hint": "Le rôle d'utilisateur le plus bas qui peut ouvrir les sélecteurs de runes et attribuer des runes. Les rôles de ce niveau ou plus ont accès. Par exemple, choisir Joueur de confiance donne aussi accès à Assistant MJ et à MJ. Par défaut, seulement le MJ."
+      },
+      "cacheInfo": {
+        "name": "Cache des compendiums",
+        "hint": "Les dons et les sorts sont indexés depuis les compendiums chargés à la première utilisation. Utilisez les boutons ci-dessous pour gérer le cache à la main."
+      },
+      "cacheLabel": "Cache des compendiums",
+      "clearCache": "Vider le cache",
+      "refreshCache": "Actualiser le cache",
+      "refreshing": "Actualisation...",
+      "cacheNotes": "Les dons et les sorts sont indexés depuis les compendiums chargés à la première utilisation de chaque session. Vider vide le cache. Actualiser le vide puis le reconstruit depuis les compendiums chargés.",
+      "automationMode": {
+        "name": "Automatisation des runes",
+        "hint": "Automatique résout les runes dès qu'elles se déclenchent. Avec Cartes de tchat, chaque rune publie sa règle dans le tchat, avec des boutons pour lancer ses dés et appliquer les résultats.",
+        "auto": "Automatique",
+        "cards": "Cartes de tchat"
+      },
+      "narrateUntargeted": {
+        "name": "Décrire les attaques runiques sans cible",
+        "hint": "Publie une carte dans le tchat quand une attaque avec une arme runique n'a aucune cible. Automatique lance les dés et décrit ce que ses runes auraient fait, et Cartes de tchat attend que vous choisissiez la cible. Un 1 naturel ne publie rien."
+      },
+      "forgeWindowLabel": "Fenêtre de la Forge runique",
+      "forgeWindowReset": "Réinitialiser la taille",
+      "forgeWindowNotes": "Remet la Forge runique à sa taille par défaut au centre de l'écran. Utilisez-le si la fenêtre devient trop grande ou hors de portée.",
+      "forgeWindowDone": "Taille de la fenêtre de la Forge runique réinitialisée."
+    },
+    "presets": {
+      "save": "Enregistrer le préréglage",
+      "load": "Charger un préréglage",
+      "dialogTitle": "Enregistrer les runes",
+      "namePlaceholder": "Nom du préréglage...",
+      "saved": "Préréglage « {name} » enregistré.",
+      "applied": "Préréglage « {name} » appliqué.",
+      "deleted": "Préréglage « {name} » supprimé.",
+      "empty": "Aucun préréglage enregistré pour ce type d'objet.",
+      "settingsTitle": "Préréglages de runes",
+      "settingsHint": "Voir et supprimer les configurations de runes enregistrées.",
+      "delete": "Supprimer",
+      "melee": "Corps à corps",
+      "ranged": "À distance",
+      "armor": "Armure",
+      "noneForCategory": "Pas encore de préréglage {category}.",
+      "confirmDelete": "Supprimer le préréglage « {name} » ?",
+      "metaEmp": "Inscriptions de renforcement : {count}",
+      "metaFeat": "Don gravé",
+      "metaSpell": "Sort gravé"
+    },
+    "combo": {
+      "label": "Combo",
+      "description": {
+        "ember-surge": "Sur un critique d'Emberbrand, la fissure de CA de Ruinmark s'applique à toutes les attaques tant que la cible brûle, et Forgebell appelle d'un coup tous les alliés proches.",
+        "rift-break": "Quand Stonecleft touche, Sandgrasp se déclenche sans jet de sauvegarde et Mirageward protège tout le groupe des attaques d'opportunité pendant le round.",
+        "crystal-anchor": "La traction d'Undertow déclenche Sandhold automatiquement et réduit la vitesse à zéro, tandis que la désorientation de Burntrace s'étend à tous les tests de caractéristique.",
+        "blight-field": "Le nuage d'Ashcloud suit la cible infectée quand elle se déplace. Quiconque est dans le nuage perd l'abri et l'invisibilité.",
+        "ironwall": "La poussée d'Emberveil déclenche Wardpulse sans jet de sauvegarde, et le bonus de CA de Forgeshield s'étend à tous les alliés dans un rayon de {radius} {unit}.",
+        "morrains-resolve": "La Ruée du gardien devient une action gratuite, une fois par round. Le défenseur se précipite pour protéger ses alliés sans dépenser sa réaction."
+      }
+    },
+    "crack": {
+      "statOverCap": "{stats} au-dessus du maximum (30)",
+      "featMissing": "Don introuvable dans les compendiums",
+      "spellMissing": "Sort introuvable dans les compendiums",
+      "featDuplicate": "Don déjà accordé par {item}",
+      "spellDuplicate": "Sort déjà accordé par {item}"
+    },
+    "combat": {
+      "emberveil": {
+        "pushed": "Emberveil de {target} repousse {attacker} de {distance} {unit}, qui ne peut plus revenir dans son espace."
+      },
+      "forgeshield": {
+        "allies": "Les alliés dans un rayon de {radius} {unit} autour de {target} gagnent +2 à la CA pendant 2 rounds grâce à Forgeshield."
+      },
+      "wardpulse": {
+        "blocked": "{attacker} rate son jet de sauvegarde de CON et perd son action bonus.",
+        "resisted": "{attacker} résiste à Wardpulse."
+      },
+      "vanguard": {
+        "dialogTitle": "Vanguard - Ruée du gardien",
+        "dialogContent": "<p>{actor} : utiliser la Ruée du gardien pour protéger {ally} ?</p>",
+        "dialogFreeAction": "<p>{actor} : utiliser la Ruée du gardien (action gratuite) pour protéger {ally} ?</p>",
+        "noPosition": "{actor} n'a pas trouvé de position adjacente valide.",
+        "rushed": "{actor} se précipite pour protéger {ally}. {attacker} a un désavantage à toutes ses attaques jusqu'à la fin du round.",
+        "partial": "{actor} se précipite vers {ally} mais n'arrive pas à temps. {attacker} ne subit aucune pénalité."
+      },
+      "stonewarden": {
+        "flared": "La rune Stonewarden de {name} s'embrase quand il passe en sang et lui rend {total} PV.",
+        "prone": "Stonewarden pulse quand {name} tombe à terre en sang et lui rend {total} PV."
+      },
+      "ashenmantle": {
+        "erupted": "Ashen Mantle de {name} entre en éruption. Il gagne la résistance à tous les dégâts et ne peut être ni déplacé ni jeté à terre ce round."
+      },
+      "stonecleft": {
+        "pushed": "Stonecleft repousse {target} de {distance} {unit} et le déséquilibre.",
+        "resisted": "{target} résiste à Stonecleft.",
+        "autofail": "Un coup critique de Stonecleft projette {target} de {distance} {unit} en arrière."
+      },
+      "mirageward": {
+        "active": "Mirageward scintille autour de {target}. Il ne peut pas faire d'attaque d'opportunité avant le prochain tour de {attacker}."
+      },
+      "emberbrand": {
+        "ignited": "{target} est marqué au feu des braises. {actor} et ses alliés infligent {die} dégâts de {dtype} en plus chaque fois qu'ils le touchent, jusqu'au prochain tour de {actor}.",
+        "tick": "{name} subit {total} dégâts de {dtype} supplémentaires dus à Emberbrand."
+      },
+      "sandgrasp": {
+        "seized": "Une poigne du désert saisit {target}. Sa vitesse est réduite de {penalty} {unit}.",
+        "resisted": "{target} résiste à Sandgrasp."
+      },
+      "ruinmark": {
+        "cracked": "Ruinmark fissure la garde de {target}. CA -2 pendant {rounds} rounds."
+      },
+      "forgebell": {
+        "rang": "Forgebell sonne. {ally} peut utiliser sa réaction pour se déplacer de {distance} {unit} au maximum vers la cible.",
+        "moved": "Forgebell sonne. {ally} se déplace automatiquement de {distance} {unit} vers {target}, et il reste {remaining} {unit} du déplacement de réaction à {ally}.",
+        "blocked": "Forgebell sonne, mais {ally} n'a pas de chemin libre vers {target}. Les {distance} {unit} du déplacement de réaction restent disponibles.",
+        "dialogTitle": "Forgebell - Réaction",
+        "anAlly": "un allié",
+        "noAllies": "aucun allié à portée",
+        "nearbyAllies": "alliés proches"
+      },
+      "burntrace": {
+        "marked": "Burntrace marque {target}, qui a un désavantage à ses attaques pendant 1 round."
+      },
+      "sandhold": {
+        "held": "Sandhold réduit le déplacement de {target} de {penalty} {unit}."
+      },
+      "ashcloud": {
+        "erupted": "Ashcloud entre en éruption. Les ennemis de l'attaquant dans le nuage doivent réussir un jet de sauvegarde ou être empoisonnés.",
+        "failed": "{name} rate son jet de sauvegarde et subit {total} dégâts de poison."
+      },
+      "undertow": {
+        "pulled": "Undertow traîne {target} de {distance} {unit} vers {actor}."
+      },
+      "scorcheye": {
+        "stripped": "Scorcheye prive {target} de ce qui le dissimule. Il ne peut pas utiliser d'abri ni d'invisibilité avant votre prochain tour."
+      },
+      "wasteblight": {
+        "poisoned": "Wasteblight infecte {target}. Les ennemis de l'attaquant qui finissent leur tour à côté risquent d'attraper la corruption.",
+        "spread": "{name} rate son jet de sauvegarde et subit {total} dégâts de poison car Wasteblight se propage.",
+        "resisted": "{name} résiste à la propagation de Wasteblight."
+      },
+      "noGm": "Impossible d'exécuter les runes. Un MJ doit être connecté."
+    },
+    "effects": {
+      "emberveilBlocked": "Repoussé par Emberveil. Ne peut pas entrer dans l'espace de {target} avant le début de son prochain tour.",
+      "wardpulseBlock": "Action bonus bloquée par Wardpulse jusqu'à la fin de son prochain tour.",
+      "forgeshield": "CA augmentée de 2 pendant 2 rounds par l'aura de Forgeshield.",
+      "vanguardDisadvantage": "Désavantage à tous les jets d'attaque jusqu'à la fin du round à cause de la Ruée du gardien.",
+      "stonecleft": "Vitesse de déplacement réduite de moitié pendant 1 round à cause de Stonecleft.",
+      "mirageward": "Ne peut pas faire d'attaque d'opportunité avant le début du prochain tour de {attacker} à cause de Mirageward.",
+      "miragewardParty": "À l'abri des attaques d'opportunité jusqu'au début du prochain tour de {attacker} grâce à Mirageward.",
+      "ruinmark": "CA réduite de 2 pendant {rounds} round(s) à cause de Ruinmark.",
+      "emberbranded": "Marqué par Emberbrand. Celui qui l'a marqué et ses alliés infligent {die} dégâts de {dtype} en plus chaque fois qu'ils touchent cette créature.",
+      "sandgrasp": "Vitesse de déplacement réduite de {penalty} {unit} à cause de Sandgrasp.",
+      "burntrace": "Marqué par Burntrace. Désavantage aux jets d'attaque pendant 1 round.",
+      "burntraceAnchored": "Marqué par Burntrace. Désavantage aux jets d'attaque et aux tests de caractéristique pendant 1 round.",
+      "sandhold": "Vitesse de déplacement réduite de {penalty} {unit} à cause de Sandhold.",
+      "sandholdAnchored": "Vitesse de déplacement réduite à 0 à cause de Sandhold (ancré).",
+      "scorcheye": "Privé de ce qui le dissimule par Scorcheye. Ne peut pas bénéficier d'un abri ni d'invisibilité avant le début du prochain tour de {attacker}.",
+      "scorcheyeBlightField": "Privé de ce qui le dissimule par Scorcheye tant qu'il est dans le champ infecté. Ne peut pas bénéficier d'un abri ni d'invisibilité.",
+      "wasteblight": "Infecté par Wasteblight et empoisonné. Les ennemis de celui qui l'a infecté risquent d'attraper la corruption s'ils finissent leur tour à côté.",
+      "ashenmantleResistance": "Résistance à tous les types de dégâts pendant 1 round grâce à Ashen Mantle.",
+      "ashenmantleImmovable": "Ne peut être ni déplacé, ni poussé, ni jeté à terre pendant 1 round grâce à Ashen Mantle.",
+      "armorAc": "CA augmentée de {bonus} grâce à la Garde runique."
+    },
+    "common": {
+      "close": "Fermer",
+      "cancel": "Annuler",
+      "confirm": "Confirmer"
+    },
+    "effectNames": {
+      "emberveilBlocked": "Bloqué par Emberveil",
+      "bonusActionBlocked": "Action bonus bloquée",
+      "forgeshield": "Forgeshield",
+      "vanguardDisadvantage": "Désavantage (Ruée du gardien)",
+      "stonecleft": "Déséquilibré (Stonecleft)",
+      "mirageward": "Mirageward",
+      "miragewardParty": "Mirageward (groupe)",
+      "ruinmark": "Ruinmark (CA fissurée)",
+      "emberbranded": "Emberbranded",
+      "sandgrasp": "Sandgrasp",
+      "burntrace": "Burntrace",
+      "burntraceAnchored": "Burntrace (ancré)",
+      "sandhold": "Sandhold",
+      "sandholdAnchored": "Sandhold (ancré)",
+      "scorcheye": "Scorcheye",
+      "scorcheyeBlightField": "Scorcheye (Blight Field)",
+      "wasteblight": "Wasteblight",
+      "ashenmantle": "Ashen Mantle",
+      "ashenmantleImmovable": "Ashen Mantle (inamovible)",
+      "armorAc": "Garde runique ({item})",
+      "empowerment": "Renforcement runique ({item})"
+    },
+    "saves": {
+      "wardpulse": "Wardpulse (DD {dc})",
+      "wardpulseNoDc": "Wardpulse",
+      "stonecleft": "Stonecleft (DD {dc})",
+      "stonecleftNoDc": "Stonecleft",
+      "sandgrasp": "Sandgrasp (DD {dc})",
+      "sandgraspNoDc": "Sandgrasp",
+      "ashcloud": "Ashcloud (DD {dc})",
+      "ashcloudNoDc": "Ashcloud",
+      "wasteblight": "Propagation de Wasteblight (DD {dc})",
+      "wasteblightNoDc": "Propagation de Wasteblight"
+    },
+    "engine": {
+      "saveFlavor": "{rune} (DD {dc})",
+      "saveFlavorNoDc": "{rune}",
+      "resisted": "{name} résiste à {rune}.",
+      "pushed": "{name} est repoussé de {distance} {unit}.",
+      "pulled": "{name} est traîné de {distance} {unit}.",
+      "moveBlocked": "{name} ne peut pas être déplacé. Aucun chemin libre.",
+      "damaged": "{name} subit {total} dégâts de {type}.",
+      "damagedHalf": "{name} subit {total} dégâts de {type} (réduits de moitié par le jet de sauvegarde).",
+      "healed": "{name} récupère {total} PV.",
+      "tempHp": "{name} gagne {total} PV temporaires.",
+      "status": "{name} est {status}.",
+      "reminder": "{name} : {text}.",
+      "cloud": "{rune} laisse un nuage persistant au point d'impact.",
+      "cloudTick": "{name} rate son jet de sauvegarde et subit {total} dégâts dans le nuage de {rune}.",
+      "cloudTickTyped": "{name} rate son jet de sauvegarde et subit {total} dégâts de {dtype} dans le nuage de {rune}.",
+      "light": "{name} émet une lumière vive dans un rayon de {radius} {unit}.",
+      "lightDesc": "Émet une lumière vive grâce à {rune}.",
+      "statAcBonus": "{name} gagne +2 à la CA.",
+      "statAcBonusDesc": "CA augmentée de 2 grâce à {rune}.",
+      "statAcPenalty": "La CA de {name} est réduite de 2.",
+      "statAcPenaltyDesc": "CA réduite de 2 à cause de {rune}.",
+      "statSpeedPenalty": "La vitesse de {name} est réduite de {penalty} {unit}.",
+      "statSpeedPenaltyDesc": "Vitesse de déplacement réduite de {penalty} {unit} à cause de {rune}.",
+      "statSpeedPenaltyWalk": "La vitesse de marche de {name} est réduite de {penalty} {unit}.",
+      "statSpeedPenaltyWalkDesc": "Vitesse de marche réduite de {penalty} {unit} à cause de {rune}.",
+      "statSpeedHalf": "Le déplacement de {name} est réduit de moitié.",
+      "statSpeedHalfDesc": "Vitesse de déplacement réduite de moitié à cause de {rune}.",
+      "statSpeedHalfWalk": "La vitesse de marche de {name} est réduite de moitié.",
+      "statSpeedHalfWalkDesc": "Vitesse de marche réduite de moitié à cause de {rune}.",
+      "statSpeedZero": "La vitesse de {name} est réduite à 0.",
+      "statSpeedZeroDesc": "Vitesse de déplacement réduite à 0 à cause de {rune}.",
+      "statSpeedZeroWalk": "La vitesse de marche de {name} est réduite à 0.",
+      "statSpeedZeroWalkDesc": "Vitesse de marche réduite à 0 à cause de {rune}.",
+      "statDisadvAttack": "{name} a un désavantage aux jets d'attaque.",
+      "statDisadvAttackDesc": "Désavantage aux jets d'attaque à cause de {rune}.",
+      "statInitAdv": "{name} lance l'initiative avec avantage.",
+      "statInitAdvDesc": "Avantage à l'initiative grâce à {rune}.",
+      "statResistAll": "{name} gagne la résistance à tous les dégâts.",
+      "statResistAllDesc": "Résistance à tous les types de dégâts grâce à {rune}.",
+      "statDisadvCheck": "{name} a un désavantage aux tests de caractéristique.",
+      "statDisadvCheckDesc": "Désavantage aux tests de caractéristique à cause de {rune}.",
+      "lastsRound": "Dure 1 round.",
+      "lastsRounds": "Dure {rounds} rounds.",
+      "brand": "{name} est marqué : les coups de {by} et de ses alliés infligent {die} dégâts en plus.",
+      "brandTyped": "{name} est marqué : les coups de {by} et de ses alliés infligent {die} dégâts de {dtype} en plus.",
+      "brandDesc": "Les coups de {by} et de ses alliés contre cette créature infligent {die} dégâts en plus ({rune}).",
+      "brandDescTyped": "Les coups de {by} et de ses alliés contre cette créature infligent {die} dégâts de {dtype} en plus ({rune}).",
+      "brandTick": "{name} subit {total} dégâts supplémentaires dus à {rune}.",
+      "brandTickTyped": "{name} subit {total} dégâts de {dtype} supplémentaires dus à {rune}.",
+      "contagion": "{name} devient contagieux.",
+      "contagionDesc": "Les créatures qui finissent leur tour à côté de cette créature doivent réussir un jet de sauvegarde ou être affectées ({rune}).",
+      "contagionWhileDesc": "Tant que cette créature est {status}, les créatures qui finissent leur tour à côté d'elle doivent réussir un jet de sauvegarde ou être affectées ({rune}).",
+      "contagionSpread": "{rune} affecte {name}, qui subit {total} dégâts.",
+      "contagionSpreadTyped": "{rune} affecte {name}, qui subit {total} dégâts de {dtype}.",
+      "contagionResisted": "{name} résiste à {rune}.",
+      "allyDashNone": "La rune appelle, mais aucun allié n'est à portée pour répondre (jusqu'à {distance} {unit}).",
+      "allyDashPick": "Choisissez un allié qui se déplace de {distance} {unit} au maximum vers la cible.",
+      "allyDashMoved": "{ally} se déplace de {distance} {unit} vers {target}.",
+      "allyDashBlocked": "{ally} ne trouve pas de chemin vers {target} (jusqu'à {distance} {unit}).",
+      "guardianRushConfirm": "{actor} : utiliser votre réaction pour vous précipiter aux côtés de {ally} ?",
+      "guardianRushNoPath": "{name} ne peut pas atteindre une position adjacente à l'allié.",
+      "guardianRushPartial": "{name} se précipite vers {ally} mais n'atteint pas ses côtés.",
+      "guardianRush": "{name} se précipite aux côtés de {ally}. {attacker} a un désavantage à ses attaques pendant 1 round.",
+      "misconfigured": "{name} est mal configurée et a été ignorée. Ouvrez la Forge runique pour la corriger.",
+      "statDenyBonus": "{name} perd son action bonus.",
+      "statDenyReaction": "{name} perd sa réaction.",
+      "statDenyBonusDesc": "Action bonus refusée par {rune}.",
+      "statDenyReactionDesc": "Réaction refusée par {rune}.",
+      "statImmovable": "{name} ne peut être ni déplacé ni jeté à terre.",
+      "statImmovableDesc": "Ne peut être ni déplacé ni jeté à terre grâce à {rune}.",
+      "teleportToward": "{name} se téléporte {distance} {unit} plus près.",
+      "teleportAway": "{name} se téléporte {distance} {unit} plus loin.",
+      "teleportBlocked": "{name} ne peut pas se téléporter. Aucun espace visible dans cette direction."
+    },
+    "runeforge": {
+      "title": "Forge runique",
+      "openTitle": "Ouvrir la Forge runique",
+      "keybind": "Ouvrir la Forge runique",
+      "missingRune": "Rune inconnue",
+      "missingRuneDesc": "La définition de cette rune n'existe pas dans ce monde. Réimportez-la ou videz l'emplacement.",
+      "cursedName": "Rune non identifiée",
+      "cursedDesc": "Ses marques résistent à la lecture.",
+      "tabs": {
+        "library": "Bibliothèque de runes",
+        "editor": "Éditeur de runes",
+        "combo": "Éditeur de combos"
+      },
+      "lib": {
+        "new": "+ Forger une rune",
+        "import": "Importer un JSON",
+        "export": "Tout exporter",
+        "coreMelee": "De base - Corps à corps",
+        "coreRanged": "De base - À distance",
+        "coreArmor": "De base - Armure",
+        "empty": "Rien pour l'instant.",
+        "core": "De base",
+        "customBadge": "Perso",
+        "confirmDelete": "Supprimer la rune « {name} » ? Les objets qui l'utilisent afficheront un emplacement de rune inconnue.",
+        "deleted": "Rune « {name} » supprimée.",
+        "saved": "Rune « {name} » forgée.",
+        "importResult": "{runes} runes et {combos} combos importés.",
+        "importErrors": "Certaines entrées ont été ignorées : {errors}",
+        "exportDone": "Runes personnalisées exportées dans un fichier JSON.",
+        "customMelee": "Perso - Corps à corps",
+        "customRanged": "Perso - À distance",
+        "customArmor": "Perso - Armure",
+        "collapseAll": "Tout replier",
+        "expandAll": "Tout déplier",
+        "filterAll": "Toutes",
+        "filterCustom": "Perso",
+        "filterCore": "De base"
+      },
+      "locked": {
+        "text": "C'est une rune de base. Elle est fournie avec le module et ne peut pas être modifiée. Dupliquez-la pour partir d'elle.",
+        "duplicate": "Dupliquer",
+        "copySuffix": "(copie)",
+        "new": "En créer une nouvelle"
+      },
+      "step": {
+        "identity": "Identité",
+        "trigger": "Déclencheur",
+        "save": "Jet de sauvegarde",
+        "limit": "Limite d'utilisation",
+        "actions": "Actions - exécutées de haut en bas"
+      },
+      "identity": {
+        "namePh": "Nom de la rune...",
+        "browse": "Choisir un fichier SVG...",
+        "cursed": "Maudite - cache le vrai nom et l'effet de la rune jusqu'à l'identification de l'objet",
+        "cursedShort": "Maudite",
+        "passiveAc": "CA passive - donne le bonus de CA de rareté tant qu'elle est équipée"
+      },
+      "trigger": {
+        "onHit": {
+          "name": "Au toucher",
+          "desc": "Se déclenche à chaque fois que l'attaque de cette arme touche."
+        },
+        "onCrit": {
+          "name": "Sur un coup critique",
+          "desc": "Se déclenche seulement sur un coup critique."
+        },
+        "whenStruck": {
+          "name": "Quand frappé",
+          "desc": "Se déclenche quand le porteur est touché par une attaque au corps à corps."
+        },
+        "halfHp": {
+          "name": "En sang",
+          "desc": "Se déclenche quand des dégâts font passer le porteur en sang, à la moitié de ses PV ou moins sauf si votre monde le change."
+        },
+        "turnStart": {
+          "name": "Aura en début de tour",
+          "desc": "Se déclenche au début du tour du possesseur et affecte les créatures dans un rayon de {radius} {unit}."
+        },
+        "onMiss": {
+          "name": "Sur un échec",
+          "desc": "Se déclenche quand l'attaque de cette arme rate."
+        },
+        "onKill": {
+          "name": "Sur une mise à mort",
+          "desc": "Se déclenche quand cette arme fait tomber une cible à 0 PV."
+        },
+        "onSpellCast": {
+          "name": "Au lancement d'un sort",
+          "desc": "Se déclenche quand le manieur lance un sort."
+        },
+        "whenMissed": {
+          "name": "Quand raté",
+          "desc": "Se déclenche quand une attaque au corps à corps rate le porteur."
+        },
+        "concBreak": {
+          "name": "Fin de concentration",
+          "desc": "Se déclenche quand la concentration du porteur prend fin."
+        },
+        "proximity": {
+          "name": "Approche d'un ennemi",
+          "desc": "Se déclenche en combat quand un ennemi arrive pour la première fois à {radius} {unit} ou moins du porteur."
+        },
+        "combatStart": {
+          "name": "Début du combat",
+          "desc": "Se déclenche une fois pour le possesseur au début du combat."
+        },
+        "turnEnd": {
+          "name": "Aura en fin de tour",
+          "desc": "Se déclenche à la fin du tour du possesseur et affecte les créatures dans un rayon de {radius} {unit}."
+        },
+        "allyStruck": {
+          "name": "Allié frappé",
+          "desc": "Se déclenche pour le porteur quand un allié en combat est touché par une attaque au corps à corps."
+        },
+        "whenProne": {
+          "name": "Quand à terre",
+          "desc": "Se déclenche quand le porteur est jeté à terre."
+        }
+      },
+      "save": {
+        "enable": "Un jet de sauvegarde peut résister à cette rune",
+        "who": "Qui se sauvegarde",
+        "ability": "Caractéristique",
+        "dc": "DD",
+        "critAuto": "Les coups critiques font rater le jet de sauvegarde automatiquement"
+      },
+      "who": {
+        "target": "La cible touchée",
+        "attacker": "L'attaquant",
+        "self": "Le manieur",
+        "selfArmor": "Le porteur",
+        "allies": "Alliés à portée",
+        "enemies": "Ennemis à portée",
+        "area": "Créatures dans la zone"
+      },
+      "limit": {
+        "none": "Illimité",
+        "round": "Une fois par round",
+        "combat": "Une fois par combat",
+        "rest": "Une fois par repos",
+        "lands": "Un jet de sauvegarde réussi ne l'utilise pas"
+      },
+      "act": {
+        "add": "+ Ajouter une action",
+        "applies": "S'applique à",
+        "onSave": "Sauvegarde réussie",
+        "negate": "Annulé",
+        "half": "Moitié",
+        "full": "S'applique toujours",
+        "remove": "Supprimer",
+        "radius": "Rayon",
+        "feet": "{value} {unit}",
+        "duration": "Durée",
+        "rounds": "{rounds} rd",
+        "roundsDie": "Dé de rareté",
+        "affects": "Affecte",
+        "immediate": "Éclate dès qu'il est posé",
+        "status": "État si la sauvegarde rate",
+        "statusNone": "Aucun",
+        "distance": "Distance",
+        "direction": "Direction",
+        "effect": "Effet",
+        "speeds": "Vitesses",
+        "mode": "Mode",
+        "damageType": "Type de dégâts",
+        "damageTypeNone": "Aucun",
+        "condition": "État",
+        "dieRange": {
+          "damage": "{min} - {max} dégâts",
+          "healing": "{min} - {max} PV soignés",
+          "tempHp": "{min} - {max} PV temporaires",
+          "cloudDamage": "{min} - {max} dégâts par round",
+          "rounds": "{min} - {max} rounds"
+        },
+        "die": "Dé imposé",
+        "diePlaceholder": "Valeur du dé",
+        "dieDefault": "Utilise le dé de rareté de l'objet",
+        "dieInvalid": "Formule de dés non valide",
+        "dieWarn": "Peut monter jusqu'à {max}, bien au-dessus des {ceiling} habituels. Vérifiez que c'est bien ce que vous voulez.",
+        "dieRangeDistance": "{min} - {max} {unit}",
+        "durationDie": "Durée imposée"
+      },
+      "action": {
+        "move": {
+          "label": "Pousser / tirer le token"
+        },
+        "stat": {
+          "label": "Modifier une statistique"
+        },
+        "damage": {
+          "label": "Dégâts / soins"
+        },
+        "status": {
+          "label": "Appliquer un état"
+        },
+        "reminder": {
+          "label": "Effet de rappel"
+        },
+        "cloud": {
+          "label": "Nuage persistant"
+        },
+        "light": {
+          "label": "Lumière du token"
+        },
+        "teleport": {
+          "label": "Téléportation"
+        },
+        "brand": {
+          "label": "Marque"
+        },
+        "contagion": {
+          "label": "Contagion"
+        },
+        "allyDash": {
+          "label": "Course d'allié"
+        },
+        "guardianRush": {
+          "label": "Ruée du gardien"
+        }
+      },
+      "opt": {
+        "move": {
+          "away": "Repousser",
+          "toward": "Attirer"
+        },
+        "stat": {
+          "acBonus": "CA +2",
+          "acPenalty": "CA -2",
+          "speedPenalty": "Malus de vitesse",
+          "speedHalf": "Vitesse /2",
+          "speedZero": "Vitesse 0",
+          "disadvAttack": "Désav. aux attaques",
+          "tempHp": "PV temporaires",
+          "resistAll": "Résiste à tout",
+          "initAdv": "Avantage à l'init.",
+          "disadvCheck": "Désav. aux tests",
+          "denyBonus": "Refuser l'action bonus",
+          "denyReaction": "Refuser la réaction",
+          "immovable": "Ne peut pas être déplacé"
+        },
+        "damage": {
+          "damage": "Dégâts",
+          "heal": "Soins"
+        },
+        "affects": {
+          "all": "Toutes les créatures",
+          "enemies": "Ennemis seulement",
+          "allies": "Alliés seulement"
+        },
+        "teleport": {
+          "away": "S'éloigner",
+          "toward": "Se rapprocher"
+        },
+        "speeds": {
+          "all": "Toutes les vitesses",
+          "walk": "Marche seulement"
+        }
+      },
+      "reminderPh": "Texte du rappel, par ex. ne peut pas faire d'attaque d'opportunité...",
+      "cloudNote": "Reste au point d'impact. Une créature qui commence son tour à l'intérieur fait ce jet de sauvegarde ou subit les dégâts.",
+      "preview": {
+        "title": "Aperçu en direct",
+        "locked": "DE BASE (verrouillée)",
+        "forge": "Forger la rune",
+        "forged": "Forgée",
+        "export": "Exporter le JSON",
+        "noActions": "Ajoutez au moins une action pour définir ce que fait cette rune."
+      },
+      "svg": {
+        "title": "Importer un glyphe depuis un SVG",
+        "path": "Extraction des tracés",
+        "silhouette": "Silhouette teintée",
+        "pathNote": "Trait recolorable qui garde l'animation de dessin. Idéal pour les icônes au trait.",
+        "silhouetteNote": "Forme pleine teintée de la couleur de la rune. Convient aux dessins complexes.",
+        "failed": "Impossible de lire ce SVG : {error}",
+        "pickImage": "Choisissez un fichier .svg."
+      },
+      "combo": {
+        "trio": "Choisir le trio",
+        "identity": "Identité du combo",
+        "existing": "Combos personnalisés existants",
+        "pickHint": "Choisissez trois runes d'une même catégorie. Le combo s'active quand les trois partagent les emplacements de pouvoir d'un objet.",
+        "complete": "Trio complet. Nommez-le et forgez-le ci-dessous.",
+        "namePh": "Nom du combo...",
+        "descPh": "Ce qui change quand le trio est serti ensemble...",
+        "skipSave": "Retirer le jet de sauvegarde des runes du trio tant que le combo est actif",
+        "skipSaveFor": "{name} touche toujours (sans jet de sauvegarde)",
+        "keepsExtra": "Actions supplémentaires de son fichier : {count}. Elles restent avec le combo quand vous le forgez à nouveau.",
+        "save": "Forger le combo",
+        "saved": "Combo « {name} » forgé.",
+        "edit": "Modifier",
+        "confirmDelete": "Supprimer le combo « {name} » ?",
+        "empty": "Pas encore de combo personnalisé.",
+        "issuesHead": "Pas encore prêt à forger :",
+        "issueName": "Donnez un nom à ce combo.",
+        "issueRunes": "Remplissez les trois emplacements avec des runes différentes de la même catégorie.",
+        "issueDescription": "Décrivez ce qui se passe quand ce combo est serti.",
+        "issueOther": "{message}",
+        "category": "Catégorie"
+      },
+      "err": {
+        "invalid": "Impossible de forger : {errors}"
+      },
+      "phrase": {
+        "listSep": ", ",
+        "listLast": " et ",
+        "sentence": {
+          "save": "{lead} {who} fait un jet de sauvegarde de {ability} DD {dc}.",
+          "saveOr": "{lead} {who} fait un jet de sauvegarde de {ability} DD {dc} ou {effects}.",
+          "group": "{who} {effects}{suffix}.",
+          "lead": "{lead} {rest}"
+        },
+        "critAuto": "Sur un coup critique, le jet de sauvegarde rate automatiquement.",
+        "onSaveHalf": " (moitié en cas de jet de sauvegarde réussi)",
+        "onSaveFull": " quel que soit le jet de sauvegarde",
+        "onSaveFail": " en cas de jet de sauvegarde raté",
+        "trigger": {
+          "onHit": "Au toucher,",
+          "onCrit": "Sur un coup critique,",
+          "whenStruck": "Quand le porteur est touché par une attaque au corps à corps,",
+          "halfHp": "Quand le porteur passe en sang,",
+          "turnStart": "Au début du tour du possesseur,",
+          "onMiss": "Quand l'attaque rate,",
+          "onKill": "Quand la cible est tuée,",
+          "onSpellCast": "Quand le manieur lance un sort,",
+          "whenMissed": "Quand une attaque au corps à corps rate le porteur,",
+          "concBreak": "Quand la concentration du porteur prend fin,",
+          "proximity": "Quand un ennemi arrive pour la première fois à {radius} {unit} ou moins du porteur,",
+          "combatStart": "Quand le combat commence,",
+          "turnEnd": "À la fin du tour du possesseur,",
+          "allyStruck": "Quand un allié est touché par une attaque au corps à corps,",
+          "whenProne": "Quand le porteur est jeté à terre,"
+        },
+        "limit": {
+          "round": "Une fois par round.",
+          "combat": "Une fois par combat.",
+          "rest": "Une fois par repos.",
+          "lands": "Un jet de sauvegarde réussi ne l'utilise pas."
+        },
+        "who": {
+          "target": "la cible",
+          "attacker": "l'attaquant",
+          "self": "le manieur",
+          "selfArmor": "le porteur",
+          "allies": "les alliés dans un rayon de {radius} {unit}",
+          "enemies": "les ennemis dans un rayon de {radius} {unit}",
+          "area": "chaque créature dans un rayon de {radius} {unit}"
+        },
+        "action": {
+          "move": {
+            "away": "est repoussé de {die}×{pip} {unit} au maximum",
+            "toward": "est traîné de {die}×{pip} {unit} au maximum vers le point d'impact"
+          },
+          "stat": {
+            "acBonus": "gagne +2 à la CA",
+            "acPenalty": "voit sa CA réduite de 2",
+            "speedPenalty": "voit sa vitesse réduite de {die}×{pip} {unit}",
+            "speedPenaltyWalk": "voit sa vitesse de marche réduite de {die}×{pip} {unit}",
+            "speedHalf": "voit son déplacement réduit de moitié",
+            "speedHalfWalk": "voit sa vitesse de marche réduite de moitié",
+            "speedZero": "voit sa vitesse réduite à 0",
+            "speedZeroWalk": "voit sa vitesse de marche réduite à 0",
+            "disadvAttack": "a un désavantage aux jets d'attaque",
+            "tempHp": "gagne {die} PV temporaires",
+            "resistAll": "gagne la résistance à tous les dégâts",
+            "initAdv": "lance l'initiative avec avantage",
+            "disadvCheck": "a un désavantage aux tests de caractéristique",
+            "denyBonus": "perd son action bonus",
+            "denyReaction": "perd sa réaction",
+            "immovable": "ne peut être ni déplacé ni jeté à terre"
+          },
+          "damage": "subit {die} dégâts de {type}",
+          "heal": "récupère {die} PV",
+          "status": "est {status}",
+          "cloud": "Un nuage de {radius} {unit} persiste au point d'impact pendant {rounds} rounds. Une créature qui commence son tour à l'intérieur doit réussir un jet de sauvegarde de {ability} DD {dc} ou subir {die} dégâts.",
+          "cloudOne": "Un nuage de {radius} {unit} persiste au point d'impact pendant 1 round. Une créature qui commence son tour à l'intérieur doit réussir un jet de sauvegarde de {ability} DD {dc} ou subir {die} dégâts.",
+          "cloudTyped": "Un nuage de {radius} {unit} persiste au point d'impact pendant {rounds} rounds. Une créature qui commence son tour à l'intérieur doit réussir un jet de sauvegarde de {ability} DD {dc} ou subir {die} dégâts de {type}.",
+          "cloudTypedOne": "Un nuage de {radius} {unit} persiste au point d'impact pendant 1 round. Une créature qui commence son tour à l'intérieur doit réussir un jet de sauvegarde de {ability} DD {dc} ou subir {die} dégâts de {type}.",
+          "cloudStatus": " En cas de jet de sauvegarde raté, elle est aussi {status}.",
+          "light": "émet une lumière vive dans un rayon de {radius} {unit} pendant 1 round",
+          "teleport": {
+            "away": "se téléporte jusqu'à {radius} {unit} plus loin, vers un espace en vue",
+            "toward": "se téléporte jusqu'à {radius} {unit} plus près, vers un espace en vue"
+          },
+          "brand": "est marqué - vous et vos alliés infligez {die} dégâts en plus à chaque coup contre lui tant que la marque dure",
+          "brandTyped": "est marqué - vous et vos alliés infligez {die} dégâts de {type} en plus à chaque coup contre lui tant que la marque dure",
+          "contagion": "devient contagieux - les créatures qui finissent leur tour à côté de lui doivent réussir un jet de sauvegarde de {ability} DD {dc} ou être affectées et subir {die} dégâts",
+          "contagionWhile": "devient contagieux tant qu'il est {status} - les créatures qui finissent leur tour à côté de lui doivent réussir un jet de sauvegarde de {ability} DD {dc} ou être affectées et subir {die} dégâts",
+          "contagionTyped": "devient contagieux - les créatures qui finissent leur tour à côté de lui doivent réussir un jet de sauvegarde de {ability} DD {dc} ou être affectées et subir {die} dégâts de {type}",
+          "contagionWhileTyped": "devient contagieux tant qu'il est {status} - les créatures qui finissent leur tour à côté de lui doivent réussir un jet de sauvegarde de {ability} DD {dc} ou être affectées et subir {die} dégâts de {type}",
+          "allyDash": "Un allié proche peut immédiatement se déplacer de {die}×{pip} {unit} au maximum vers la cible.",
+          "guardianRush": "Le porteur peut utiliser sa réaction pour se placer à côté de l'allié touché. S'il l'atteint, l'attaquant a un désavantage à ses attaques pendant 1 round."
+        },
+        "forRound": " pendant 1 round",
+        "forRounds": " pendant {rounds} rounds",
+        "forRoundsDie": " pendant {die} rounds",
+        "passiveAc": "Donne un bonus passif à la CA selon la rareté runique tant qu'elle est équipée."
+      },
+      "brandNote": "Marque la cible. Chaque coup suivant contre elle inflige un dé de rareté de dégâts en plus tant que la marque dure.",
+      "contagionNote": "Les créatures qui finissent leur tour à côté de la cible risquent d'attraper l'état choisi.",
+      "guardianNote": "Le porteur peut utiliser sa réaction pour se placer à côté de l'allié touché. S'il l'atteint, l'attaquant a un désavantage à ses attaques.",
+      "tmpl": {
+        "mirageward": "Ne peut pas faire d'attaque d'opportunité avant le début de votre prochain tour.",
+        "scorcheye": "Ne peut pas bénéficier d'un abri ni d'invisibilité avant le début de votre prochain tour.",
+        "emberveil": "Ne peut pas revenir dans votre espace avant le début de son prochain tour.",
+        "wardpulse": "Perd son action bonus jusqu'à la fin de son prochain tour."
+      },
+      "issues": {
+        "head": "Pas encore prêt à forger :",
+        "name": "Donnez un nom à cette rune.",
+        "actionsNone": "Ajoutez au moins une action.",
+        "reminderText": "L'action {index} (rappel) a besoin de son texte.",
+        "actionTrigger": "La cible ou le type de l'action {index} ne convient plus au déclencheur actuel.",
+        "trigger": "Choisissez un déclencheur valide pour cette catégorie.",
+        "other": "{message}"
+      }
+    },
+    "UpdateCheck": {
+      "Title": "Mises à jour de Runic Items",
+      "Tooltip": "Mise à jour disponible : {version}",
+      "ViewHistory": "Voir tout l'historique sur GitHub",
+      "NoNotes": "Pas de notes pour cette version.",
+      "Close": "Fermer"
+    },
+    "migration": {
+      "warnFound": "[Runic Items] {count} objet(s) utilisent une rune qui n'existe plus. Voir la console pour les détails.",
+      "magicalMissed": "[Runic Items] Impossible de marquer certaines armes runiques comme magiques. Rechargez pour réessayer.",
+      "attuneFirst": "[Runic Items] Ces armes sont maintenant magiques, leurs runes ont donc besoin d'une harmonisation pour fonctionner : {names}"
+    },
+    "rune": {
+      "stonecleft": {
+        "description": "Au toucher, la cible fait un jet de sauvegarde de Force DD 13 ou est repoussée de {die}×{pip} {unit} et son déplacement est réduit de moitié pendant 1 round. Sur un coup critique, elle rate le jet de sauvegarde automatiquement.",
+        "descriptionNoDc": "Au toucher, la cible fait un jet de sauvegarde de Force ou est repoussée de {die}×{pip} {unit} et son déplacement est réduit de moitié pendant 1 round. Sur un coup critique, elle rate le jet de sauvegarde automatiquement."
+      },
+      "mirageward": {
+        "description": "Au toucher, la cible perd la capacité de faire des attaques d'opportunité jusqu'au début de votre prochain tour."
+      },
+      "emberbrand": {
+        "description": "Sur un coup critique, la cible est marquée au feu des braises. Jusqu'au début de votre prochain tour, vous et vos alliés infligez {die} dégâts de feu ou radiants en plus chaque fois que vous la touchez, le type étant tiré au hasard à la pose de la marque."
+      },
+      "sandgrasp": {
+        "description": "Au toucher, la cible fait un jet de sauvegarde de Force DD 15 ou sa vitesse est réduite de {die}×{pip} {unit} jusqu'à la fin de son prochain tour.",
+        "descriptionNoDc": "Au toucher, la cible fait un jet de sauvegarde de Force ou sa vitesse est réduite de {die}×{pip} {unit} jusqu'à la fin de son prochain tour."
+      },
+      "ruinmark": {
+        "description": "Au toucher, l'armure de la cible se fissure. Sa CA est réduite de 2 pendant {die} rounds. Tout attaquant profite de cette ouverture."
+      },
+      "forgebell": {
+        "description": "Au toucher, la rune sonne comme une cloche de forge. Un allié dans un rayon de {radius} {unit} peut utiliser sa réaction pour se déplacer de {die}×{pip} {unit} au maximum vers la cible."
+      },
+      "burntrace": {
+        "description": "Au toucher, une marque brûlée reste sur la cible. Elle a un désavantage aux jets d'attaque pendant 1 round."
+      },
+      "sandhold": {
+        "description": "Au toucher, le sable du désert durcit autour de la cible. Sa vitesse de déplacement est réduite de {die}×{pip} {unit} pendant 1 round."
+      },
+      "ashcloud": {
+        "description": "Au toucher, un nuage de cendres de la faille éclate au point d'impact et reste 3 rounds. Vos ennemis dans le nuage doivent réussir un jet de sauvegarde de Constitution DD 14 ou être empoisonnés et subir {die} dégâts de poison, et de nouveau quand ils commencent leur tour dedans.",
+        "descriptionNoDc": "Au toucher, un nuage de cendres de la faille éclate au point d'impact et reste 3 rounds. Vos ennemis dans le nuage doivent réussir un jet de sauvegarde de Constitution ou être empoisonnés et subir {die} dégâts de poison, et de nouveau quand ils commencent leur tour dedans."
+      },
+      "undertow": {
+        "description": "Au toucher, l'énergie de la faille traîne la cible de {die}×{pip} {unit} vers vous."
+      },
+      "scorcheye": {
+        "description": "Au toucher, la clarté brûlante du désert dissipe ce qui dissimule la cible. Elle ne peut pas bénéficier d'un abri ni d'invisibilité jusqu'au début de votre prochain tour."
+      },
+      "wasteblight": {
+        "description": "Au toucher, la corruption de la faille se répand dans la cible. Tant que la cible est empoisonnée, vos ennemis qui finissent leur tour à côté d'elle doivent réussir un jet de sauvegarde de Constitution DD 13 ou être empoisonnés et subir {die} dégâts de poison.",
+        "descriptionNoDc": "Au toucher, la corruption de la faille se répand dans la cible. Tant que la cible est empoisonnée, vos ennemis qui finissent leur tour à côté d'elle doivent réussir un jet de sauvegarde de Constitution ou être empoisonnés et subir {die} dégâts de poison."
+      },
+      "emberveil": {
+        "description": "Donne un bonus passif à la CA selon la rareté runique. Quand vous êtes touché par une attaque au corps à corps, l'attaquant est repoussé de {die}×{pip} {unit} en ligne droite et ne peut pas revenir dans votre espace avant le début de son prochain tour."
+      },
+      "stonewarden": {
+        "description": "Quand le porteur passe en sang, la rune s'embrase et lui rend {die} PV. Elle s'embrase aussi si le porteur tombe à terre en étant en sang. Une fois par combat."
+      },
+      "vanguard": {
+        "description": "Quand un allié est touché par une attaque au corps à corps, le porteur peut utiliser sa réaction pour se placer à côté de cet allié. S'il arrive à ses côtés, l'attaquant a un désavantage à toutes ses attaques jusqu'à la fin du round. Une fois par combat."
+      },
+      "wardpulse": {
+        "description": "Quand vous êtes touché par une attaque au corps à corps, l'attaquant fait un jet de sauvegarde de Constitution DD 14 ou perd son action bonus jusqu'à la fin de son prochain tour. Une fois par round.",
+        "descriptionNoDc": "Quand vous êtes touché par une attaque au corps à corps, l'attaquant fait un jet de sauvegarde de Constitution ou perd son action bonus jusqu'à la fin de son prochain tour. Une fois par round."
+      },
+      "forgeshield": {
+        "description": "Quand vous êtes touché par une attaque au corps à corps, les alliés dans un rayon de {radius} {unit} autour du porteur gagnent +2 à la CA pendant 2 rounds."
+      },
+      "ashenmantle": {
+        "description": "La première fois que le porteur passe en sang, il gagne la résistance à tous les types de dégâts pendant 1 round et ne peut être ni déplacé ni jeté à terre tant que la résistance est active. Une fois par repos."
+      },
+      "ability": {
+        "str": {
+          "description": "Chaque marque de Force gravée donne +1 à la caractéristique choisie."
+        },
+        "dex": {
+          "description": "Chaque marque de Dextérité gravée donne +1 à la caractéristique choisie."
+        },
+        "con": {
+          "description": "Chaque marque de Constitution gravée donne +1 à la caractéristique choisie."
+        },
+        "int": {
+          "description": "Chaque marque d'Intelligence gravée donne +1 à la caractéristique choisie."
+        },
+        "wis": {
+          "description": "Chaque marque de Sagesse gravée donne +1 à la caractéristique choisie."
+        },
+        "cha": {
+          "description": "Chaque marque de Charisme gravée donne +1 à la caractéristique choisie."
+        }
+      }
+    },
+    "validate": {
+      "notObject": "Ce n'est pas une définition de rune valide.",
+      "name": "Le nom est obligatoire (60 caractères maximum).",
+      "category": "La catégorie doit être corps à corps, à distance ou armure.",
+      "color": "La couleur doit être une valeur hexadécimale valide.",
+      "glyph": "Le glyphe est obligatoire.",
+      "glyphMode": "Le mode du glyphe doit être tracé ou silhouette.",
+      "glyphView": "La vue du glyphe doit être un viewBox SVG valide.",
+      "passiveAcType": "La CA passive doit être vrai ou faux.",
+      "passiveAcCategory": "La CA passive ne s'applique qu'aux runes d'armure.",
+      "triggerUnknown": "Déclencheur inconnu : {trigger}.",
+      "triggerCategory": "{trigger} n'est pas valide pour cette catégorie.",
+      "saveType": "Le jet de sauvegarde doit être un objet ou vide.",
+      "saveWho": "Qui fait le jet de sauvegarde doit être la cible, l'attaquant ou le porteur.",
+      "saveWhoTrigger": "{who} n'est pas disponible pour ce déclencheur.",
+      "saveAbility": "La caractéristique du jet de sauvegarde n'est pas valide.",
+      "saveDc": "Le DD du jet de sauvegarde doit être entre 5 et 30.",
+      "saveCritType": "L'échec automatique sur critique doit être vrai ou faux.",
+      "usesPer": "La limite d'utilisation doit être round, combat ou repos.",
+      "usesLands": "L'option de jet de sauvegarde réussi de la limite d'utilisation doit être activée ou désactivée.",
+      "actionsCount": "Ajoutez entre 1 et 8 actions.",
+      "actionType": "L'action {index} a un type inconnu.",
+      "actionKey": "L'action {index} a besoin d'une clé.",
+      "actionTypeTrigger": "L'action {index} n'est pas disponible pour ce déclencheur.",
+      "actionRounds": "La durée de l'action {index} doit être de 1 à 10 rounds.",
+      "actionRadius": "Le rayon de l'action {index} doit être de {min} à {max} {unit}.",
+      "actionDc": "Le DD de l'action {index} doit être entre 5 et 30.",
+      "actionAbility": "La caractéristique de sauvegarde de l'action {index} n'est pas valide.",
+      "actionStatus": "L'action {index} a un état inconnu.",
+      "actionAffectsCloud": "Les cibles de l'action {index} doivent être toutes ou les ennemis.",
+      "actionImmediate": "L'option immédiate de l'action {index} doit être vrai ou faux.",
+      "actionAffectsContagion": "Les cibles de l'action {index} ne sont pas valides.",
+      "actionTargetPoint": "L'action {index} doit viser un point.",
+      "actionTargetTrigger": "La cible de l'action {index} n'est pas valide pour ce déclencheur.",
+      "actionOnSave": "Le résultat de sauvegarde de l'action {index} n'est pas valide.",
+      "actionOnSaveHalf": "Seules les actions de dégâts peuvent être réduites de moitié par un jet de sauvegarde.",
+      "actionDir": "La direction de l'action {index} doit être s'éloigner ou se rapprocher.",
+      "actionStat": "L'action {index} a une option de statistique inconnue.",
+      "actionSpeeds": "L'action {index} a une option de vitesses inconnue.",
+      "actionKind": "L'action {index} doit être des dégâts ou des soins.",
+      "actionDtype": "L'action {index} a un type de dégâts inconnu.",
+      "actionText": "L'action {index} a besoin de son texte de rappel.",
+      "actionDieType": "La formule de dés de l'action {index} doit être un texte de 40 caractères au maximum.",
+      "actionDieFormula": "La formule de dés de l'action {index} ({die}) n'est pas valide.",
+      "comboGlyph": "Le glyphe du combo est obligatoire.",
+      "comboRunesCount": "Choisissez exactement 3 runes différentes.",
+      "comboRuneUnresolved": "La rune « {id} » n'existe plus.",
+      "comboRuneCategory": "Les trois runes doivent être de la même catégorie.",
+      "comboSkipSaveFor": "La liste « touche toujours » doit utiliser les runes du trio.",
+      "comboExtraActions": "Ajoutez 4 actions supplémentaires au maximum.",
+      "comboDescription": "La description est obligatoire (400 caractères maximum).",
+      "actionDistance": "La distance de téléportation de l'action {index} doit être l'une de {options} {unit}."
+    },
+    "store": {
+      "invalidJson": "JSON non valide : {message}",
+      "newerSchema": "Ce fichier nécessite une version plus récente du module (schéma {fileVersion}, cette installation va jusqu'à {maxSchema}).",
+      "emptyImport": "Aucune rune ni aucun combo dans le fichier.",
+      "runeImportError": "Rune « {name} » : {errors}",
+      "comboImportError": "Combo « {name} » : {message}",
+      "trioCoreCombo": "Ce trio forme déjà un combo de base.",
+      "trioCustomCombo": "Ce trio forme déjà un combo personnalisé."
+    },
+    "narrate": {
+      "header": "{item} n'a touché aucune cible désignée. Résolvez ceci à la main :",
+      "saveGate": "{who} doit faire un jet de sauvegarde de {ability} DD {dc}.",
+      "scripted": "{rune} se résout contre sa cible.",
+      "teleport": {
+        "away": "{name} se téléporte jusqu'à {radius} {unit} plus loin.",
+        "toward": "{name} se téléporte jusqu'à {radius} {unit} plus près."
+      },
+      "allyDash": "Un allié dans un rayon de {radius} {unit} peut se déplacer de {distance} {unit} au maximum vers la cible.",
+      "guardianRush": "Le porteur peut utiliser sa réaction pour se placer à côté de l'allié touché.",
+      "contagionSave": "Les créatures adjacentes doivent faire un jet de sauvegarde de {ability} DD {dc}.",
+      "who": {
+        "self": "Le porteur",
+        "target": "La cible",
+        "attacker": "L'attaquant",
+        "allies": "Chaque allié dans un rayon de {radius} {unit}",
+        "enemies": "Chaque ennemi dans un rayon de {radius} {unit}",
+        "area": "Chaque créature dans un rayon de {radius} {unit}"
+      }
+    },
+    "cards": {
+      "trigger": {
+        "onHit": "{actor} touche {target}.",
+        "onCrit": "{actor} réussit un coup critique contre {target}.",
+        "onMiss": "{actor} rate {target}.",
+        "onKill": "{actor} fait tomber {target} à 0 PV.",
+        "onSpellCast": "{actor} lance un sort.",
+        "whenStruck": "{attacker} touche {actor} avec une attaque au corps à corps.",
+        "whenMissed": "{attacker} rate {actor} avec une attaque au corps à corps.",
+        "halfHp": "{actor} passe en sang.",
+        "concBreak": "La concentration de {actor} prend fin.",
+        "proximity": "{attacker} arrive à {distance} {unit} ou moins de {actor}.",
+        "allyStruck": "{attacker} touche {target} avec une attaque au corps à corps.",
+        "whenProne": "{actor} est jeté à terre.",
+        "combatStart": "Le combat commence.",
+        "turnStart": "Le tour de {actor} commence.",
+        "turnEnd": "Le tour de {actor} se termine.",
+        "brandTick": "{actor} touche {target}, qui est marqué.",
+        "cloudTick": "{target} commence son tour dans le nuage.",
+        "contagionSpread": "{target} finit son tour à côté de {attacker}.",
+        "untargeted": "{actor} attaque sans rien cibler.",
+        "onHitSeveral": "{actor} touche plus d'une créature.",
+        "onCritSeveral": "{actor} réussit un coup critique contre plus d'une créature."
+      },
+      "roll": {
+        "distance": "Lancer la distance",
+        "speedLoss": "Lancer la perte de vitesse",
+        "runeDamage": "Lancer les dégâts de la rune",
+        "healing": "Lancer les soins",
+        "duration": "Lancer la durée",
+        "tempHp": "Lancer les PV temporaires"
+      },
+      "rolled": {
+        "distance": "Distance",
+        "speedLoss": "Perte de vitesse",
+        "runeDamage": "Dégâts de la rune",
+        "healing": "Soins",
+        "duration": "Durée",
+        "tempHp": "PV temporaires"
+      },
+      "rollFlavor": "{rune} : {label}",
+      "rollSave": "Lancer la sauvegarde de {ability}",
+      "savingThrow": "Jet de sauvegarde de {ability}, DD {dc}",
+      "savingThrowNoDc": "Jet de sauvegarde de {ability}",
+      "savePassed": "{name} réussit le jet de sauvegarde.",
+      "saveFailed": "{name} rate le jet de sauvegarde.",
+      "saveAtTable": "Résolvez à la table le jet de sauvegarde de {ability} DD {dc}.",
+      "saveAtTableNoDc": "Résolvez à la table le jet de sauvegarde de {ability}.",
+      "critFails": "Le coup critique fait rater le jet de sauvegarde.",
+      "alwaysLands": "Le combo supprime ce jet de sauvegarde.",
+      "noEffect": "Aucun effet si le jet de sauvegarde est réussi.",
+      "noDamage": "{name} ne subit aucun dégât une fois réduits de moitié.",
+      "push": "Repousser jusqu'à {distance} {unit} de {from}",
+      "speedHalved": "Déplacement réduit de moitié pendant 1 round",
+      "speedReduced": "Vitesse réduite de {distance} {unit} jusqu'à la fin de son prochain tour",
+      "noOpportunity": "Pas d'attaques d'opportunité avant le début du prochain tour de {from}",
+      "shielded": "À l'abri des attaques d'opportunité jusqu'au début du prochain tour de {from}",
+      "rush": "Déplacer à côté de {ally}",
+      "disadvantage": "Désavantage aux jets d'attaque jusqu'à la fin du round",
+      "mustReach": "{name} doit d'abord rejoindre {ally}.",
+      "damage": "{total} dégâts de {type}",
+      "damageHalf": "{total} dégâts de {type}, réduits de moitié par le jet de sauvegarde réussi",
+      "heal": "Récupère {total} PV",
+      "moved": "Déplacement de {distance} {unit}",
+      "targets": "Cibles",
+      "button": {
+        "applyPush": "Appliquer la poussée",
+        "applyEffect": "Appliquer l'effet",
+        "addReminder": "Ajouter un rappel",
+        "applyDamage": "Appliquer les dégâts",
+        "applyHealing": "Appliquer les soins",
+        "applyDisadvantage": "Appliquer le désavantage",
+        "move": "Déplacer {name}",
+        "useReaction": "Utiliser la réaction",
+        "rush": "Utiliser la Ruée du gardien",
+        "applyPull": "Appliquer la traction",
+        "applyBlink": "Appliquer la téléportation",
+        "applyTempHp": "Appliquer les PV temporaires",
+        "applyCondition": "Appliquer l'état",
+        "applyLight": "Appliquer la lumière",
+        "placeCloud": "Placer le nuage",
+        "useTarget": "Utiliser le token ciblé",
+        "pick": "Choisir"
+      },
+      "chose": {
+        "useReaction": "Réaction utilisée.",
+        "rush": "Ruée du gardien utilisée."
+      },
+      "chosen": {
+        "useReaction": "{name} utilise une réaction pour {rune}.",
+        "rush": "{name} utilise {rune}."
+      },
+      "applied": "Appliqué",
+      "kept": "Le {effect} plus fort déjà sur {name} reste.",
+      "expired": "Cette occasion est passée.",
+      "used": {
+        "round": "Utilisée ce round.",
+        "combat": "Utilisée ce combat.",
+        "rest": "Utilisée jusqu'à un repos."
+      },
+      "gmOnly": "Un MJ peut le faire pour {name}.",
+      "ownerOnly": "Le joueur de {name} ou un MJ peut le faire.",
+      "gone": "{name} n'est plus dans cette scène.",
+      "hiddenCreature": "une créature cachée",
+      "notHere": "{name} n'est pas dans la scène affichée. Affichez sa scène pour appliquer ceci.",
+      "notOnLevel": "{name} est sur un niveau qui n'est pas affiché. Affichez ce niveau pour appliquer ceci.",
+      "receipt": {
+        "moved": "{name} se déplace de {distance} {unit}.",
+        "blocked": "{name} ne peut pas aller plus loin par ce chemin.",
+        "held": "{name} ne peut être ni déplacé ni jeté à terre tant qu'Ashen Mantle dure.",
+        "heldBy": "{name} ne peut être ni déplacé ni jeté à terre tant que {rune} dure.",
+        "effect": "{name} reçoit {effect}.",
+        "damage": "{name} subit {amount} dégâts de {type}.",
+        "heal": "{name} récupère {amount} PV.",
+        "rolled": "Le jet était de {rolled}.",
+        "rolledSaved": "Le jet était de {rolled}, {saved} après le jet de sauvegarde.",
+        "damagePlain": "{name} subit {amount} dégâts.",
+        "cloud": "Le nuage est placé là où se trouvait {name} quand la rune s'est déclenchée.",
+        "cloudHere": "Le nuage est placé sur {name}."
+      },
+      "noSheet": "{name} n'a pas de fiche de personnage, donc les runes ne peuvent pas être résolues contre cette créature.",
+      "failed": "Impossible de terminer cette étape. Vérifiez que le token est toujours dans la scène et réessayez.",
+      "gmLeft": "Le MJ est parti pendant qu'il l'appliquait. Vérifiez si cela a été appliqué avant d'appuyer de nouveau.",
+      "stat": {
+        "statAcBonus": "+2 à la CA",
+        "statAcPenalty": "CA réduite de 2",
+        "statSpeedHalf": "Déplacement réduit de moitié",
+        "statSpeedHalfWalk": "Vitesse de marche réduite de moitié",
+        "statSpeedZero": "Vitesse réduite à 0",
+        "statSpeedZeroWalk": "Vitesse de marche réduite à 0",
+        "statDisadvAttack": "Désavantage aux jets d'attaque",
+        "statDisadvCheck": "Désavantage aux tests de caractéristique",
+        "statResistAll": "Résistance à tous les dégâts",
+        "statInitAdv": "Avantage à l'initiative",
+        "statDenyBonus": "Pas d'action bonus",
+        "statDenyReaction": "Pas de réaction",
+        "statImmovable": "Ne peut être ni déplacé ni jeté à terre"
+      },
+      "slowed": "Vitesse réduite de {distance} {unit}",
+      "slowedWalk": "Vitesse de marche réduite de {distance} {unit}",
+      "tempHp": "{total} PV temporaires",
+      "condition": "État : {status}",
+      "pull": "Tirer jusqu'à {distance} {unit} vers {from}",
+      "blinkAway": "Téléporter jusqu'à {distance} {unit} de {from}",
+      "blinkToward": "Téléporter jusqu'à {distance} {unit} vers {from}",
+      "light": "Lumière vive dans un rayon de {radius} {unit}",
+      "forRound": "{what} (pendant 1 round)",
+      "forRounds": "{what} (pendant {rounds} rounds)",
+      "untilTurnStart": "{what} jusqu'au début du prochain tour de {name}",
+      "untilTurnEnd": "{what} jusqu'à la fin du prochain tour de {name}",
+      "noConcealment": "Aucun bénéfice d'abri ni d'invisibilité",
+      "noReentry": "Ne peut pas entrer dans l'espace de {name} avant le début de son prochain tour",
+      "immovable": "Ne peut pas être déplacé contre son gré",
+      "disadvAttackCheck": "Désavantage aux jets d'attaque et aux tests de caractéristique",
+      "dash": "Déplacer jusqu'à {distance} {unit} vers {to}",
+      "cloud": "Nuage d'un rayon de {radius} {unit} centré là où se trouvait {name} quand la rune s'est déclenchée",
+      "cloudHere": "Nuage d'un rayon de {radius} {unit} centré sur {name}",
+      "branded": "Subit {die} dégâts de {type} chaque fois que {by} ou un allié le touche",
+      "brandedPlain": "Subit {die} dégâts chaque fois que {by} ou un allié le touche",
+      "contagion": "Peut se transmettre aux créatures qui finissent leur tour à côté",
+      "contagionWhile": "Peut se transmettre aux créatures qui finissent leur tour à côté tant qu'elle est {status}",
+      "damagePlain": "{total} dégâts",
+      "applying": "{user} est en train de l'appliquer.",
+      "unfinished": "{user} a commencé à l'appliquer sans aller au bout. Vérifiez avant de l'appliquer à nouveau.",
+      "swing": {
+        "subtitle": "En attente d'une cible",
+        "rule": "Rien n'était ciblé quand cette attaque a été lancée, donc ses runes attendent. Ciblez la créature attaquée et cliquez sur Utiliser le token ciblé. Le jet est alors comparé à la CA de cette créature et les runes reprennent à partir de là.",
+        "what": "Compare le jet au token que vous ciblez et publie les cartes des runes de l'arme.",
+        "targetFirst": "Rien n'est ciblé. Ciblez la créature attaquée, puis cliquez à nouveau.",
+        "otherScene": "Cette attaque a été lancée dans une autre scène. Affichez cette scène pour choisir sa cible.",
+        "aimed": "L'attaque de {actor} est comparée à {targets}.",
+        "hit": "Touché",
+        "miss": "Raté",
+        "waiting": "Un MJ doit être connecté pour résoudre ceci.",
+        "subtitleDone": "Cible choisie",
+        "ruleDone": "Rien n'était ciblé quand cette attaque a été lancée. La cible a été choisie ensuite. Pour utiliser ses runes sur une autre créature, ciblez-la et cliquez à nouveau sur Utiliser le token ciblé. Ce qui a déjà été appliqué reste en place.",
+        "pickRule": "Cette attaque a touché plus d'une créature, et ses runes n'en affectent qu'une. Cliquez sur Choisir à côté de cette créature et les runes reprennent à partir de là.",
+        "pickRuleDone": "Cette attaque a touché plus d'une créature, et ses runes n'en affectent qu'une. Pour les utiliser sur une autre créature, cliquez sur Choisir à côté d'elle. Ce qui a déjà été appliqué reste en place.",
+        "pickWhat": "Le jet a touché plus d'une créature. Choisir publie les cartes des runes de l'arme pour celle-ci.",
+        "pickFor": "Choisir {name}",
+        "picked": "Les runes de {actor} sont publiées pour {target}."
+      },
+      "byHand": {
+        "rule": "Ce déplacement n'a pas été fait parce que {gm} affichait une autre scène. Cliquez sur le bouton une fois la scène affichée, ou déplacez le token à la main.",
+        "ruleLevel": "Ce déplacement n'a pas été fait parce que {gm} affichait un autre niveau. Cliquez sur le bouton une fois ce niveau affiché, ou déplacez le token à la main."
+      }
+    },
+    "movement": {
+      "forced": "Déplacement forcé"
+    }
+  }
+}

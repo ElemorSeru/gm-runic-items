@@ -93,11 +93,25 @@ export const USE_LIMITS = ["round", "combat", "rest"];
 export const AURA_RADIUS = 15;
 export const WASTEBLIGHT_CONTAGION_DC = 13;
 
+export function contagionNeeds(actions, contagion) {
+  const status = contagion.status ?? "poisoned";
+  return actions.some(a => a !== contagion && a.type === "status" && a.status === status && a.target === contagion.target) ? status : null;
+}
+
 export const STAT_KEYS = [
   "ac-bonus", "ac-penalty", "speed-penalty", "speed-half", "speed-zero",
   "disadv-attack", "disadv-check", "temp-hp", "resist-all", "init-adv",
-  "deny-bonus", "deny-reaction"
+  "deny-bonus", "deny-reaction", "immovable"
 ];
+
+export const SPEED_STATS = new Set(["speed-penalty", "speed-half", "speed-zero"]);
+export const SPEED_CHOICES = ["all", "walk"];
+
+export const STAT_TEXT = {
+  "ac-bonus": "statAcBonus", "ac-penalty": "statAcPenalty", "speed-penalty": "statSpeedPenalty", "speed-half": "statSpeedHalf",
+  "speed-zero": "statSpeedZero", "disadv-attack": "statDisadvAttack", "disadv-check": "statDisadvCheck", "resist-all": "statResistAll",
+  "init-adv": "statInitAdv", "deny-bonus": "statDenyBonus", "deny-reaction": "statDenyReaction", immovable: "statImmovable"
+};
 
 export const DAMAGE_TYPES = [
   "acid", "bludgeoning", "cold", "fire", "force", "lightning",
@@ -108,7 +122,6 @@ export const STATUS_KEYS = ["poisoned", "blinded", "deafened", "frightened", "pr
 
 export const TELEPORT_DISTANCES = [10, 15, 30];
 
-// a blink defaults to whichever direction reads the most logical for who it's set
 const TELEPORT_DIR_BY_ROLE = {
   target: "away", attacker: "away",
   self: "toward", allies: "toward", enemies: "toward", area: "toward"
@@ -129,11 +142,11 @@ export const ACTION_TYPES = {
   damage: { cfg: { kind: ["damage", "heal"], dtype: DAMAGE_TYPES } },
   status: { cfg: { status: STATUS_KEYS } },
   reminder: { cfg: { text: "string" } },
-  cloud: { point: true, cfg: {} },
+  cloud: { point: true, cfg: { dtype: DAMAGE_TYPES } },
   light: { cfg: {} },
   teleport: { cfg: { dir: ["away", "toward"], distance: TELEPORT_DISTANCES } },
-  brand: { cfg: {}, triggers: ["onHit", "onCrit"] },
-  contagion: { cfg: { dc: "number", ability: SAVE_ABILITIES } },
+  brand: { cfg: { dtype: DAMAGE_TYPES }, triggers: ["onHit", "onCrit"] },
+  contagion: { cfg: { dc: "number", ability: SAVE_ABILITIES, dtype: DAMAGE_TYPES } },
   allyDash: { point: true, cfg: { radius: "number" }, triggers: ["onHit", "onCrit", "onKill"] },
   guardianRush: { point: true, cfg: {}, triggers: ["allyStruck"] },
   scripted: { cfg: { key: "string" } }
@@ -189,8 +202,8 @@ function coreTemplates() {
         { type: "stat", stat: "speed-half", target: "target", onSave: "negate" }
       ]
     },
-    mirageward: { actions: [{ type: "stat", stat: "deny-reaction", target: "target" }] },
-    emberbrand: { actions: [{ type: "brand", target: "target" }] },
+    mirageward: { actions: [{ type: "reminder", text: t("mirageward"), target: "target" }] },
+    emberbrand: { actions: [{ type: "brand", dtype: "fire", target: "target" }] },
     sandgrasp: {
       save: { who: "target", ability: "str", dc: 15, critAutoFails: false },
       actions: [{ type: "stat", stat: "speed-penalty", target: "target", onSave: "negate" }]
@@ -199,13 +212,13 @@ function coreTemplates() {
     forgebell: { actions: [{ type: "allyDash", radius: 30, target: "point" }] },
     burntrace: { actions: [{ type: "stat", stat: "disadv-attack", target: "target" }] },
     sandhold: { actions: [{ type: "stat", stat: "speed-penalty", target: "target" }] },
-    ashcloud: { actions: [{ type: "cloud", dc: 14, ability: "con", status: "poisoned", affects: "enemies", rounds: 3, immediate: true, target: "point" }] },
+    ashcloud: { actions: [{ type: "cloud", dtype: "poison", dc: 14, ability: "con", status: "poisoned", affects: "enemies", rounds: 3, immediate: true, target: "point" }] },
     undertow: { actions: [{ type: "move", dir: "toward", target: "target" }] },
     scorcheye: { actions: [{ type: "reminder", text: t("scorcheye"), target: "target" }] },
     wasteblight: {
       actions: [
         { type: "status", status: "poisoned", target: "target" },
-        { type: "contagion", dc: WASTEBLIGHT_CONTAGION_DC, ability: "con", status: "poisoned", rounds: 10, target: "target" }
+        { type: "contagion", dtype: "poison", dc: WASTEBLIGHT_CONTAGION_DC, ability: "con", status: "poisoned", rounds: 10, target: "target" }
       ]
     },
     emberveil: {
@@ -218,7 +231,7 @@ function coreTemplates() {
     stonewarden: { uses: { per: "combat" }, actions: [{ type: "damage", kind: "heal", target: "self" }] },
     vanguard: { uses: { per: "combat" }, actions: [{ type: "guardianRush", target: "point" }] },
     wardpulse: {
-      uses: { per: "round" },
+      uses: { per: "round", lands: true },
       save: { who: "attacker", ability: "con", dc: 14, critAutoFails: false },
       actions: [{ type: "stat", stat: "deny-bonus", target: "attacker", onSave: "negate" }]
     },
@@ -227,7 +240,7 @@ function coreTemplates() {
       uses: { per: "rest" },
       actions: [
         { type: "stat", stat: "resist-all", target: "self" },
-        { type: "reminder", text: t("ashenmantle"), target: "self" }
+        { type: "stat", stat: "immovable", target: "self" }
       ]
     }
   };
@@ -317,6 +330,7 @@ export function validateRuneDef(def) {
 
   if (def.uses != null) {
     if (typeof def.uses !== "object" || !USE_LIMITS.includes(def.uses.per)) e("usesPer");
+    else if (def.uses.lands != null && typeof def.uses.lands !== "boolean") e("usesLands");
   }
 
   if (!Array.isArray(def.actions) || def.actions.length < 1 || def.actions.length > 8) {
@@ -355,6 +369,7 @@ export function validateRuneDef(def) {
         if (a.status != null && !STATUS_KEYS.includes(a.status)) e("actionStatus", { index });
       }
       if (a.type === "cloud") {
+        if (a.rounds === "die") e("actionRounds", { index });
         if (a.affects != null && !CLOUD_AFFECTS.includes(a.affects)) e("actionAffectsCloud", { index });
         if (a.immediate != null && typeof a.immediate !== "boolean") e("actionImmediate", { index });
       }
@@ -376,10 +391,12 @@ export function validateRuneDef(def) {
         }
       }
       if (a.type === "stat" && !STAT_KEYS.includes(a.stat)) e("actionStat", { index });
+      if (a.type === "stat" && a.speeds != null && !SPEED_CHOICES.includes(a.speeds)) e("actionSpeeds", { index });
       if (a.type === "damage") {
         if (!["damage", "heal"].includes(a.kind)) e("actionKind", { index });
         if (a.kind === "damage" && !DAMAGE_TYPES.includes(a.dtype)) e("actionDtype", { index });
       }
+      if (["cloud", "brand", "contagion"].includes(a.type) && a.dtype != null && !DAMAGE_TYPES.includes(a.dtype)) e("actionDtype", { index });
       if (a.type === "status" && !STATUS_KEYS.includes(a.status)) e("actionStatus", { index });
       if (a.type === "reminder" && (typeof a.text !== "string" || !a.text.trim() || a.text.length > 200)) e("actionText", { index });
     });
@@ -395,15 +412,15 @@ export function validateComboDef(combo, resolveRune) {
   if (typeof combo.name !== "string" || !combo.name.trim() || combo.name.length > 60) e("name");
   if (typeof combo.color !== "string" || !HEX_COLOR.test(combo.color)) e("color");
   if (typeof combo.glyph !== "string" || !combo.glyph.trim()) e("comboGlyph");
+  const defs = [];
   if (!Array.isArray(combo.runes) || combo.runes.length !== 3 || new Set(combo.runes).size !== 3) {
     e("comboRunesCount");
   } else {
-    let category = null;
     for (const id of combo.runes) {
       const def = resolveRune ? resolveRune(id) : null;
       if (!def) { e("comboRuneUnresolved", { id }); continue; }
-      if (category === null) category = def.category;
-      else if (def.category !== category) e("comboRuneCategory");
+      if (defs.length && def.category !== defs[0].category) e("comboRuneCategory");
+      defs.push(def);
     }
   }
   if (combo.skipSaveFor != null) {
@@ -413,6 +430,14 @@ export function validateComboDef(combo, resolveRune) {
   }
   if (combo.extraActions != null) {
     if (!Array.isArray(combo.extraActions) || combo.extraActions.length > 4) e("comboExtraActions");
+    else if (combo.extraActions.length && defs.length) {
+      for (const trigger of new Set(defs.map(def => def.trigger))) {
+        const check = validateRuneDef({ name: "combo", category: defs[0].category, color: "#000000", glyph: "M0,0", trigger, actions: combo.extraActions });
+        for (const err of check.errors) {
+          if (!errors.some(seen => seen.code === err.code && JSON.stringify(seen.data) === JSON.stringify(err.data))) errors.push(err);
+        }
+      }
+    }
   }
   if (typeof combo.description !== "string" || combo.description.length > 400) e("comboDescription");
   return { ok: errors.length === 0, errors };

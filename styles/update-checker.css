@@ -1,62 +1,97 @@
-.header-control.runic-update-badge {
-  color: #f2c14e;
+.application.runeforge-app .window-header .runic-update-badge,
+.application.runic-dialog .window-header .runic-update-badge {
+  color: var(--rf-gold-hi);
 }
 
-.header-control.runic-update-badge::before {
-  filter: drop-shadow(0 0 3px rgba(242, 193, 78, 0.65));
+.application.runeforge-app .window-header .runic-update-badge:hover,
+.application.runic-dialog .window-header .runic-update-badge:hover {
+  color: var(--rf-strong);
 }
 
-.header-control.runic-update-badge:hover {
-  color: #ffd772;
+.application.runic-dialog.runic-update-dialog .window-content {
+  padding: 14px 16px;
 }
 
-.runic-update-dialog .runic-update-changelog {
-  font-size: 13px;
-  color: #ddd;
+.application.runic-dialog.runic-update-dialog .dialog-form,
+.application.runic-dialog.runic-update-dialog .dialog-content {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.application.runic-dialog.runic-update-dialog .dialog-content {
   overflow-y: auto;
-  max-height: 60vh;
-  padding-right: 4px;
 }
 
-.runic-update-release {
-  padding-bottom: 14px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid #3a3a3a;
+.application.runic-dialog.runic-update-dialog .runic-update-changelog {
+  padding: 4px 2px;
+  font-size: 12px;
+  color: var(--rf-text);
 }
 
-.runic-update-release:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.application.runic-dialog.runic-update-dialog .runic-update-release {
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--rf-line);
+}
 
-.runic-update-release-head {
+.application.runic-dialog.runic-update-dialog .runic-update-release-head {
   display: flex;
   align-items: baseline;
   gap: 8px;
   margin-bottom: 4px;
 }
 
-.runic-update-version { font-size: 14px; font-weight: 700; color: #eee; }
-.runic-update-date { font-size: 11px; color: #999; }
+.application.runic-dialog.runic-update-dialog .runic-update-version {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--rf-strong);
+}
 
-.runic-update-changelog h4 {
+.application.runic-dialog.runic-update-dialog .runic-update-date {
   font-size: 11px;
+  color: var(--rf-muted);
+}
+
+.application.runic-dialog.runic-update-dialog .runic-update-changelog h4 {
+  margin: 6px 0 3px;
+  border: none;
+  font-family: var(--rf-heading);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #5dade2;
-  margin: 8px 0 4px;
+  text-shadow: none;
+  color: var(--rf-gold-hi);
 }
 
-.runic-update-changelog ul { margin: 0 0 6px; padding-left: 18px; }
-.runic-update-changelog li { margin-bottom: 3px; line-height: 1.45; }
-.runic-update-changelog p { margin: 0 0 6px; line-height: 1.45; }
+.application.runic-dialog.runic-update-dialog .runic-update-changelog p,
+.application.runic-dialog.runic-update-dialog .runic-update-changelog li {
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0 0 3px;
+}
 
-.runic-update-foot {
+.application.runic-dialog.runic-update-dialog .runic-update-changelog ul {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+
+.application.runic-dialog.runic-update-dialog .runic-update-foot {
   margin-top: 4px;
-  text-align: right;
-}
-
-.runic-update-foot a {
   font-size: 11px;
-  color: #5dade2;
-  text-decoration: none;
+  text-align: left;
+  color: var(--rf-muted);
 }
 
-.runic-update-foot a:hover { text-decoration: underline; }
+.application.runic-dialog.runic-update-dialog .runic-update-foot a[href],
+.application.runic-dialog.runic-update-dialog .runic-update-changelog a[href] {
+  font-size: inherit;
+  color: var(--rf-gold-hi);
+  text-decoration: underline;
+}
+
+.application.runic-dialog.runic-update-dialog .form-footer {
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--rf-gold);
+}

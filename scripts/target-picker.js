@@ -1,5 +1,5 @@
 import { measureDist } from "./movement.js";
-import { dnd5eDisplayDistance, sceneDistanceToFeet } from "./utils.js";
+import { dnd5eDisplayDistance, sceneDistanceToFeet, escapeHtml as esc } from "./utils.js";
 
 const MODULE_ID = "gm-runic-items";
 
@@ -9,11 +9,6 @@ function i18n(key, data) {
   return data
     ? game.i18n.format(`${MODULE_ID}.picker.${key}`, data)
     : game.i18n.localize(`${MODULE_ID}.picker.${key}`);
-}
-
-function esc(text) {
-  return String(text ?? "").replace(/[&<>"']/g, c =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
 function tokenImage(token) {
@@ -85,7 +80,7 @@ export async function promptRiderTarget(item, hitTargets, originToken) {
     const dialog = new foundry.applications.api.DialogV2({
       window: { title: i18n("title") },
       content,
-      classes: ["runic-pick-dialog"],
+      classes: ["runic-dialog", "runic-pick-dialog"],
       buttons: [{
         action: "cancel",
         label: game.i18n.localize(`${MODULE_ID}.common.cancel`),

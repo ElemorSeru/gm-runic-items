@@ -1,7 +1,10 @@
 import { measureDist } from "./movement.js";
+import { onScreen, sceneBetween } from "./scene-stage.js";
 import { RUNE_REGISTRY } from "./rune-registry.js";
 import { getCustomRunesByCategory } from "./rune-store.js";
 import { movementSpeed } from "./compat.js";
+
+export const MODULE_ICON = "fas fa-hammer";
 
 const ARMOR_AMBIGUOUS_SUBTYPES = ["clothing", "rod", "trinket", "wondrous"];
 
@@ -33,13 +36,15 @@ export function getAttackCategory(item) {
   return thrown ? "ranged" : "melee";
 }
 
+const hasSlots = item => Object.keys(item.flags?.["gm-runic-items"] ?? {}).some(key => /^((power|emp)-\d|legacy-(feat|spell))$/.test(key));
+
 export function getItemCategory(item) {
   if (item.type === "equipment") {
     const sub = item.system?.type?.value ?? "";
-    if (sub === "natural" || sub === "vehicle" || sub === "wand") return null;
+    if (sub === "natural" || sub === "vehicle") return null;
 
-    // ambiguous subtypes need a real AC value
-    if (ARMOR_AMBIGUOUS_SUBTYPES.includes(sub) && !(Number(item.system?.armor?.value) > 0)) return null;
+    const plain = sub === "wand" || (ARMOR_AMBIGUOUS_SUBTYPES.includes(sub) && !(Number(item.system?.armor?.value) > 0));
+    if (plain && !hasSlots(item)) return null;
 
     return "armor";
   }
@@ -152,40 +157,45 @@ export function loadTemplatesCompat(paths) {
   return fn(paths);
 }
 
+// dnd5e 4.1 lacks convertLength so these are 4.4's conversion factors
+const FEET_PER_UNIT = { ft: 1, mi: 5280, m: 10 / 3, km: 10000 / 3 };
+
 function dnd5eConvertLength(value, from, to) {
   const convert = globalThis.dnd5e?.utils?.convertLength;
-  if (typeof convert !== "function") return value;
+  if (typeof convert !== "function") return FEET_PER_UNIT[from] && FEET_PER_UNIT[to] ? value * FEET_PER_UNIT[from] / FEET_PER_UNIT[to] : value;
   try {
-    return convert(value, from, to, { strict: false });
+    if (convert.length >= 3) return convert(value, from, to, { strict: false });
+    return convert(value, from, { to, strict: false, legacy: false }).value;
   } catch {
     return value;
   }
 }
 
-function sceneGridInfo() {
+function sceneGridInfo(scene) {
+  if (!onScreen(scene)) return { units: scene.grid?.units || "ft", distance: scene.grid?.distance || 5 };
   const units = canvas?.scene?.grid?.units || canvas?.grid?.units || "ft";
   const distance = canvas?.scene?.grid?.distance || canvas?.grid?.distance || 5;
   return { units, distance };
 }
 
-export function feetPerGridSquare() {
-  const { units, distance } = sceneGridInfo();
+export function feetPerGridSquare(scene) {
+  const { units, distance } = sceneGridInfo(scene);
   return dnd5eConvertLength(distance, units, "ft") || 5;
 }
 
-export function gridSquaresForFeet(feet) {
-  const perSquare = feetPerGridSquare();
+export function gridSquaresForFeet(feet, scene) {
+  const perSquare = feetPerGridSquare(scene);
   if (!perSquare) return 0;
   return Math.max(0, Math.round(feet / perSquare));
 }
 
-export function feetToSceneDistance(feet) {
-  const { units } = sceneGridInfo();
+export function feetToSceneDistance(feet, scene) {
+  const { units } = sceneGridInfo(scene);
   return dnd5eConvertLength(feet, "ft", units);
 }
 
-export function sceneDistanceToFeet(distance) {
-  const { units } = sceneGridInfo();
+export function sceneDistanceToFeet(distance, scene) {
+  const { units } = sceneGridInfo(scene);
   return dnd5eConvertLength(distance, units, "ft");
 }
 
@@ -204,7 +214,7 @@ function dnd5eDisplayUnitKey() {
 }
 
 export function withinFeet(a, b, feet) {
-  return measureDist(a, b) <= feetToSceneDistance(feet);
+  return measureDist(a, b) <= feetToSceneDistance(feet, sceneBetween(a, b));
 }
 function actorLengthUnits(actor) {
   const units = actor?.system?.attributes?.movement?.units;
@@ -223,10 +233,10 @@ export function feetToActorUnits(actor, feet) {
 export function actorUnitsToFeet(actor, value) {
   return dnd5eConvertLength(value, actorLengthUnits(actor), "ft");
 }
-export function actorSpeedInSceneUnits(actor, key = "walk") {
+export function actorSpeedInSceneUnits(actor, key = "walk", scene) {
   const units = actorLengthUnits(actor);
   const raw = movementSpeed(actor, key) ?? dnd5eConvertLength(30, "ft", units);
-  return dnd5eConvertLength(raw, units, sceneGridInfo().units);
+  return dnd5eConvertLength(raw, units, sceneGridInfo(scene).units);
 }
 export function dnd5eDisplayDistance(feet) {
   const unitKey = dnd5eDisplayUnitKey();
@@ -235,16 +245,96 @@ export function dnd5eDisplayDistance(feet) {
   return { value, unit };
 }
 
+export function statusLabel(id) {
+  const label = CONFIG.statusEffects?.find(s => s.id === id)?.name;
+  return label ? game.i18n.localize(label) : id;
+}
+
+export function abilityLabel(ability) {
+  return CONFIG.DND5E?.abilities?.[ability]?.label ?? ability;
+}
+
+export function damageTypeLabel(dtype) {
+  const cfg = CONFIG.DND5E?.damageTypes?.[dtype];
+  return cfg ? game.i18n.localize(cfg.label ?? cfg) : dtype;
+}
+
+// dnd5e 6 gives Bloodied as a percentage
+export function bloodiedAt(maxHP, hp = null) {
+  if (Number.isFinite(hp?.bloodied)) return maxHP * hp.bloodied / 100;
+  const threshold = CONFIG.DND5E?.bloodied?.threshold ?? 0.5;
+  return maxHP * (threshold > 1 ? threshold / 100 : threshold);
+}
+
+export function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+export function runeHtml(key, data) {
+  if (!data) return runeText(key);
+  return runeText(key, Object.fromEntries(Object.entries(data).map(([field, value]) => [field, typeof value === "string" ? escapeHtml(value) : value])));
+}
+
+// v12 puts a toast on the page as HTML
+export function runeNotify(kind, message) {
+  ui.notifications[kind](escapeHtml(message));
+}
+
+export function runeText(key, data) {
+  if (!data) return game.i18n.localize(`gm-runic-items.${key}`);
+  const out = { ...data };
+  for (const field of ["distance", "penalty", "remaining", "radius"]) {
+    if (typeof out[field] !== "number") continue;
+    const shown = dnd5eDisplayDistance(out[field]);
+    out[field] = shown.value;
+    out.unit = shown.unit;
+  }
+  for (const [field, value] of Object.entries(out)) {
+    if (value && typeof value === "object" && "damageType" in value) out[field] = damageTypeLabel(value.damageType);
+    if (value && typeof value === "object" && "statusId" in value) out[field] = statusLabel(value.statusId);
+    if (value && typeof value === "object" && "ability" in value) out[field] = abilityLabel(value.ability);
+    if (value && typeof value === "object" && "text" in value) out[field] = game.i18n.localize(`gm-runic-items.${value.text}`);
+  }
+  return game.i18n.format(`gm-runic-items.${key}`, out);
+}
+
+// Challenge Visibility follows the poster but these saves come from GMs
+export function seesDC(wearer) {
+  if (game.user.isGM || wearer?.isOwner) return true;
+  const rule = game.settings.settings.has("dnd5e.challengeVisibility") ? game.settings.get("dnd5e", "challengeVisibility") : "all";
+  return rule === "all" || (rule === "player" && !!wearer?.hasPlayerOwner);
+}
+
+export function saveLine(key, data, wearer) {
+  const uuid = typeof wearer === "string" ? wearer : wearer?.uuid ?? "";
+  return `<span class="runic-save-line" data-full="${escapeHtml(runeText(key, data))}" data-wearer="${escapeHtml(uuid)}">${escapeHtml(runeText(`${key}NoDc`, data))}</span>`;
+}
+
+export function showSaveDCs(root) {
+  for (const line of root?.querySelectorAll?.(".runic-save-line[data-full]") ?? []) {
+    const wearer = line.dataset.wearer ? fromUuidSync(line.dataset.wearer, { strict: false }) : null;
+    line.dataset.plain ??= line.textContent;
+    line.textContent = seesDC(wearer) ? line.dataset.full : line.dataset.plain;
+  }
+}
+
 // rollAbilitySave was replaced by rollSavingThrow in dnd5e 4.x
-export async function rollSave(actor, ability, dc, flavor) {
+export async function rollSave(actor, ability, dc, flavor, mode = null) {
   let result;
   if (typeof actor.rollSavingThrow === "function") {
-    result = await actor.rollSavingThrow({ ability, target: dc }, {}, { data: { flavor } });
+    result = await actor.rollSavingThrow({ ability, target: dc }, { configure: false }, { data: { flavor }, ...(mode ? { rollMode: mode } : {}) });
   } else {
-    result = await actor.rollAbilitySave(ability, { flavor, targetValue: dc });
+    result = await actor.rollAbilitySave(ability, { flavor, targetValue: dc, ...(mode ? { rollMode: mode } : {}) });
   }
   const roll = Array.isArray(result) ? result[0] : result;
   return roll?.total ?? Infinity;
+}
+
+export function rollBeatsAC(token, total, critical) {
+  // dnd5e has no AC for a creature behind total cover
+  if (token.actor?.statuses?.has("coverTotal")) return false;
+  const ac = token.actor?.system?.attributes?.ac?.value;
+  return critical === true || (ac != null && typeof total === "number" && total >= ac);
 }
 
 const _caches = new Map();

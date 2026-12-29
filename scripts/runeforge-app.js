@@ -1,5 +1,5 @@
 import {
-  TRIGGER_DEFS, SAVE_WHO, SAVE_ABILITIES, STAT_KEYS, DAMAGE_TYPES, STATUS_KEYS,
+  TRIGGER_DEFS, SAVE_WHO, SAVE_ABILITIES, STAT_KEYS, SPEED_STATS, SPEED_CHOICES, DAMAGE_TYPES, STATUS_KEYS, contagionNeeds,
   GLYPH_CHOICES, ACTION_TYPES, CLOUD_AFFECTS, CONTAGION_AFFECTS, getCoreDefs,
   validateRuneDef, validateComboDef, formatValidationError,
   TELEPORT_DISTANCES, teleportDir, teleportFeet,
@@ -11,7 +11,7 @@ import {
   exportRunesJson, importRunesJson
 } from "./rune-store.js";
 import { resolveFilePicker } from "./compat.js";
-import { dnd5eDisplayDistance } from "./utils.js";
+import { dnd5eDisplayDistance, damageTypeLabel, MODULE_ICON, runeNotify, escapeHtml } from "./utils.js";
 
 const MODULE_ID = "gm-runic-items";
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -21,7 +21,7 @@ const STAT_OPT_KEYS = {
   "ac-bonus": "acBonus", "ac-penalty": "acPenalty", "speed-penalty": "speedPenalty",
   "speed-half": "speedHalf", "speed-zero": "speedZero", "disadv-attack": "disadvAttack", "disadv-check": "disadvCheck",
   "temp-hp": "tempHp", "resist-all": "resistAll", "init-adv": "initAdv",
-  "deny-bonus": "denyBonus", "deny-reaction": "denyReaction"
+  "deny-bonus": "denyBonus", "deny-reaction": "denyReaction", immovable: "immovable"
 };
 const ACTION_ORDER = ["move", "stat", "damage", "status", "reminder", "brand", "contagion", "cloud", "allyDash", "guardianRush", "light", "teleport"];
 
@@ -73,6 +73,7 @@ function defaultState(category) {
     trigger: "onHit",
     save: { on: false, who: "target", abil: "con", dc: 13, critAuto: false },
     limit: "none",
+    limitLands: false,
     actions: []
   };
 }
@@ -108,6 +109,7 @@ export function stateFromDef(def, locked) {
       ? { on: true, who: src.save.who, abil: src.save.ability, dc: src.save.dc, critAuto: src.save.critAutoFails === true }
       : { on: false, who: "target", abil: "con", dc: 13, critAuto: false },
     limit: src.uses?.per ?? "none",
+    limitLands: src.uses?.lands === true,
     actions
   };
 }
@@ -129,7 +131,7 @@ export function stateToDef(st, description) {
     save: st.save.on
       ? { who: st.save.who, ability: st.save.abil, dc: st.save.dc, critAutoFails: st.save.critAuto }
       : null,
-    uses: st.limit === "none" ? null : { per: st.limit },
+    uses: st.limit === "none" ? null : { per: st.limit, ...(st.limitLands && st.save.on ? { lands: true } : {}) },
     actions: st.actions.map(a => {
       const out = { type: a.type, ...a.cfg };
       if (ACTION_TYPES[a.type]?.point) out.target = "point";
@@ -139,6 +141,8 @@ export function stateToDef(st, description) {
     })
   };
 }
+
+const abilityName = key => CONFIG.DND5E?.abilities?.[key]?.label ?? String(key ?? "").toUpperCase();
 
 function whoPhrase(role, category, radius = 15) {
   if (role === "self") return rf(category === "armor" ? "phrase.who.selfArmor" : "phrase.who.self");
@@ -177,14 +181,14 @@ const ROUNDS_UNIT = { key: "rounds", mult: 1 };
 // duration pills stop at 10
 const ROUNDS_WARN_MAX = 10;
 
-const DURATION_STATS = new Set(["ac-bonus", "ac-penalty", "speed-penalty", "speed-half", "speed-zero", "disadv-attack", "disadv-check", "resist-all", "deny-bonus", "deny-reaction"]);
+const DURATION_STATS = new Set(["ac-bonus", "ac-penalty", "speed-penalty", "speed-half", "speed-zero", "disadv-attack", "disadv-check", "resist-all", "deny-bonus", "deny-reaction", "immovable"]);
 
 function dieSub(text, value, token, index) {
   const v = typeof value === "string" ? value.trim() : "";
   return String(text).split("{die}").join(v || `{${token}${index + 1}}`);
 }
 
-function actionPhrase(a, category, index = 0) {
+function actionPhrase(a, category, index = 0, all = []) {
   const withDie = text => dieSub(text, a.cfg.die, "die", index);
   let base = "";
   if (a.type === "move") {
@@ -194,24 +198,32 @@ function actionPhrase(a, category, index = 0) {
   else if (a.type === "stat") {
     const statKey = STAT_OPT_KEYS[a.cfg.stat];
     if (!statKey) console.warn(`[gm-runic-items] no label mapped for stat "${a.cfg.stat}"`);
+    const walk = SPEED_STATS.has(a.cfg.stat) && a.cfg.speeds === "walk" ? "Walk" : "";
     if (statKey === "speedPenalty") {
       const d = dnd5eDisplayDistance(5);
-      base = rf("phrase.action.stat.speedPenalty", { pip: d.value, unit: d.unit });
-    } else base = rf(`phrase.action.stat.${statKey}`);
+      base = rf(`phrase.action.stat.speedPenalty${walk}`, { pip: d.value, unit: d.unit });
+    } else base = rf(`phrase.action.stat.${statKey}${walk}`);
   }
   else if (a.type === "damage") {
     if (a.cfg.kind === "heal") return withDie(rf("phrase.action.heal"));
-    const cfg = CONFIG.DND5E?.damageTypes?.[a.cfg.dtype];
-    const type = cfg ? game.i18n.localize(cfg.label ?? cfg) : (a.cfg.dtype ?? "");
-    base = rf("phrase.action.damage", { type });
+    base = rf("phrase.action.damage", { type: damageTypeLabel(a.cfg.dtype) ?? "" });
   }
   else if (a.type === "status") {
     const entry = CONFIG.statusEffects?.find(s => s.id === a.cfg.status);
     base = rf("phrase.action.status", { status: entry ? game.i18n.localize(entry.name) : a.cfg.status });
   }
   else if (a.type === "reminder") return a.cfg.text ?? "";
-  else if (a.type === "brand") base = rf("phrase.action.brand");
-  else if (a.type === "contagion") base = rf("phrase.action.contagion", { dc: a.cfg.dc ?? 13, ability: String(a.cfg.ability ?? "con").toUpperCase() });
+  else if (a.type === "brand") base = a.cfg.dtype ? rf("phrase.action.brandTyped", { type: damageTypeLabel(a.cfg.dtype) }) : rf("phrase.action.brand");
+  else if (a.type === "contagion") {
+    const flat = b => ({ type: b.type, target: b.target, ...b.cfg });
+    const needs = contagionNeeds(all.map(flat), flat(a));
+    const entry = needs ? CONFIG.statusEffects?.find(s => s.id === needs) : null;
+    const typed = a.cfg.dtype ? "Typed" : "";
+    const data = { dc: a.cfg.dc ?? 13, ability: abilityName(a.cfg.ability ?? "con"), type: a.cfg.dtype ? damageTypeLabel(a.cfg.dtype) : undefined };
+    base = needs
+      ? rf(`phrase.action.contagionWhile${typed}`, { ...data, status: entry ? game.i18n.localize(entry.name) : needs })
+      : rf(`phrase.action.contagion${typed}`, data);
+  }
   else if (a.type === "light") { const d = dnd5eDisplayDistance(20); base = rf("phrase.action.light", { radius: d.value, unit: d.unit }); }
   else if (a.type === "teleport") {
     const d = dnd5eDisplayDistance(teleportFeet(a.cfg.distance));
@@ -226,9 +238,12 @@ function actionPhrase(a, category, index = 0) {
   return withDie(base) + tail;
 }
 
+const cloudSave = st => (st.save.on ? { dc: st.save.dc, ability: st.save.abil } : { dc: 13, ability: "con" });
+
 export function buildDescription(st) {
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-  const join = arr => arr.length === 1 ? arr[0] : arr.slice(0, -1).join(", ") + " " + rf("phrase.and") + " " + arr[arr.length - 1];
+  const join = arr => arr.length === 1 ? arr[0] : arr.slice(0, -1).join(rf("phrase.listSep")) + rf("phrase.listLast") + arr[arr.length - 1];
+  const group = (g, tail) => rf("phrase.sentence.group", { who: whoPhrase(g.target, st.category, g.radius), effects: join(g.phrases), suffix: tail });
   let lead;
   if (st.trigger === "proximity") {
     const d = dnd5eDisplayDistance(10);
@@ -241,16 +256,28 @@ export function buildDescription(st) {
   st.actions.forEach((a, i) => {
     if (ACTION_TYPES[a.type]?.point) {
       let pointData;
-      if (a.type === "cloud") { const d = dnd5eDisplayDistance(7.5); pointData = { radius: d.value, unit: d.unit }; }
+      let key = `phrase.action.${a.type}`;
+      if (a.type === "cloud") {
+        const d = dnd5eDisplayDistance(7.5);
+        const rounds = Number.isInteger(a.cfg.rounds) ? a.cfg.rounds : 3;
+        key += `${a.cfg.dtype ? "Typed" : ""}${rounds === 1 ? "One" : ""}`;
+        pointData = { radius: d.value, unit: d.unit, rounds, type: a.cfg.dtype ? damageTypeLabel(a.cfg.dtype) : undefined,
+          dc: a.cfg.dc ?? cloudSave(st).dc, ability: abilityName(a.cfg.ability ?? cloudSave(st).ability) };
+      }
       else if (a.type === "allyDash") { const d = dnd5eDisplayDistance(5); pointData = { pip: d.value, unit: d.unit }; }
-      standalone.push(dieSub(rf(`phrase.action.${a.type}`, pointData), a.cfg.die, "die", i));
+      let text = dieSub(rf(key, pointData), a.cfg.die, "die", i);
+      if (a.type === "cloud" && a.cfg.status) {
+        const entry = CONFIG.statusEffects?.find(s => s.id === a.cfg.status);
+        text += rf("phrase.action.cloudStatus", { status: entry ? game.i18n.localize(entry.name) : a.cfg.status });
+      }
+      standalone.push(text);
       return;
     }
     const radius = a.cfg.radius ?? 15;
     const key = `${a.target}|${radius}|${st.save.on ? a.onSave : "none"}`;
     let g = groups.find(x => x.key === key);
     if (!g) { g = { key, target: a.target, radius, onSave: a.onSave, phrases: [] }; groups.push(g); }
-    g.phrases.push(actionPhrase(a, st.category, i));
+    g.phrases.push(actionPhrase(a, st.category, i, st.actions));
   });
 
   const suffix = g => {
@@ -262,42 +289,57 @@ export function buildDescription(st) {
 
   let leadUsed = false;
   if (st.save.on) {
-    const saveClause = rf("phrase.save", { who: whoPhrase(st.save.who, st.category), dc: st.save.dc, ability: st.save.abil.toUpperCase() });
+    const save = { lead, who: whoPhrase(st.save.who, st.category), dc: st.save.dc, ability: abilityName(st.save.abil) };
     const attached = groups.filter(g => g.target === st.save.who && g.onSave === "negate");
-    let first = `${lead} ${saveClause}`;
-    if (attached.length) first += ` ${rf("phrase.saveOr")} ${join(attached.flatMap(g => g.phrases))}`;
-    sentences.push(first + ".");
+    sentences.push(attached.length
+      ? rf("phrase.sentence.saveOr", { ...save, effects: join(attached.flatMap(g => g.phrases)) })
+      : rf("phrase.sentence.save", save));
     leadUsed = true;
     for (const g of groups) {
       if (attached.includes(g)) continue;
-      sentences.push(cap(`${whoPhrase(g.target, st.category, g.radius)} ${join(g.phrases)}${suffix(g)}.`));
+      sentences.push(cap(group(g, suffix(g))));
     }
   } else {
     groups.forEach((g, i) => {
-      const body = `${whoPhrase(g.target, st.category, g.radius)} ${join(g.phrases)}.`;
-      if (i === 0) { sentences.push(`${lead} ${body}`); leadUsed = true; }
+      const body = group(g, "");
+      if (i === 0) { sentences.push(rf("phrase.sentence.lead", { lead, rest: body })); leadUsed = true; }
       else sentences.push(cap(body));
     });
   }
   for (const s of standalone) {
-    if (!leadUsed) { sentences.push(`${lead} ${s.charAt(0).toLowerCase()}${s.slice(1)}`); leadUsed = true; }
+    if (!leadUsed) { sentences.push(rf("phrase.sentence.lead", { lead, rest: `${s.charAt(0).toLowerCase()}${s.slice(1)}` })); leadUsed = true; }
     else sentences.push(s);
   }
   if (!sentences.length) sentences.push(lead);
   if (st.save.on && st.save.critAuto) sentences.push(rf("phrase.critAuto"));
   if (st.passiveAc) sentences.push(rf("phrase.passiveAc"));
   if (st.limit !== "none") sentences.push(rf(`phrase.limit.${st.limit}`));
-  return sentences.join(" ");
+  if (st.limit !== "none" && st.limitLands && st.save.on) sentences.push(rf("phrase.limit.lands"));
+  return sentences.reduce((all, s) => all + (!all || all.endsWith("。") ? "" : " ") + s, "");
 }
 
 let _app = null;
 
+function forgePosition() {
+  const { clientWidth, clientHeight } = document.documentElement;
+  const width = Math.min(1040, clientWidth - 100), height = Math.min(720, clientHeight - 40);
+  return { width, height, left: Math.max(0, Math.round((clientWidth - width - 44) / 2)), top: Math.max(0, Math.round((clientHeight - height) / 2)) };
+}
+
+export async function resetRuneforgeSize() {
+  if (!_app) return;
+  if (_app.minimized) await _app.maximize();
+  if (_app.rendered) _app.setPosition(forgePosition());
+  else Object.assign(_app.position, forgePosition());
+}
+
 export function openRuneforge(opts = {}) {
   if (!canForge()) return;
-  if (!_app) _app = new RuneforgeApp();
+  if (!_app) _app = new RuneforgeApp({ position: forgePosition() });
   if (opts.category) {
     _app.st = defaultState(opts.category);
     _app.view = "editor";
+    _app._fromTop = true;
   }
   _app.render(true);
 }
@@ -307,8 +349,8 @@ const AppV2 = foundry.applications.api.ApplicationV2;
 export class RuneforgeApp extends AppV2 {
   static DEFAULT_OPTIONS = {
     id: "runeforge-app",
-    classes: ["runeforge-app"],
-    window: { title: "gm-runic-items.runeforge.title", resizable: true },
+    classes: ["runeforge-app", "themed", "theme-dark"],
+    window: { title: "gm-runic-items.runeforge.title", icon: MODULE_ICON, resizable: true },
     position: { width: 1040, height: 720 }
   };
 
@@ -316,10 +358,12 @@ export class RuneforgeApp extends AppV2 {
     super(options);
     this.view = "library";
     this.st = defaultState("melee");
-    this.comboSt = { category: "melee", slots: [null, null, null], name: "", description: "", color: "#5dade2", glyph: GLYPH_CHOICES[13], skipSaveFor: [], editingId: null };
+    this.comboSt = { category: "melee", slots: [null, null, null], name: "", description: "", color: "#5dade2", glyph: GLYPH_CHOICES[13], skipSaveFor: [], editingId: null, stored: null };
   }
 
   async _renderHTML() {
+    this._keptTop = this._fromTop ? 0 : this._body?.scrollTop ?? 0;
+    this._fromTop = false;
     const root = document.createElement("div");
     root.className = "rf-root";
     this._root = root;
@@ -330,16 +374,25 @@ export class RuneforgeApp extends AppV2 {
 
   _replaceHTML(result, content) {
     content.replaceChildren(result);
+    this._body.scrollTop = this._keptTop;
   }
 
   _buildChrome(root) {
     const tabs = document.createElement("nav");
     tabs.className = "rf-tabs";
+    const icons = { library: "fa-book", editor: "fa-hammer", combo: "fa-link" };
     for (const view of ["library", "editor", "combo"]) {
       const tab = document.createElement("a");
       tab.className = "rf-tab";
       tab.dataset.view = view;
-      tab.textContent = rf(`tabs.${view}`);
+      tab.dataset.tooltip = rf(`tabs.${view}`);
+      tab.setAttribute("aria-label", rf(`tabs.${view}`));
+      const icon = document.createElement("i");
+      icon.className = `fa-solid ${icons[view]}`;
+      const label = document.createElement("span");
+      label.className = "rf-tab-label";
+      label.textContent = rf(`tabs.${view}`);
+      tab.append(icon, label);
       tab.addEventListener("click", () => this._showView(view));
       tabs.appendChild(tab);
     }
@@ -553,13 +606,15 @@ export class RuneforgeApp extends AppV2 {
       del.addEventListener("click", async e => {
         e.stopPropagation();
         const ok = await foundry.applications.api.DialogV2.confirm({
+          classes: ["runic-dialog", "runic-dialog-danger"],
+          position: { width: 400 },
           window: { title: rf("title") },
-          content: `<p>${rf("lib.confirmDelete", { name: def.name })}</p>`,
+          content: `<p>${rf("lib.confirmDelete", { name: escapeHtml(def.name) })}</p>`,
           rejectClose: false
         });
         if (!ok) return;
         await deleteCustomRune(def.id);
-        ui.notifications.info(rf("lib.deleted", { name: def.name }));
+        runeNotify("info", rf("lib.deleted", { name: def.name }));
         this._showView("library");
       });
       card.appendChild(del);
@@ -592,6 +647,8 @@ export class RuneforgeApp extends AppV2 {
   async _importDialog() {
     const content = `<input type="file" name="runeFile" accept=".json,application/json" style="width:100%">`;
     const file = await foundry.applications.api.DialogV2.prompt({
+      classes: ["runic-dialog"],
+      position: { width: 400 },
       window: { title: rf("lib.import") },
       content,
       ok: {
@@ -605,7 +662,7 @@ export class RuneforgeApp extends AppV2 {
     const result = await importRunesJson(text);
     ui.notifications.info(rf("lib.importResult", { runes: result.runes, combos: result.combos }));
     if (result.errors.length) {
-      ui.notifications.warn(rf("lib.importErrors", { errors: result.errors.join(" | ") }));
+      runeNotify("warn", rf("lib.importErrors", { errors: result.errors.join(" | ") }));
       console.warn(`[${MODULE_ID}] import errors:`, result.errors);
     }
     this._showView("library");
@@ -800,7 +857,7 @@ export class RuneforgeApp extends AppV2 {
           if (!parsed) throw new Error("no drawable shapes found");
           await this._svgModeDialog(parsed);
         } catch (err) {
-          ui.notifications.warn(rf("svg.failed", { error: err.message }));
+          runeNotify("warn", rf("svg.failed", { error: err.message }));
         }
       }
     });
@@ -886,6 +943,7 @@ export class RuneforgeApp extends AppV2 {
       content.appendChild(cell);
     }
     const mode = await foundry.applications.api.DialogV2.wait({
+      classes: ["runic-dialog"],
       window: { title: rf("svg.title") },
       content: content.outerHTML,
       buttons: [
@@ -1043,6 +1101,17 @@ export class RuneforgeApp extends AppV2 {
       st.limit,
       value => { st.limit = value; this._showView("editor"); }
     ));
+    if (st.limit !== "none" && st.save.on) {
+      const lands = document.createElement("label");
+      lands.className = "rf-chk";
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.checked = st.limitLands;
+      box.addEventListener("change", () => { st.limitLands = box.checked; this._renderPreview(); });
+      lands.appendChild(box);
+      lands.appendChild(document.createTextNode(` ${rf("limit.lands")}`));
+      sec.appendChild(lands);
+    }
     return sec;
   }
 
@@ -1127,7 +1196,7 @@ export class RuneforgeApp extends AppV2 {
 
     const sum = document.createElement("span");
     sum.className = "rf-a-sum";
-    sum.textContent = actionPhrase(a, st.category);
+    sum.textContent = actionPhrase(a, st.category, 0, st.actions);
     head.appendChild(sum);
 
     const del = document.createElement("span");
@@ -1302,22 +1371,20 @@ export class RuneforgeApp extends AppV2 {
         STAT_KEYS.map(k => [k, rf(`opt.stat.${STAT_OPT_KEYS[k]}`)]),
         a.cfg.stat, value => { a.cfg.stat = value; rerender(); }
       ));
+      if (SPEED_STATS.has(a.cfg.stat)) {
+        this._dimLabel(wrap, rf("act.speeds"));
+        wrap.appendChild(this._pills(
+          SPEED_CHOICES.map(k => [k, rf(`opt.speeds.${k}`)]),
+          a.cfg.speeds ?? "all", value => { a.cfg.speeds = value; rerender(); }
+        ));
+      }
     } else if (a.type === "damage") {
       this._dimLabel(wrap, rf("act.mode"));
       wrap.appendChild(this._pills(
         [["damage", rf("opt.damage.damage")], ["heal", rf("opt.damage.heal")]],
         a.cfg.kind, value => { a.cfg.kind = value; rerender(); }
       ));
-      if (a.cfg.kind === "damage") {
-        this._dimLabel(wrap, rf("act.damageType"));
-        wrap.appendChild(this._pills(
-          DAMAGE_TYPES.map(t => {
-            const cfg = CONFIG.DND5E?.damageTypes?.[t];
-            return [t, cfg ? game.i18n.localize(cfg.label ?? cfg) : t];
-          }),
-          a.cfg.dtype, value => { a.cfg.dtype = value; rerender(); }
-        ));
-      }
+      if (a.cfg.kind === "damage") this._damageTypePills(wrap, a, false, rerender);
     } else if (a.type === "status") {
       this._dimLabel(wrap, rf("act.condition"));
       wrap.appendChild(this._pills(
@@ -1339,9 +1406,10 @@ export class RuneforgeApp extends AppV2 {
       note.className = "rf-note";
       note.textContent = rf("cloudNote");
       wrap.appendChild(note);
-      this._dcRow(wrap, a);
-      this._abilityPills(wrap, a);
+      this._dcRow(wrap, a, cloudSave(this.st).dc);
+      this._abilityPills(wrap, a, cloudSave(this.st).ability);
       this._statusPills(wrap, a, true);
+      this._damageTypePills(wrap, a, true, rerender);
       const affLabel = document.createElement("span");
       affLabel.className = "rf-dim-label";
       affLabel.textContent = rf("act.affects");
@@ -1365,6 +1433,7 @@ export class RuneforgeApp extends AppV2 {
       note.className = "rf-note";
       note.textContent = rf("brandNote");
       wrap.appendChild(note);
+      this._damageTypePills(wrap, a, true, rerender);
     } else if (a.type === "contagion") {
       const note = document.createElement("span");
       note.className = "rf-note";
@@ -1373,6 +1442,7 @@ export class RuneforgeApp extends AppV2 {
       this._dcRow(wrap, a);
       this._abilityPills(wrap, a);
       this._statusPills(wrap, a, false);
+      this._damageTypePills(wrap, a, true, rerender);
       if (a.target === "self") {
         const affLabel = document.createElement("span");
         affLabel.className = "rf-dim-label";
@@ -1424,7 +1494,7 @@ export class RuneforgeApp extends AppV2 {
     return wrap;
   }
 
-  _dcRow(wrap, a) {
+  _dcRow(wrap, a, unset = 13) {
     const row = document.createElement("div");
     row.className = "rf-dc-row";
     const label = document.createElement("span");
@@ -1436,7 +1506,7 @@ export class RuneforgeApp extends AppV2 {
       b.type = "button";
       b.textContent = symbol;
       b.addEventListener("click", () => {
-        a.cfg.dc = Math.max(5, Math.min(30, (a.cfg.dc ?? 13) + delta));
+        a.cfg.dc = Math.max(5, Math.min(30, (a.cfg.dc ?? unset) + delta));
         val.textContent = String(a.cfg.dc);
         this._renderPreview();
       });
@@ -1445,20 +1515,20 @@ export class RuneforgeApp extends AppV2 {
     row.appendChild(mk(-1, "-"));
     const val = document.createElement("span");
     val.className = "rf-dc-val";
-    val.textContent = String(a.cfg.dc ?? 13);
+    val.textContent = String(a.cfg.dc ?? unset);
     row.appendChild(val);
     row.appendChild(mk(1, "+"));
     wrap.appendChild(row);
   }
 
-  _abilityPills(wrap, a) {
+  _abilityPills(wrap, a, unset = "con") {
     const label = document.createElement("span");
     label.className = "rf-dim-label";
     label.textContent = rf("save.ability");
     wrap.appendChild(label);
     wrap.appendChild(this._pills(
       SAVE_ABILITIES.map(x => [x, x.toUpperCase()]),
-      a.cfg.ability ?? "con",
+      a.cfg.ability ?? unset,
       value => { a.cfg.ability = value; this._showView("editor"); },
       ABILITY_COLORS
     ));
@@ -1479,6 +1549,17 @@ export class RuneforgeApp extends AppV2 {
       a.cfg.status ?? null,
       value => { a.cfg.status = value; this._showView("editor"); }
     ));
+  }
+
+  _damageTypePills(wrap, a, allowNone, rerender) {
+    this._dimLabel(wrap, rf("act.damageType"));
+    const opts = DAMAGE_TYPES.map(t => [t, damageTypeLabel(t)]);
+    if (allowNone) opts.unshift([null, rf("act.damageTypeNone")]);
+    wrap.appendChild(this._pills(opts, a.cfg.dtype ?? null, value => {
+      if (value) a.cfg.dtype = value;
+      else delete a.cfg.dtype;
+      rerender();
+    }));
   }
 
   _runeCheck(description) {
@@ -1601,11 +1682,11 @@ export class RuneforgeApp extends AppV2 {
       const def = stateToDef(st, buildDescription(st));
       const saved = await saveCustomRune(def);
       st.editingId = saved.id;
-      ui.notifications.info(rf("lib.saved", { name: saved.name }));
+      runeNotify("info", rf("lib.saved", { name: saved.name }));
       button.textContent = rf("preview.forged");
       setTimeout(() => { button.textContent = rf("preview.forge"); }, 1400);
     } catch (err) {
-      ui.notifications.warn(rf("err.invalid", { errors: err.message }));
+      runeNotify("warn", rf("err.invalid", { errors: err.message }));
     }
   }
 
@@ -1613,11 +1694,12 @@ export class RuneforgeApp extends AppV2 {
   _comboDefFromState() {
     const cs = this.comboSt;
     return {
+      ...foundry.utils.deepClone(cs.stored ?? {}),
       id: cs.editingId,
       name: cs.name.trim(),
       description: cs.description.trim(),
       color: cs.color,
-      glyph: GLYPH_CHOICES[13],
+      glyph: cs.glyph,
       runes: cs.slots.filter(Boolean),
       skipSaveFor: cs.skipSaveFor
     };
@@ -1655,10 +1737,11 @@ export class RuneforgeApp extends AppV2 {
         const combo = this._comboDefFromState();
         const saved = await saveCustomCombo(combo);
         this.comboSt.editingId = saved.id;
-        ui.notifications.info(rf("combo.saved", { name: saved.name }));
+        this.comboSt.stored = foundry.utils.deepClone(saved);
+        runeNotify("info", rf("combo.saved", { name: saved.name }));
         this._showView("combo");
       } catch (err) {
-        ui.notifications.warn(rf("err.invalid", { errors: err.message }));
+        runeNotify("warn", rf("err.invalid", { errors: err.message }));
       }
     });
     foot.appendChild(saveBtn);
@@ -1693,7 +1776,7 @@ export class RuneforgeApp extends AppV2 {
       if (def) {
         slot.style.setProperty("--rune-color", def.color);
         slot.appendChild(buildForgeGlyphSvg(def.glyph, def.color, 24, { fill: def.glyphMode === "silhouette", view: def.glyphView }));
-        slot.dataset.tooltip = def.name;
+        slot.dataset.tooltip = escapeHtml(def.name);
       }
       slot.addEventListener("click", () => {
         if (cs.slots[i]) {
@@ -1719,7 +1802,7 @@ export class RuneforgeApp extends AppV2 {
       const cell = document.createElement("div");
       cell.className = "rf-glyph-cell" + (taken ? " on" : "");
       cell.style.setProperty("--rune-color", def.color);
-      cell.dataset.tooltip = def.name;
+      cell.dataset.tooltip = escapeHtml(def.name);
       cell.appendChild(buildForgeGlyphSvg(def.glyph, def.color, 20, { fill: def.glyphMode === "silhouette", view: def.glyphView }));
       cell.addEventListener("click", () => {
         if (taken) return;
@@ -1781,6 +1864,14 @@ export class RuneforgeApp extends AppV2 {
       idSec.appendChild(chk);
     }
 
+    const carried = cs.stored?.extraActions?.length ?? 0;
+    if (carried) {
+      const note = document.createElement("span");
+      note.className = "rf-note";
+      note.textContent = rf("combo.keepsExtra", { count: carried });
+      idSec.appendChild(note);
+    }
+
     const foot = document.createElement("div");
     idSec.appendChild(foot);
     this._comboFoot = foot;
@@ -1816,7 +1907,8 @@ export class RuneforgeApp extends AppV2 {
           color: combo.color,
           glyph: combo.glyph,
           skipSaveFor: [...(combo.skipSaveFor ?? [])],
-          editingId: combo.id
+          editingId: combo.id,
+          stored: foundry.utils.deepClone(combo)
         };
         this._showView("combo");
       });
@@ -1827,8 +1919,10 @@ export class RuneforgeApp extends AppV2 {
       del.textContent = rf("act.remove");
       del.addEventListener("click", async () => {
         const ok = await foundry.applications.api.DialogV2.confirm({
+          classes: ["runic-dialog", "runic-dialog-danger"],
+          position: { width: 400 },
           window: { title: rf("title") },
-          content: `<p>${rf("combo.confirmDelete", { name: combo.name })}</p>`,
+          content: `<p>${rf("combo.confirmDelete", { name: escapeHtml(combo.name) })}</p>`,
           rejectClose: false
         });
         if (!ok) return;

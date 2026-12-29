@@ -27,7 +27,9 @@ function updateMarkdownToHtml(md) {
   let inList = false;
   for (const raw of lines) {
     const trimmed = raw.trim();
-    const escaped = updateEscapeHtml(trimmed).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    const escaped = updateEscapeHtml(trimmed).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/`([^`]+)`/g, "$1");
     if (/^#{1,3}\s+/.test(trimmed)) {
       if (inList) { html += "</ul>"; inList = false; }
       html += `<h4>${escaped.replace(/^#{1,3}\s+/, "")}</h4>`;
@@ -68,7 +70,7 @@ async function checkForUpdate() {
     releases = await updateFetchReleases();
   } catch (err) {
     console.warn("[gm-runic-items] update check failed:", err);
-    return cached?.result ?? null;
+    return (cached?.installedVersion === installed) ? (cached.result ?? null) : null;
   }
 
   const newer = [];
@@ -113,7 +115,7 @@ async function openChangelogPanel(info) {
     return;
   }
   await DialogClass.wait({
-    classes: ["runic-update-dialog"],
+    classes: ["runic-dialog", "runic-update-dialog"],
     window: { title: game.i18n.localize(`${MODULE_ID}.UpdateCheck.Title`), resizable: true },
     position: { width: 480, height: 520 },
     content: updateBuildChangelogContent(info),

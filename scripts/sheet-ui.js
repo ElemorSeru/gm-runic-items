@@ -1,11 +1,10 @@
 import {
   getItemCategory, getRunePool,
   computeRunicRarity, getRarityDie, meetsRequirements,
-  renderTemplateCompat
+  renderTemplateCompat, MODULE_ICON, runeNotify
 } from "./utils.js";
 import { applyDieTokens } from "./rune-defs.js";
 import {
-  RUNE_REGISTRY,
   ABILITY_OPTIONS,
   LEGACY_FEAT_GLYPH, LEGACY_SPELL_GLYPH,
   LEGACY_FEAT_COLOR, LEGACY_SPELL_COLOR
@@ -29,27 +28,32 @@ let _tipEl = null;
 let _currentTipAnchor = null;
 const _descCache = new Map();
 
-function getTipEl() {
+function getTipEl(doc) {
   if (!_tipEl) {
     _tipEl = document.createElement("div");
     _tipEl.id = "runic-global-tip";
-    document.body.appendChild(_tipEl);
   }
+  if (_tipEl.ownerDocument !== doc || !_tipEl.isConnected) doc.body.appendChild(_tipEl);
   return _tipEl;
 }
 
 function showTip(anchor, name, desc) {
   _currentTipAnchor = anchor;
-  const el = getTipEl();
-  el.innerHTML = `<strong>${name}</strong><p>${desc}</p>`;
+  const view = anchor.ownerDocument.defaultView;
+  const el = getTipEl(anchor.ownerDocument);
+  const title = document.createElement("strong");
+  title.textContent = name;
+  const body = document.createElement("p");
+  body.textContent = desc;
+  el.replaceChildren(title, body);
   el.style.visibility = "hidden";
   el.style.display = "block";
 
-  requestAnimationFrame(() => {
+  view.requestAnimationFrame(() => {
     const r = anchor.getBoundingClientRect();
     const tw = el.offsetWidth;
     const th = el.offsetHeight;
-    const vw = window.innerWidth;
+    const vw = view.innerWidth;
     let top = r.top - th - 8;
     let left = r.left + r.width / 2 - tw / 2;
     if (top < 8) top = r.bottom + 8;
@@ -66,6 +70,24 @@ function hideTip() {
   if (!_tipEl) return;
   _tipEl.style.opacity = "0";
   _tipEl.style.display = "none";
+}
+
+const _panelListeners = new Map();
+
+function releasePanels(root = null) {
+  for (const [panel, abort] of _panelListeners) {
+    if (panel.isConnected && !root?.contains(panel)) continue;
+    abort.abort();
+    _panelListeners.delete(panel);
+  }
+  if (_currentTipAnchor && (!_currentTipAnchor.isConnected || root?.contains(_currentTipAnchor))) hideTip();
+}
+
+// v1 windows close before their element is removed and v2 does after
+function onCloseApplication(app) {
+  if (!_panelListeners.size && !_currentTipAnchor) return;
+  const root = app?.element instanceof HTMLElement ? app.element : app?.element?.[0];
+  releasePanels(root ?? null);
 }
 
 async function _loadDesc(uuid, doc = null) {
@@ -112,8 +134,6 @@ function formatDesc(description, item, rune) {
   const die = getRarityDie(computeRunicRarity(item));
   return applyDieTokens(description, rune?.actions, die);
 }
-
-const _allRunes = Object.values(RUNE_REGISTRY).flat();
 
 function initComboSlot(panelEl, flags, animate = false) {
   const powerRow = panelEl.querySelector('.runic-power .rune-slot-row');
@@ -166,7 +186,7 @@ function appendComboSlot(powerRow, combo, animate) {
   powerRow.appendChild(slot);
 
   if (animate) {
-    slot.style.animation = "combo-forge 0.85s cubic-bezier(0.22,1,0.36,1) forwards";
+    slot.style.animation = (document.body.classList.contains("runic-calm") ? "combo-calm" : "combo-forge") + " 0.85s cubic-bezier(0.22,1,0.36,1) forwards";
     slot.addEventListener("animationend", () => {
       slot.style.animation = "";
       socket.classList.add("sock-flashing");
@@ -263,7 +283,7 @@ function addPresetButtons(panelEl, item) {
     forgeBtn.type = "button";
     forgeBtn.className = "runic-preset-btn runic-btn-forge";
     forgeBtn.title = game.i18n.localize(`${MODULE_ID}.runeforge.openTitle`);
-    forgeBtn.innerHTML = `<i class="fas fa-hammer"></i>`;
+    forgeBtn.innerHTML = `<i class="${MODULE_ICON}"></i>`;
     forgeBtn.addEventListener("click", e => {
       e.stopPropagation();
       openRuneforge({ category: getItemCategory(item) });
@@ -325,6 +345,7 @@ function buildPresetMeta(preset) {
 function buildPresetPicker(pickerEl, item) {
   pickerEl.innerHTML = "";
   const presets = getCompatiblePresets(item);
+  const pool = getRunePool(item);
 
   if (presets.length === 0) {
     const empty = document.createElement("div");
@@ -344,11 +365,11 @@ function buildPresetPicker(pickerEl, item) {
     for (const runeId of preset.power) {
       const sock = document.createElement("div");
       sock.className = "preset-mini-sock";
-      const rune = _allRunes.find(r => r.id === runeId);
+      const rune = pool.find(r => r.id === runeId);
       if (rune) {
         sock.classList.add("mini-filled");
         sock.style.setProperty("--rune-color", rune.color);
-        sock.appendChild(buildGlyphSvg(rune.glyph, rune.color, 12));
+        sock.appendChild(buildGlyphSvg(rune.glyph, rune.color, 12, { fill: rune.glyphMode === "silhouette", view: rune.glyphView }));
       }
       sockWrap.appendChild(sock);
     }
@@ -372,7 +393,7 @@ function buildPresetPicker(pickerEl, item) {
     entry.addEventListener("click", async () => {
       pickerEl.style.display = "none";
       await applyPreset(preset, item);
-      ui.notifications.info(game.i18n.format(`${MODULE_ID}.presets.applied`, { name: preset.name }));
+      runeNotify("info", game.i18n.format(`${MODULE_ID}.presets.applied`, { name: preset.name }));
     });
 
     pickerEl.appendChild(entry);
@@ -381,6 +402,8 @@ function buildPresetPicker(pickerEl, item) {
 
 async function showSavePresetDialog(panelEl, item) {
   const name = await foundry.applications.api.DialogV2.prompt({
+    classes: ["runic-dialog"],
+    position: { width: 400 },
     window: { title: game.i18n.localize(`${MODULE_ID}.presets.dialogTitle`) },
     content: `<input type="text" name="presetName" placeholder="${game.i18n.localize(`${MODULE_ID}.presets.namePlaceholder`)}" autofocus/>`,
     ok: {
@@ -760,11 +783,11 @@ function renderSectionCrack(sectionEl, colors, message, seedKey, anchorEl = null
     Math.hypot(origin[0], H - origin[1]),
     Math.hypot(W - origin[0], H - origin[1])
   ) + 70);
-  const reducedMotion = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+  const calm = document.body.classList.contains("runic-calm");
   const maskDef =
     `<mask id="${id}-m" maskUnits="userSpaceOnUse" x="-60" y="-60" width="${W + 120}" height="${H + 120}">` +
-    `<circle cx="${origin[0].toFixed(1)}" cy="${origin[1].toFixed(1)}" r="${reducedMotion ? rMax : 0}" fill="#fff">` +
-    (reducedMotion ? "" : `<animate attributeName="r" values="0;${Math.round(rMax * 0.22)};${rMax}" keyTimes="0;0.5;1" dur="1.9s" fill="freeze" calcMode="spline" keySplines="0.45 0.05 0.55 0.5;0.15 0.6 0.25 1"/>`) +
+    `<circle cx="${origin[0].toFixed(1)}" cy="${origin[1].toFixed(1)}" r="${calm ? rMax : 0}" fill="#fff">` +
+    (calm ? "" : `<animate attributeName="r" values="0;${Math.round(rMax * 0.22)};${rMax}" keyTimes="0;0.5;1" dur="1.9s" fill="freeze" calcMode="spline" keySplines="0.45 0.05 0.55 0.5;0.15 0.6 0.25 1"/>`) +
     `</circle></mask>`;
 
   const svgMarkup =
@@ -788,14 +811,52 @@ function renderSectionCrack(sectionEl, colors, message, seedKey, anchorEl = null
 }
 
 export function registerSheetHooks() {
-  // exactly one fires depending on dnd5e version
+  // dnd5e 4 fires both. The injecting guard keeps one panel
   Hooks.on("renderItemSheet5e", onRenderItemSheet);
   Hooks.on("renderItemSheetV2", onRenderItemSheet);
   Hooks.on("preUpdateItem", onPreUpdateItem);
   Hooks.on("updateItem", onUpdateItem);
+  Hooks.on("updateItem", onSocketElsewhere);
+  Hooks.on("updateItem", onMagicalChanged);
   Hooks.on("deleteItem", onDeleteItem);
   Hooks.on("renderActorSheet", onRenderActorSheet);
   Hooks.on("renderActorSheetV2", onRenderActorSheet);
+  Hooks.on("closeApplication", onCloseApplication);
+  Hooks.on("closeApplicationV2", onCloseApplication);
+}
+
+function redrawSheet(app, root) {
+  const detailsTab = root.querySelector('.tab[data-tab="details"]');
+  if (detailsTab) app._runicScrollRestore = detailsTab.scrollTop;
+  app.render(false);
+}
+
+export function refreshRunicSheets() {
+  const apps = new Set([...Object.values(ui.windows ?? {}), ...(foundry.applications?.instances?.values() ?? [])]);
+  for (const app of apps) {
+    if (!app.rendered) continue;
+    const root = app.element instanceof HTMLElement ? app.element : app.element?.[0];
+    if (root?.querySelector(".runic-panel")) redrawSheet(app, root);
+  }
+}
+
+function onSocketElsewhere(item, changes, options, userId) {
+  if (userId === game.user.id || options?.render !== false) return;
+  const slots = Object.keys(foundry.utils.getProperty(changes, `flags.${MODULE_ID}`) ?? {});
+  if (!slots.some(key => /^(power|emp)-\d+$|^legacy-/.test(key))) return;
+  const app = item.sheet;
+  if (!app?.rendered) return;
+  const root = app.element instanceof HTMLElement ? app.element : app.element?.[0];
+  if (root?.querySelector(".runic-panel")) redrawSheet(app, root);
+}
+
+// sheets write back stale Magical values after render:false saves
+function onMagicalChanged(item, changes, options, userId) {
+  if (userId !== game.user.id || options?.render !== false || !foundry.utils.hasProperty(changes, "system.properties")) return;
+  const app = item.sheet;
+  if (!app?.rendered) return;
+  const root = app.element instanceof HTMLElement ? app.element : app.element?.[0];
+  if (root) redrawSheet(app, root);
 }
 
 function onPreUpdateItem(item, changes, options) {
@@ -844,6 +905,7 @@ async function onRenderItemSheet(app, html, data) {
       bindPanelEvents(panel, item, runePool, flags);
     } else {
       panel.classList.add("runic-panel-readonly");
+      bindPanelTips(panel);
     }
   } finally {
     app._runicInjecting = false;
@@ -944,6 +1006,19 @@ export function initAllSockets(panelEl, flags, runePool, item) {
   });
 }
 
+export function bindPanelTips(panelEl) {
+  if (panelEl.dataset.runicTips) return;
+  panelEl.dataset.runicTips = "1";
+  panelEl.addEventListener("mouseover", event => {
+    const el = event.target.closest("[data-tip-name]");
+    if (el) showTip(el, el.dataset.tipName, el.dataset.tipDesc ?? "");
+  });
+  panelEl.addEventListener("mouseout", event => {
+    const el = event.target.closest("[data-tip-name]");
+    if (el && !el.contains(event.relatedTarget)) hideTip();
+  });
+}
+
 export function bindPanelEvents(panelEl, item, runePool, flags) {
   addPresetButtons(panelEl, item);
 
@@ -985,25 +1060,30 @@ export function bindPanelEvents(panelEl, item, runePool, flags) {
     closeAllPickers(panelEl);
   });
 
-  panelEl.addEventListener("mouseover", event => {
-    const el = event.target.closest("[data-tip-name]");
-    if (el) showTip(el, el.dataset.tipName, el.dataset.tipDesc ?? "");
-  });
-  panelEl.addEventListener("mouseout", event => {
-    const el = event.target.closest("[data-tip-name]");
-    if (el && !el.contains(event.relatedTarget)) hideTip();
-  });
+  bindPanelTips(panelEl);
 
   const onDocClick = () => {
     if (!panelEl.isConnected) {
-      document.removeEventListener("click", onDocClick);
+      releasePanels();
       return;
     }
     closeAllPickers(panelEl);
     const presetPicker = panelEl.querySelector(".runic-preset-picker");
     if (presetPicker) presetPicker.style.display = "none";
   };
-  document.addEventListener("click", onDocClick);
+  releasePanels();
+  _panelListeners.get(panelEl)?.abort();
+  const abort = new AbortController();
+  _panelListeners.set(panelEl, abort);
+  let heard = null;
+  const listen = () => {
+    if (heard === panelEl.ownerDocument) return;
+    heard?.removeEventListener("click", onDocClick);
+    heard = panelEl.ownerDocument;
+    heard.addEventListener("click", onDocClick, { signal: abort.signal });
+  };
+  listen();
+  panelEl.addEventListener("pointerdown", listen, { capture: true, signal: abort.signal });
   panelEl.addEventListener("click", e => e.stopPropagation());
 }
 
@@ -1067,12 +1147,12 @@ async function applySelection(panelEl, item, section, value, runePool, flags) {
       const warnKey = item.system?.attunement === "required"
         ? `${MODULE_ID}.notify.legacyAttuneRequired`
         : `${MODULE_ID}.notify.legacyEquipRequired`;
-      ui.notifications.warn(game.i18n.format(warnKey, { item: item.name }));
+      runeNotify("warn", game.i18n.format(warnKey, { item: item.name }));
     } else {
       const cached = section === "legacy-feat"
         ? getLegacyFeats().find(f => f.uuid === value)
         : getLegacySpells().find(s => s.uuid === value);
-      if (cached) ui.notifications.info(game.i18n.format(`${MODULE_ID}.notify.legacyGranted`, { name: cached.name, actor: item.actor.name }));
+      if (cached) runeNotify("info", game.i18n.format(`${MODULE_ID}.notify.legacyGranted`, { name: cached.name, actor: item.actor.name }));
     }
   }
 }
@@ -1554,7 +1634,7 @@ function buildGlyphSvg(glyph, color, size, glyphOpts = null) {
     svg.appendChild(path);
     return svg;
   }
-  const viewParts = String(view).trim().split(/[s,]+/).map(Number);
+  const viewParts = String(view).trim().split(/[\s,]+/).map(Number);
   const strokeScale = Math.max(viewParts[2] || 24, viewParts[3] || 24) / 24;
   path.setAttribute("stroke", color);
   path.setAttribute("fill", "none");

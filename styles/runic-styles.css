@@ -10,7 +10,6 @@
 }
 
 .runic-panel-readonly .rune-slot {
-  pointer-events: none;
   cursor: default;
   opacity: 0.6;
 }
@@ -25,7 +24,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-bottom: 3px double #9f9275;
   padding-bottom: 6px;
 }
 
@@ -37,34 +36,43 @@
 
 .application .runic-panel .runic-preset-btn,
 .app .runic-panel .runic-preset-btn {
-  background: none;
-  border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
-  border-radius: 3px;
-  color: color-mix(in srgb, currentColor 62%, transparent);
+  background: #0b0a0a;
+  border: 0;
+  border-radius: 4px;
+  color: #e3ce9e;
   cursor: pointer;
-  font-size: 0.75em;
-  padding: 2px 7px;
+  font-size: 11px;
+  padding: 0;
   line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: color 0.15s, border-color 0.15s, box-shadow 0.15s;
+  width: 26px;
+  height: 24px;
+  margin: 0;
+  box-shadow: inset 0 0 0 2px #0b0a0a, inset 0 0 0 3px #9f9275, 0 0 5px rgba(0, 0, 0, 0.5);
 }
-.application .runic-panel .runic-preset-btn:hover,
-.app .runic-panel .runic-preset-btn:hover {
-  color: color-mix(in srgb, currentColor 85%, transparent);
-  border-color: color-mix(in srgb, currentColor 35%, transparent);
+.application .runic-panel .runic-preset-btn:hover:where(:not(:disabled)),
+.app .runic-panel .runic-preset-btn:hover:where(:not(:disabled)) {
+  background: #0b0a0a;
+  color: #e3ce9e;
+  box-shadow: inset 0 0 0 2px #0b0a0a, inset 0 0 0 3px #e3ce9e, 0 0 6px #9f9275;
 }
 .application .runic-panel .runic-preset-btn > i,
 .app .runic-panel .runic-preset-btn > i {
   margin: 0;
 }
+.application .runic-panel .runic-preset-btn:disabled,
+.app .runic-panel .runic-preset-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
 
 .application .runic-panel .runic-preset-btn.preset-saved,
 .app .runic-panel .runic-preset-btn.preset-saved {
   color: #b8860b;
-  border-color: #f1c40f88;
-  box-shadow: 0 0 6px #f1c40f66;
+  box-shadow: inset 0 0 0 2px #0b0a0a, inset 0 0 0 3px #f1c40f, 0 0 6px #f1c40f66;
   transition: none;
 }
 
@@ -134,7 +142,7 @@
 .preset-entry-rarity {
   font-size: 0.62em;
   padding: 1px 5px;
-  border-radius: 8px;
+  border-radius: 3px;
   border: 1px solid currentColor;
   font-weight: bold;
   letter-spacing: 0.05em;
@@ -364,18 +372,19 @@
 }
 
 .runic-panel-title {
-  font-size: 0.95em;
+  font-size: 20px;
   font-weight: bold;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: color-mix(in srgb, currentColor 75%, transparent);
-  padding-left: 8px;
+  letter-spacing: 0.04em;
+  color: inherit;
+  padding-left: 0;
+  font-family: "Modesto Condensed", "Palatino Linotype", serif;
 }
 
 .runic-rarity-badge {
   display: inline-block;
   padding: 2px 10px;
-  border-radius: 10px;
+  border-radius: 3px;
   font-size: 0.72em;
   font-weight: bold;
   letter-spacing: 0.07em;
@@ -391,8 +400,8 @@
 
 .application .runic-panel .runic-section,
 .app .runic-panel .runic-section {
-  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-  border-radius: 6px;
+  border: 1px solid #9f9275;
+  border-radius: 3px;
   padding: 6px 10px 10px;
   margin: 0;
   background: transparent;
@@ -425,10 +434,8 @@
   12% { opacity: 0.9; }
   100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, -14px)); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .runic-crack-pulse { animation: none; opacity: 0.6; }
-  .runic-crack-ember { animation: none; }
-}
+body.runic-calm .runic-crack-pulse { animation: none; opacity: 0.6; }
+body.runic-calm .runic-crack-ember { animation: none; }
 
 .runic-crack-message {
   align-self: center;
@@ -454,14 +461,15 @@
 .app .runic-panel .runic-section legend {
   width: auto;
   padding: 0 6px;
-  font-family: inherit;
-  font-size: 0.75em;
-  letter-spacing: 0.08em;
+  font-family: "Modesto Condensed", "Palatino Linotype", serif;
+  font-size: 18px;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: color-mix(in srgb, currentColor 64%, transparent);
+  color: inherit;
   display: flex;
   align-items: center;
   gap: 6px;
+  font-weight: 700;
 }
 .runic-hint {
   font-size: 0.8em;
@@ -477,6 +485,10 @@
   align-items: flex-start;
   margin-top: 8px;
   position: relative;
+  padding: 8px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(0, 0, 0, 0.6);
+  border-radius: 3px;
 }
 
 /* Base slot */
@@ -547,7 +559,8 @@
     inset 0 -1px 1px rgba(255,255,255,0.1),
     0 1px 1px rgba(255,255,255,0.1);
 }
-.rune-socket-wrap:has(.sock-filled) {
+.slot-filled .rune-socket-wrap,
+.rune-slot-combo .rune-socket-wrap {
   filter: drop-shadow(0 2px 4px rgba(0,0,0,0.65)) drop-shadow(0 0 6px var(--rune-color)) drop-shadow(0 0 2px var(--rune-color));
 }
 
@@ -625,16 +638,14 @@
   66% { opacity: 0; transform: scale(0.3); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .rune-sparkle .rim-core,
-  .rune-sparkle .rim-bleed-tight,
-  .rune-sparkle .rim-bleed-wide {
-    animation: none;
-    opacity: 0.3;
-  }
-  .rune-gleam { animation: none; opacity: 0; }
-  .combo-flames { display: none; }
+body.runic-calm .rune-sparkle .rim-core,
+body.runic-calm .rune-sparkle .rim-bleed-tight,
+body.runic-calm .rune-sparkle .rim-bleed-wide {
+  animation: none;
+  opacity: 0.3;
 }
+body.runic-calm .rune-gleam { animation: none; opacity: 0; }
+body.runic-calm .combo-flames { display: none; }
 
 /* Inscription Flash */
 .rune-socket.sock-flashing {
@@ -643,6 +654,11 @@
 @keyframes sock-flash {
   0% { filter: brightness(4) saturate(0.2); }
   100% { filter: brightness(1) saturate(1); }
+}
+body.runic-calm .rune-socket.sock-flashing { animation: none; }
+@keyframes combo-calm {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .rune-glyph {
@@ -687,6 +703,7 @@
 
 /* Legacy item icon inside a socket */
 .legacy-item-img {
+  border: none;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -894,18 +911,97 @@
 
 
 /* Runeforge builder window */
-.runeforge-app {
-  --rf-bg: #1e1e1e;
-  --rf-bg-2: #232323;
-  --rf-bg-3: #2a2a2a;
-  --rf-well: #181818;
-  --rf-text: #dddddd;
+.runeforge-app,
+.runic-dialog {
+  --rf-bg: #0f0e11;
+  --rf-bg-2: #15141a;
+  --rf-bg-3: #252830;
+  --rf-well: #17181d;
+  --rf-input: #0d0b0b;
+  --rf-line: #333743;
+  --rf-line-strong: #434857;
+  --rf-card-line: #3d4150;
+  --rf-quiet: #6b6f7c;
+  --rf-text: #cfd2da;
+  --rf-strong: #f4f1ea;
+  --rf-muted: #a0a3ae;
+  --rf-faint: #7b7f8b;
+  --rf-ink: #191813;
+  --rf-gold: #9f9275;
+  --rf-gold-hi: #e3ce9e;
+  --rf-gold-edge: #6f6549;
+  --rf-gold-fill: linear-gradient(to bottom, #d9c698, #a89a78 55%, #8d8062);
+  --rf-glow: 0 0 6px #9f9275;
+  --rf-danger: #e8808f;
+  --rf-danger-line: #a5475a;
+  --rf-danger-bg: rgba(116, 27, 43, 0.45);
+  --rf-header-base: #1b1416;
+  --rf-heading: "Modesto Condensed", "Palatino Linotype", serif;
+  --rf-control-h: 32px;
+  --rf-control-h-sm: 24px;
+  --rf-footer-h: 40px;
+  --rf-field-text: 14px;
+  --rf-brand: #c98a1e;
+  --rf-go-line: #4fb872;
+  --rf-go-line-hi: #86dba1;
+  --rf-go-shadow: 0 0 0 1px #0b0a0a, inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --rf-go-glow: 0 0 0 1px #0b0a0a, 0 0 7px rgba(79, 184, 114, 0.75);
+  --rf-back-glow: 0 0 6px rgba(160, 163, 174, 0.45);
+}
+
+.application.runeforge-app > .window-header,
+.application.runic-dialog > .window-header {
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 40px;
+  height: 40px;
+  padding: 0 10px 0 14px;
+  color: #fff;
+  border-bottom: 3px double var(--rf-gold);
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.55)),
+    radial-gradient(130% 320% at 8% -60%, color-mix(in oklab, var(--rf-brand) 62%, #1c1215), #141013 72%);
+}
+.application.runeforge-app > .window-header .window-title,
+.application.runic-dialog > .window-header .window-title {
+  font-family: var(--rf-heading);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px #000;
+  color: #fff;
+}
+.application.runeforge-app > .window-header .window-icon,
+.application.runic-dialog > .window-header .window-icon {
+  position: absolute;
+  right: 76px;
+  top: -22px;
+  font-size: 84px;
+  opacity: 0.1;
+  transform: rotate(-12deg);
+  color: #fff;
+  pointer-events: none;
 }
 .runeforge-app .window-content {
-  background: var(--rf-bg);
+  background: var(--rf-bg) url("../../../ui/denim075.png");
   color: var(--rf-text);
   padding: 0;
   color-scheme: dark;
+}
+
+.application.runeforge-app,
+.runeforge-app > .window-content,
+.runeforge-app .rf-root {
+  overflow: visible;
+}
+.runeforge-app > .window-content {
+  min-height: 0;
+}
+.application.runeforge-app:not(.minimizing, .minimized) {
+  min-width: 640px;
+  min-height: 420px;
 }
 .runeforge-app .rf-root {
   display: flex;
@@ -914,52 +1010,98 @@
 }
 .runeforge-app .rf-tabs {
   display: flex;
-  gap: 2px;
-  padding: 0 10px;
-  background: var(--rf-bg-2);
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  gap: 0;
+  padding: 3px 0;
+  background: var(--rf-input);
   flex-shrink: 0;
+  position: absolute;
+  left: 100%;
+  top: 56px;
+  flex-direction: column;
+  border: 1px solid #000;
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+  box-shadow: 4px 0 8px -4px #000;
+  z-index: 1;
+}
+
+.runeforge-app.minimized .rf-tabs {
+  display: none;
 }
 .runeforge-app .rf-tab {
-  padding: 9px 18px 8px;
-  font-size: 0.74em;
-  letter-spacing: 0.1em;
+  padding: 0;
+  font-size: 17px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.42);
+  color: var(--rf-gold);
   cursor: pointer;
-  border-bottom: 2px solid transparent;
+  border-bottom: 0;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-family: var(--rf-heading);
+  font-weight: 700;
+  box-shadow: none;
+  width: 32px;
+  margin: 4px 5px;
+  justify-content: center;
+  border-radius: 4px;
 }
-.runeforge-app .rf-tab:hover { color: rgba(255,255,255,0.78); }
-.runeforge-app .rf-tab.active { color: #f0d78c; border-bottom-color: #b48c1e; }
+.runeforge-app .rf-tab:hover { color: var(--rf-gold-hi); background: var(--rf-hover, rgba(159, 146, 117, 0.14)); }
+.runeforge-app .rf-tab.active { color: var(--rf-ink); background: var(--rf-gold); box-shadow: none; }
+
+.runeforge-app .rf-tab > i { font-size: 14px; color: inherit; }
+
+.runeforge-app .rf-tab .rf-tab-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .runeforge-app .rf-body {
   flex: 1;
   overflow-y: auto;
   padding: 14px;
-  background: var(--rf-well);
+  background: transparent;
+  min-height: 0;
 }
 .runeforge-app .rf-btn {
-  padding: 6px 14px;
-  border-radius: 0;
-  font-size: 0.76em;
+  padding: 0 14px;
+  border-radius: 3px;
+  font-size: 12px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   cursor: pointer;
-  border: 1px solid rgba(200,160,40,0.6);
-  background: rgba(180,140,30,0.16);
-  color: #f0d78c;
+  border: 1px solid var(--rf-gold-edge);
+  background: var(--rf-gold-fill);
+  color: var(--rf-ink);
   width: auto;
-  line-height: 1.4;
+  line-height: 1;
+  height: var(--rf-control-h);
+  font-weight: 700;
+  box-shadow: var(--rf-go-shadow);
+  border-color: var(--rf-go-line);
 }
-.runeforge-app .rf-btn:hover { background: rgba(180,140,30,0.3); }
-.runeforge-app .rf-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.runeforge-app .rf-btn:disabled:hover { background: rgba(180,140,30,0.16); box-shadow: none; }
+.runeforge-app .rf-btn:focus { box-shadow: var(--rf-go-shadow); }
+.runeforge-app .rf-btn:hover:where(:not(:disabled)) { background: var(--rf-gold-fill); color: var(--rf-ink); border-color: var(--rf-go-line-hi); box-shadow: var(--rf-go-glow); }
+.runeforge-app .rf-btn:disabled:hover { background: var(--rf-gold-fill); border-color: var(--rf-go-line); color: var(--rf-ink); box-shadow: var(--rf-go-shadow); }
+.runeforge-app .rf-btn.ghost:disabled:hover { background: rgba(0, 0, 0, 0.32); border-color: var(--rf-gold); color: var(--rf-text); box-shadow: none; }
+.runeforge-app .rf-btn.danger:disabled:hover { background: var(--rf-danger-bg); border-color: var(--rf-danger-line); color: var(--rf-danger); box-shadow: none; }
 .runeforge-app .rf-btn.ghost {
-  border-color: rgba(255,255,255,0.2);
-  background: rgba(255,255,255,0.04);
-  color: rgba(255,255,255,0.5);
+  border-color: var(--rf-gold);
+  background: rgba(0, 0, 0, 0.32);
+  color: var(--rf-text);
+  font-weight: 600;
+  box-shadow: none;
 }
-.runeforge-app .rf-btn.ghost:hover { color: rgba(255,255,255,0.85); box-shadow: none; }
-.runeforge-app .rf-btn.danger { color: rgba(255,140,140,0.9); }
+.runeforge-app .rf-btn.ghost:hover:where(:not(:disabled)) { color: var(--rf-strong); box-shadow: var(--rf-glow); background: rgba(0, 0, 0, 0.32); border-color: var(--rf-gold-hi); }
+.runeforge-app .rf-btn.danger { color: var(--rf-danger); background: var(--rf-danger-bg); border-color: var(--rf-danger-line); }
+
+.runeforge-app .rf-btn.ghost > i { color: var(--rf-gold); }
+.runeforge-app .rf-btn.danger:hover:where(:not(:disabled)) { color: var(--rf-danger); background: rgba(116, 27, 43, 0.7); border-color: var(--rf-danger); box-shadow: none; }
 .runeforge-app .rf-toolbar { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; }
 .runeforge-app .rf-spacer { flex: 1; }
 .runeforge-app .rf-cat-head {
@@ -970,25 +1112,29 @@
   gap: 8px;
   cursor: pointer;
   user-select: none;
-  font-size: 0.7em;
-  letter-spacing: 0.1em;
+  font-size: 18px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 6px 10px;
+  padding: 7px 10px;
   border-style: solid;
-  border-width: 1px 1px 2px;
-  border-radius: 0;
+  border-width: 1px;
+  border-radius: 4px 4px 0 0;
   margin: 14px 0 0;
   font-weight: bold;
+  font-family: var(--rf-heading);
+  line-height: 1.25;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
-.runeforge-app .rf-cat-melee { color: rgba(255,150,150,0.95); background: rgba(160,35,35,0.2); border-color: rgba(200,70,70,0.7); }
-.runeforge-app .rf-cat-ranged { color: rgba(150,225,170,0.95); background: rgba(28,110,55,0.2); border-color: rgba(60,170,90,0.7); }
-.runeforge-app .rf-cat-armor { color: rgba(160,195,255,0.95); background: rgba(30,80,160,0.2); border-color: rgba(70,120,220,0.7); }
+.runeforge-app .rf-cat-head:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), var(--rf-glow); }
+.runeforge-app .rf-cat-melee { color: #fff; background: linear-gradient(to right, color-mix(in oklab, #c0453d 44%, var(--rf-header-base)), color-mix(in oklab, #c0453d 20%, var(--rf-header-base))); border-color: rgba(200,70,70,0.7); }
+.runeforge-app .rf-cat-ranged { color: #fff; background: linear-gradient(to right, color-mix(in oklab, #3fa860 44%, var(--rf-header-base)), color-mix(in oklab, #3fa860 20%, var(--rf-header-base))); border-color: rgba(60,170,90,0.7); }
+.runeforge-app .rf-cat-armor { color: #fff; background: linear-gradient(to right, color-mix(in oklab, #3f7fd6 44%, var(--rf-header-base)), color-mix(in oklab, #3f7fd6 20%, var(--rf-header-base))); border-color: rgba(70,120,220,0.7); }
 .runeforge-app .rf-card-grid { display: flex; flex-direction: row; gap: 10px; flex-wrap: wrap; }
 .runeforge-app .rf-cat-head + .rf-card-grid {
   padding: 10px;
   border-style: solid;
-  border-width: 0 1px 1.5px;
-  border-radius: 0;
+  border-width: 0 1px 1px;
+  border-radius: 0 0 4px 4px;
 }
 .runeforge-app .rf-cat-melee + .rf-card-grid { background: rgba(160,35,35,0.06); border-color: rgba(200,70,70,0.4); }
 .runeforge-app .rf-cat-ranged + .rf-card-grid { background: rgba(28,110,55,0.06); border-color: rgba(60,170,90,0.4); }
@@ -996,33 +1142,37 @@
 .runeforge-app .rf-cat-caret { font-size: 0.9em; opacity: 0.7; transition: transform 0.15s; }
 .runeforge-app .rf-cat-head.is-collapsed .rf-cat-caret { transform: rotate(-90deg); }
 .runeforge-app .rf-cat-label { flex: 1; }
-.runeforge-app .rf-cat-count { font-weight: normal; opacity: 0.65; letter-spacing: 0; }
+.runeforge-app .rf-cat-count { font-weight: normal; opacity: 0.65; letter-spacing: 0; font-family: Signika, sans-serif; font-size: 11px; }
 .runeforge-app .rf-card-grid.is-collapsed { display: none; }
 .runeforge-app .rf-cat-head.rf-cat-mine,
 .runeforge-app .rf-cat-mine + .rf-card-grid { background: transparent; }
-.runeforge-app .rf-icon-btn { padding: 6px 10px; }
+.runeforge-app .rf-icon-btn { padding: 0 10px; }
 .runeforge-app .rf-icon-btn > i { margin-right: 0; }
-.runeforge-app .rf-subtabs { display: flex; flex-direction: row; gap: 4px; margin-bottom: 12px; }
+.runeforge-app .rf-subtabs { display: flex; flex-direction: row; gap: 0; margin-bottom: 12px; }
 .runeforge-app .rf-subtab {
-  padding: 5px 14px;
-  font-size: 0.7em;
-  letter-spacing: 0.1em;
+  padding: 0 14px;
+  font-size: 12px;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  border: 1px solid rgba(255,255,255,0.14);
+  border: 1px solid var(--rf-gold);
   border-radius: 0;
-  background: rgba(255,255,255,0.03);
-  color: rgba(255,255,255,0.45);
+  background: rgba(0, 0, 0, 0.32);
+  color: var(--rf-text);
   cursor: pointer;
   width: auto;
-  line-height: 1.4;
+  line-height: 1;
+  height: 28px;
+  margin-left: -1px;
+  font-weight: 600;
 }
-.runeforge-app .rf-subtab:hover { color: rgba(255,255,255,0.8); }
+.runeforge-app .rf-subtab:hover:where(:not(:disabled)) { background: rgba(0, 0, 0, 0.32); color: var(--rf-strong); }
 .runeforge-app .rf-subtab.active {
-  color: #f0d78c;
-  border-color: rgba(200,160,40,0.7);
-  background: rgba(180,140,30,0.16);
+  color: var(--rf-ink);
+  border-color: var(--rf-gold-hi);
+  background: var(--rf-gold-fill);
+  font-weight: 700;
 }
-.runeforge-app .rf-empty { font-size: 0.76em; color: rgba(255,255,255,0.3); font-style: italic; padding: 6px 2px; }
+.runeforge-app .rf-empty { font-size: 0.76em; color: var(--rf-faint); font-style: italic; padding: 6px 2px; }
 .runeforge-app .rf-card {
   width: 112px;
   position: relative;
@@ -1086,8 +1236,8 @@
   padding: 1px 6px;
   border-radius: 2px;
   font-weight: 700;
-  color: #1a1408;
-  background: color-mix(in srgb, var(--rune-color, #888) 70%, #1a1408);
+  color: var(--rf-input);
+  background: color-mix(in srgb, var(--rune-color, #888) 78%, white);
 }
 .runeforge-app .rf-card-badge.mine {
   color: color-mix(in srgb, var(--rune-color, #888) 75%, white);
@@ -1099,7 +1249,7 @@
   bottom: 3px;
   left: 3px;
   font-size: 0.7em;
-  color: rgba(255,120,120,0.45);
+  color: var(--rf-danger);
   cursor: pointer;
   z-index: 2;
 }
@@ -1110,17 +1260,17 @@
   border-top-color: var(--rune-color, #888);
   border-radius: 0 0 3px 3px;
   padding: 3px 5px;
-  background: rgba(255,255,255,0.02);
+  background: var(--rf-bg-3);
 }
-.runeforge-app .rf-card-name { font-size: 0.72em; font-weight: bold; color: rgba(255,255,255,0.78); text-align: center; }
+.runeforge-app .rf-card-name { font-size: 16px; font-weight: bold; color: var(--rf-strong); text-align: center; font-family: var(--rf-heading); letter-spacing: 0.04em; }
 .runeforge-app .rf-locked-banner {
   display: flex;
   align-items: center;
   gap: 10px;
-  border: 1px solid rgba(200,160,40,0.45);
-  background: rgba(180,140,30,0.12);
-  color: #f0d78c;
-  border-radius: 5px;
+  border: 1px solid var(--rf-gold);
+  background: rgba(159, 146, 117, 0.12);
+  color: var(--rf-gold-hi);
+  border-radius: 4px;
   padding: 8px 12px;
   font-size: 0.78em;
   margin-bottom: 12px;
@@ -1128,36 +1278,42 @@
 .runeforge-app .rf-locked-banner button {
   margin-left: auto;
   width: auto;
-  background: rgba(200,160,40,0.18);
-  border: 1px solid rgba(200,160,40,0.6);
-  color: #f0d78c;
-  border-radius: 0;
-  padding: 3px 12px;
+  background: var(--rf-gold-fill);
+  border: 1px solid var(--rf-gold-edge);
+  color: var(--rf-ink);
+  border-radius: 3px;
+  padding: 0 12px;
   cursor: pointer;
-  line-height: 1.4;
+  line-height: 1;
+  height: 28px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  border-color: var(--rf-go-line);
+  box-shadow: var(--rf-go-shadow);
 }
 .runeforge-app .rf-locked-banner button.rf-locked-new {
   margin-left: 0;
-  background: rgba(255,255,255,0.04);
-  border-color: rgba(255,255,255,0.2);
-  color: rgba(255,255,255,0.6);
+  background: rgba(0, 0, 0, 0.32);
+  border-color: var(--rf-gold);
+  color: var(--rf-text);
+  font-weight: 600;
+  box-shadow: none;
 }
-.runeforge-app .rf-locked-banner button.rf-locked-new:hover {
-  color: rgba(255,255,255,0.9);
-  border-color: rgba(255,255,255,0.4);
+.runeforge-app .rf-locked-banner button.rf-locked-new:hover:where(:not(:disabled)) {
+  color: var(--rf-strong);
+  border-color: var(--rf-gold-hi);
 }
 .runeforge-app .rf-ed-grid { display: grid; grid-template-columns: 1fr 320px; gap: 14px; align-items: start; }
 .runeforge-app .rf-ed-form.locked { opacity: 0.55; pointer-events: none; filter: saturate(0.6); }
 .runeforge-app .rf-section {
-  border: 1px solid color-mix(in srgb, var(--rf-sec-color, #e8b84a) 32%, rgba(255,255,255,0.1));
-  border-top: 1.5px solid color-mix(in srgb, var(--rf-sec-color, #e8b84a) 60%, transparent);
-  border-bottom: 1.5px solid color-mix(in srgb, var(--rf-sec-color, #e8b84a) 60%, transparent);
-  border-left: 1px solid color-mix(in srgb, var(--rf-sec-color, #e8b84a) 60%, transparent);
-  border-right: 1px solid color-mix(in srgb, var(--rf-sec-color, #e8b84a) 60%, transparent);
-  border-radius: 0;
+  border: 1px solid var(--rf-card-line, #3d4150);
+  border-radius: 3px;
   padding: 10px 12px 12px;
   margin-bottom: 12px;
-  background: color-mix(in srgb, var(--rf-sec-color, #888) 4%, transparent);
+  background: rgba(37, 40, 48, 0.55);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
 }
 .runeforge-app .rf-steps > .rf-section:nth-of-type(1) { --rf-sec-color: #3498db; }
 .runeforge-app .rf-steps > .rf-section:nth-of-type(2) { --rf-sec-color: #a678d8; }
@@ -1169,10 +1325,12 @@
   align-items: center;
   gap: 7px;
   padding: 0 6px;
-  font-size: 0.7em;
-  letter-spacing: 0.09em;
+  font-size: 19px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--rf-sec-color, #f0d78c) 80%, white);
+  color: var(--rf-strong);
+  font-family: var(--rf-heading);
+  font-weight: 700;
 }
 
 /* Step number carries the section color */
@@ -1180,55 +1338,59 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
+  width: 26px;
+  height: 29px;
+  border-radius: 0;
   background: var(--rf-sec-color, #e8b84a);
   color: #1a1408;
-  font-family: var(--font-monospace, monospace);
-  font-size: 10px;
+  font-family: var(--rf-heading);
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
 .runeforge-app .rf-section input[type="text"],
 .runeforge-app .rf-section textarea {
-  background: var(--rf-bg-3);
-  border: 1px solid rgba(255,255,255,0.13);
-  border-radius: 0;
-  color: rgba(255,255,255,0.88);
+  background: var(--rf-input);
+  border: 1px solid var(--rf-line-strong);
+  border-radius: 3px;
+  color: var(--rf-text);
   padding: 6px 9px;
-  font-size: 0.86em;
+  font-size: var(--rf-field-text);
   width: 100%;
 }
+.runeforge-app .rf-section input[type="text"] { height: var(--rf-control-h); }
 .runeforge-app .rf-combo-desc { min-height: 54px; margin-top: 8px; resize: vertical; }
 .runeforge-app .rf-pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
 .runeforge-app .rf-pill {
-  padding: 3px 10px;
-  border: 1px solid rgba(255,255,255,0.16);
-  border-radius: 0;
-  font-size: 0.68em;
-  letter-spacing: 0.06em;
+  padding: 5px 12px;
+  border: 1px solid var(--rf-gold);
+  border-radius: 3px;
+  font-size: 12px;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.5);
-  background: rgba(255,255,255,0.04);
+  color: var(--rf-text);
+  background: rgba(0, 0, 0, 0.32);
   cursor: pointer;
   user-select: none;
+  margin-left: 0;
+  font-weight: 600;
 }
-.runeforge-app .rf-pill:hover { color: rgba(255,255,255,0.8); border-color: rgba(255,255,255,0.3); }
+.runeforge-app .rf-pill:hover { color: var(--rf-strong); border-color: var(--rf-gold-hi); }
 .runeforge-app .rf-pill.on {
-  color: #1a1408;
+  color: var(--rf-ink);
   font-weight: 700;
-  background: var(--pc, #b48c1e);
-  border-color: color-mix(in srgb, var(--pc, #b48c1e) 70%, black);
+  background: var(--rf-gold-fill);
+  border-color: var(--rf-gold-edge);
 }
 .runeforge-app .rf-swatches { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 10px; }
 .runeforge-app .rf-swatch {
   width: 18px;
   height: 18px;
-  border-radius: 0;
+  border-radius: 2px;
   cursor: pointer;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid var(--rf-gold);
 }
 .runeforge-app .rf-swatch.on { outline: 2px solid #fff; outline-offset: 1px; }
 .runeforge-app .rf-glyph-grid { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
@@ -1251,7 +1413,7 @@
   align-items: center;
   gap: 6px;
   font-size: 0.76em;
-  color: rgba(255,255,255,0.55);
+  color: var(--rf-muted);
   margin-top: 9px;
   cursor: pointer;
 }
@@ -1259,11 +1421,12 @@
 .runeforge-app .rf-chk.inline { display: inline-flex; margin: 0 0 0 12px; }
 .runeforge-app .rf-dim-label {
   display: block;
-  font-size: 0.66em;
-  letter-spacing: 0.08em;
+  font-size: 11px;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.3);
+  color: var(--rf-gold);
   margin: 13px 0 0;
+  font-weight: 600;
 }
 .runeforge-app .rf-dc-row .rf-dim-label { margin: 0; }
 .runeforge-app .rf-action-cfg > .rf-dim-label:first-child { margin-top: 9px; }
@@ -1272,38 +1435,39 @@
   flex: 1 1 130px;
   min-width: 130px;
   max-width: 190px;
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 0;
+  border: 1px solid var(--rf-card-line);
+  border-radius: 4px;
   padding: 8px 9px;
   cursor: pointer;
   user-select: none;
+  background: var(--rf-bg-3);
 }
-.runeforge-app .rf-trig-card:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.03); }
+.runeforge-app .rf-trig-card:hover { border-color: var(--rf-gold); background: var(--rf-bg-3); }
 .runeforge-app .rf-trig-card.on {
   border-color: var(--rune-color, #b48c1e);
   background: color-mix(in srgb, var(--rune-color, #b48c1e) 8%, transparent);
   box-shadow: 0 0 9px color-mix(in srgb, var(--rune-color, #b48c1e) 30%, transparent);
 }
-.runeforge-app .rf-trig-name { font-size: 0.74em; font-weight: bold; letter-spacing: 0.04em; }
+.runeforge-app .rf-trig-name { font-size: 13px; font-weight: bold; letter-spacing: 0.04em; color: var(--rf-strong); }
 .runeforge-app .rf-trig-card.on .rf-trig-name { color: var(--rune-color, #f0d78c); }
-.runeforge-app .rf-trig-desc { font-size: 0.64em; color: rgba(255,255,255,0.3); margin-top: 3px; line-height: 1.35; }
+.runeforge-app .rf-trig-desc { font-size: 0.64em; color: var(--rf-muted); margin-top: 3px; line-height: 1.35; }
 .runeforge-app .rf-dc-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 .runeforge-app .rf-dc-row button {
   width: 20px;
   height: 20px;
   padding: 0;
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 0;
-  color: rgba(255,255,255,0.42);
+  background: var(--rf-input);
+  border: 1px solid var(--rf-gold);
+  border-radius: 3px;
+  color: var(--rf-gold-hi);
   cursor: pointer;
   line-height: 1;
 }
-.runeforge-app .rf-dc-val { min-width: 26px; text-align: center; font-weight: bold; color: #f0d78c; }
+.runeforge-app .rf-dc-val { min-width: 26px; text-align: center; font-weight: bold; color: var(--rf-gold-hi); font-family: var(--rf-heading); font-size: 18px; }
 .runeforge-app .rf-action-list { display: flex; flex-direction: column; gap: 7px; }
 .runeforge-app .rf-action-row {
   border: 1px solid color-mix(in srgb, var(--rf-sec-color, #e8b84a) 35%, transparent);
-  border-radius: 6px;
+  border-radius: 4px;
   background: color-mix(in srgb, var(--rf-sec-color, #e8b84a) 6%, transparent);
   box-shadow: 0 1px 3px rgba(0,0,0,0.5);
 }
@@ -1329,9 +1493,9 @@
 .runeforge-app .rf-a-arrow:hover { color: #f0d78c; }
 .runeforge-app .rf-a-arrow.off { opacity: 0.2; cursor: default; }
 .runeforge-app .rf-a-title { font-size: 0.76em; font-weight: bold; white-space: nowrap; }
-.runeforge-app .rf-a-sum { font-size: 0.68em; color: rgba(255,255,255,0.3); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.runeforge-app .rf-a-del { color: rgba(255,120,120,0.5); cursor: pointer; font-size: 0.8em; padding: 2px 4px; }
-.runeforge-app .rf-a-del:hover { color: rgba(255,150,150,0.95); }
+.runeforge-app .rf-a-sum { font-size: 0.68em; color: var(--rf-muted); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.runeforge-app .rf-a-del { color: var(--rf-danger); cursor: pointer; font-size: 0.8em; padding: 2px 4px; }
+.runeforge-app .rf-a-del:hover { color: #f3a9b3; }
 .runeforge-app .rf-action-cfg { padding: 2px 12px 11px 32px; border-top: 1px solid color-mix(in srgb, var(--rf-sec-color, #e8b84a) 16%, transparent); }
 .runeforge-app .rf-action-opts { margin-top: 6px; }
 
@@ -1364,27 +1528,30 @@
 .runeforge-app .rf-die-row.is-warned .rf-die-hint {
   color: #e0a63c;
 }
-.runeforge-app .rf-note { font-size: 0.7em; color: rgba(255,255,255,0.3); font-style: italic; display: block; margin-top: 6px; }
+.runeforge-app .rf-note { font-size: 0.7em; color: var(--rf-faint); font-style: italic; display: block; margin-top: 6px; }
 .runeforge-app .rf-add-action {
   margin-top: 9px;
   width: 100%;
-  padding: 8px;
-  background: rgba(255,255,255,0.03);
-  border: 1px dashed rgba(255,255,255,0.22);
-  border-radius: 0;
-  color: rgba(255,255,255,0.42);
-  font-size: 0.74em;
+  height: 20px;
+  padding: 0 8px;
+  line-height: 1;
+  background: transparent;
+  border: 1px dotted var(--rf-gold);
+  border-radius: 3px;
+  color: var(--rf-gold-hi);
+  font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
+  font-weight: 600;
 }
-.runeforge-app .rf-add-action:hover { color: #f0d78c; border-color: rgba(200,160,40,0.55); }
+.runeforge-app .rf-add-action:hover:where(:not(:disabled)) { background: transparent; color: var(--rf-strong); border-color: var(--rf-gold-hi); }
 .runeforge-app .rf-action-palette {
   margin-top: 8px;
   padding: 10px;
   background: var(--rf-bg-2);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 6px;
+  border: 1px solid var(--rf-gold);
+  border-radius: 4px;
   gap: 8px;
   flex-wrap: wrap;
 }
@@ -1392,27 +1559,30 @@
   --rf-pv-color: #9a948a;
   position: sticky;
   top: 0;
-  border: 1px solid color-mix(in srgb, var(--rune-color, var(--rf-pv-color)) 30%, #3a3733);
+  border: 1px solid transparent;
   border-radius: 0;
-  overflow: hidden;
+  overflow: visible;
   padding: 0;
   /* tinted by the rune being built */
-  background: linear-gradient(180deg,
-    color-mix(in srgb, var(--rune-color, var(--rf-pv-color)) 7%, var(--rf-bg-2)),
-    var(--rf-bg-2) 120px);
+  background: none;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M10.5 .5H37.5L47.5 10.5V37.5L37.5 47.5H10.5L.5 37.5V10.5Z' fill='%23252830' stroke='%239f9275'/%3E%3Cpath d='M4.5 14V12.5L12.5 4.5H14M34 4.5H35.5L43.5 12.5V14M43.5 34V35.5L35.5 43.5H34M14 43.5H12.5L4.5 35.5V34' fill='none' stroke='%239f9275' stroke-opacity='.55'/%3E%3C/svg%3E") 14 fill / 14px / 0 stretch;
+  filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.5));
 }
 .runeforge-app .rf-pv-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 7px 12px;
-  font-size: 0.66em;
-  letter-spacing: 0.14em;
+  padding: 9px 14px 7px;
+  font-size: 17px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   font-weight: 700;
-  border-bottom: 1px solid color-mix(in srgb, var(--rune-color, var(--rf-pv-color)) 35%, transparent);
-  color: color-mix(in srgb, var(--rune-color, var(--rf-pv-color)) 65%, white);
+  border-bottom: 1px solid var(--rf-gold);
+  color: var(--rf-strong);
+  font-family: var(--rf-heading);
+  background: var(--rf-header, linear-gradient(to right, #491d25, #311b1f));
+  clip-path: polygon(13px 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 0 100%, 0 13px);
 }
 .runeforge-app .rf-pv-dot {
   width: 8px;
@@ -1439,23 +1609,21 @@
   0%, 100% { filter: drop-shadow(0 0 5px var(--rune-color, transparent)); }
   50% { filter: drop-shadow(0 0 14px var(--rune-color, transparent)); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .runeforge-app .rf-pv-socket { animation: none; }
-}
-.runeforge-app .rf-pv-name { font-size: 1em; font-weight: bold; letter-spacing: 0.03em; }
+body.runic-calm .runeforge-app .rf-pv-socket { animation: none; }
+.runeforge-app .rf-pv-name { font-size: 21px; font-weight: bold; letter-spacing: 0.02em; font-family: var(--rf-heading); }
 .runeforge-app .rf-pv-cat {
   font-size: 0.64em;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.3);
+  color: var(--rf-muted);
   margin-top: 2px;
 }
 .runeforge-app .rf-pv-desc {
   font-size: 0.78em;
   line-height: 1.55;
-  background: var(--rf-bg-2);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 5px;
+  background: var(--rf-well);
+  border: 1px solid var(--rf-line);
+  border-radius: 3px;
   padding: 10px 12px;
   min-height: 56px;
 }
@@ -1464,7 +1632,7 @@
   margin-top: 10px;
   padding: 8px 10px;
   border: 1px solid rgba(230,140,50,0.4);
-  border-radius: 5px;
+  border-radius: 4px;
   background: rgba(230,140,50,0.1);
 }
 .runeforge-app .rf-issues-head {
@@ -1495,12 +1663,13 @@
   align-items: center;
   gap: 8px;
   padding: 7px 10px;
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 5px;
+  border: 1px solid var(--rf-card-line);
+  border-radius: 4px;
   margin-top: 7px;
   font-size: 0.78em;
+  background: var(--rf-bg-3);
 }
-.runeforge-app .rf-combo-row-name { flex: 1; color: var(--rune-color, rgba(255,255,255,0.78)); }
+.runeforge-app .rf-combo-row-name { flex: 1; color: var(--rune-color, rgba(255,255,255,0.78)); font-family: var(--rf-heading); font-size: 18px; letter-spacing: 0.03em; }
 .runeforge-app .rf-svg-preview-row { display: flex; gap: 12px; }
 .runeforge-app .rf-svg-preview,
 .dialog .rf-svg-preview {
@@ -1524,43 +1693,6 @@
 .rf-svg-label { font-size: 0.74em; font-weight: bold; }
 .rf-svg-note { font-size: 0.64em; opacity: 0.6; text-align: center; line-height: 1.4; }
 
-.runic-manual-card {
-  padding: 4px 2px;
-}
-
-.runic-manual-header {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 4px;
-}
-
-.runic-manual-header img {
-  width: 20px;
-  height: 20px;
-  border: none;
-  flex-shrink: 0;
-}
-
-.runic-manual-name {
-  font-weight: bold;
-}
-
-.runic-manual-card .runic-manual-body {
-  margin: 0 0 4px;
-}
-
-.runic-manual-buttons button {
-  width: 100%;
-}
-
-.runic-manual-buttons.runic-manual-applied {
-  text-align: center;
-  font-size: 12px;
-  color: #999;
-  font-style: italic;
-}
-
 /* untargeted narration card */
 .runic-narrate-card {
   padding: 4px 2px;
@@ -1574,6 +1706,152 @@
 
 .runic-narrate-card .runic-narrate-line {
   margin: 0 0 3px;
+}
+
+:where(.runic-card, .runic-card-roll) :where(.summary) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:where(.runic-card, .runic-card-roll) :where(.summary > img) {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+:where(.runic-card, .runic-card-roll) :where(.name-stacked) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+:where(.runic-card, .runic-card-roll) :where(.name-stacked .title) {
+  font-weight: bold;
+}
+
+.runic-card .runic-card-combo {
+  margin: 4px 0 0;
+}
+
+.runic-card .card-header[data-concealed]:has(.runic-card-rule:empty) .details,
+.runic-card .card-header[data-concealed]:has(.runic-card-rule:empty) .fa-chevron-down {
+  display: none;
+}
+
+.runic-card .runic-card-body,
+.runic-card.runic-card-step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.runic-card.runic-card-step {
+  margin-top: 6px;
+}
+
+.runic-card .runic-card-line {
+  margin: 0;
+}
+
+.runic-card .runic-card-notice {
+  padding-left: 8px;
+  border-left: 2px solid currentColor;
+}
+
+.runic-card .runic-card-target {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  cursor: pointer;
+}
+
+.runic-card .runic-card-target > img {
+  width: 32px;
+  height: 32px;
+}
+
+.runic-card .runic-card-target .name-stacked {
+  flex: 1;
+}
+
+.runic-card p.runic-card-receipt > strong {
+  color: var(--dnd5e-color-success, #006c00);
+}
+
+.runic-card .runic-card-target .runic-card-mark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding-right: 4px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.runic-card .runic-card-mark.success {
+  color: var(--dnd5e-color-success, #006c00);
+}
+
+.runic-card .runic-card-mark.failure {
+  color: var(--dnd5e-color-failure, #6e0000);
+}
+
+.runic-card .card-tray .effects .runic-card-target > button.runic-card-pick {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  height: 26px;
+  margin: 0;
+  padding: 0 8px;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.runic-card .card-tray .effects .runic-card-target > button.runic-card-pick > i {
+  margin: 0;
+}
+
+.runic-card .runic-card-heading {
+  margin: 2px 0 0;
+  padding-top: 6px;
+  border: 0;
+  border-top: 1px dotted currentColor;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.runic-card .runic-card-result {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 3px;
+  font-size: 13px;
+}
+
+.runic-card .runic-card-result-total {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.chat-message.runic-card-record {
+  display: none;
+}
+
+.runic-card .runic-card-buttons button {
+  width: 100%;
+  height: auto;
+  min-height: 32px;
+  line-height: 1.25;
+  white-space: normal;
 }
 
 /* multi-target picker */
@@ -1595,8 +1873,8 @@
   gap: 8px;
   width: 100%;
   padding: 4px 6px;
-  background: var(--rf-bg-2, #232323);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--rf-bg-3, #252830);
+  border: 1px solid var(--rf-card-line, #3d4150);
   border-radius: 4px;
   color: var(--rf-text, #dddddd);
   font-size: 13px;
@@ -1604,10 +1882,10 @@
   line-height: 1.2;
 }
 
-.runic-pick-body .runic-pick-row:hover {
-  background: var(--rf-bg-3, #2a2a2a);
-  border-color: color-mix(in srgb, var(--rf-sec-color, #e8b84a) 55%, transparent);
-  color: var(--rf-text, #dddddd);
+.runic-pick-body .runic-pick-row:hover:where(:not(:disabled)) {
+  background: var(--rf-bg-3, #252830);
+  border-color: var(--rf-gold, #9f9275);
+  color: var(--rf-strong, #f4f1ea);
 }
 
 .runic-pick-body .runic-pick-img {
@@ -1634,5 +1912,80 @@
 
 .runic-pick-body .runic-pick-meta {
   font-size: 11px;
-  color: #999;
+  color: var(--rf-muted, #a0a3ae);
+}
+
+.runic-dialog .window-content {
+  background: var(--rf-bg) url("../../../ui/denim075.png");
+  color: var(--rf-text);
+}
+.runic-dialog .window-content .form-footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--rf-gold);
+}
+.runic-dialog .window-content .form-footer button {
+  height: var(--rf-footer-h);
+  background: transparent;
+  border: 1px solid var(--rf-quiet);
+  border-radius: 3px;
+  color: var(--rf-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.runic-dialog .window-content .form-footer button:hover:where(:not(:disabled)) {
+  border-color: var(--rf-muted);
+  color: var(--rf-strong);
+  box-shadow: var(--rf-back-glow);
+}
+.runic-dialog .window-content .form-footer button[data-action="ok"],
+.runic-dialog .window-content .form-footer button[data-action="yes"],
+.runic-dialog .window-content .form-footer button.runic-forward {
+  background: var(--rf-gold-fill);
+  border-color: var(--rf-go-line);
+  color: var(--rf-ink);
+  font-weight: 700;
+  box-shadow: var(--rf-go-shadow);
+}
+
+.runic-dialog .window-content .form-footer button[data-action="ok"]:hover:where(:not(:disabled)),
+.runic-dialog .window-content .form-footer button[data-action="yes"]:hover:where(:not(:disabled)),
+.runic-dialog .window-content .form-footer button.runic-forward:hover:where(:not(:disabled)) {
+  background: var(--rf-gold-fill-hover, var(--rf-gold-fill));
+  border-color: var(--rf-go-line-hi);
+  color: var(--rf-ink);
+  box-shadow: var(--rf-go-glow);
+}
+.runic-dialog.runic-dialog-danger .window-content .form-footer button[data-action="yes"] {
+  background: var(--rf-danger-bg);
+  border-color: var(--rf-danger-line);
+  color: var(--rf-danger);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.runic-dialog.runic-dialog-danger .window-content .form-footer button[data-action="yes"]:hover:where(:not(:disabled)) {
+  background: rgba(116, 27, 43, 0.7);
+  border-color: var(--rf-danger);
+  color: #f3a9b3;
+  box-shadow: none;
+}
+.runic-dialog .window-content input[type="text"],
+.runic-dialog .window-content input[type="file"],
+.runic-dialog .window-content select {
+  background: var(--rf-input);
+  border: 1px solid var(--rf-line-strong);
+  border-radius: 3px;
+  color: var(--rf-text);
+}
+
+:where(.runic-panel) button:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+:where(.runic-panel) button:focus-visible {
+  outline: 2px solid #e3ce9e;
+  outline-offset: 1px;
 }

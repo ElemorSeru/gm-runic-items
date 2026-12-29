@@ -1,5 +1,5 @@
 import { getItemCategory, getRunePool } from "./utils.js";
-import { TEMPLATE, buildTemplateContext, initAllSockets, bindPanelEvents, onRenderActorSheet } from "./sheet-ui.js";
+import { TEMPLATE, buildTemplateContext, initAllSockets, bindPanelEvents, bindPanelTips, onRenderActorSheet } from "./sheet-ui.js";
 
 const MODULE_ID = "gm-runic-items";
 
@@ -36,6 +36,7 @@ function onContentRender({ app, data, element }) {
     bindPanelEvents(panel, item, runePool, flags);
   } else {
     panel.classList.add("runic-panel-readonly");
+    bindPanelTips(panel);
   }
 }
 

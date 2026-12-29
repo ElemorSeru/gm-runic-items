@@ -1,0 +1,1110 @@
+{
+  "gm-runic-items": {
+    "panel": {
+      "title": "ソルヴァリアのルーン工芸",
+      "power": "ルーンの力",
+      "empowerment": "ルーン強化",
+      "empowermentHint": "刻むごとに選んだ能力値に+1",
+      "legacy": "ルーンの遺産",
+      "feat": "特技",
+      "spell": "呪文"
+    },
+    "rarity": {
+      "Common": "コモン",
+      "Uncommon": "アンコモン",
+      "Rare": "レア",
+      "VeryRare": "ベリー・レア",
+      "Legendary": "レジェンダリー"
+    },
+    "picker": {
+      "title": "どの目標にしますか？",
+      "intro": "{item}が複数の目標に命中しました。ルーンが作用する目標を選んでください。",
+      "away": "{distance}{unit}先",
+      "declined": "{item}のルーン効果は適用されませんでした。",
+      "remove": "外す",
+      "searchFeats": "特技を検索...",
+      "searchSpells": "呪文を検索...",
+      "loading": "辞典のデータを読み込み中...",
+      "showingFirst": "{total}件中、最初の{limit}件を表示 - 入力すると絞り込めます",
+      "countAvailable": "{type}：{total}件",
+      "noMatch": "「{query}」に一致する{type}はありません",
+      "typeFeats": "特技",
+      "typeSpells": "呪文",
+      "featInscribed": "このアイテムに特技が刻まれています。",
+      "spellInscribed": "このアイテムにレベル{level}の呪文が刻まれています。"
+    },
+    "notify": {
+      "legacyGranted": "ルーンの遺産：「{name}」を{actor}に与えました。",
+      "legacyEquipRequired": "ルーンの遺産：効果を得るには「{item}」を装備する必要があります。",
+      "legacyAttuneRequired": "ルーンの遺産：効果を得るには「{item}」を装備して同調する必要があります。",
+      "grantedBy": "{item}により付与",
+      "cacheCleared": "[Runic Items] 辞典のキャッシュを消去しました。",
+      "cacheReady": "[Runic Items] キャッシュ準備完了：{packs}個の辞典から特技{feats}件、呪文{spells}件。"
+    },
+    "settings": {
+      "minRoleToEdit": {
+        "name": "ルーンを編集できる最低の役割",
+        "hint": "ルーン選択を開いてルーンを割り当てられる、最も低いユーザーの役割です。選んだ役割以上が使えます。たとえば優良プレイヤーを選ぶと、アシスタントGMとGMも使えます。既定はGMだけです。"
+      },
+      "cacheInfo": {
+        "name": "辞典のキャッシュ",
+        "hint": "特技と呪文は、初めて使うときに読み込まれた辞典からインデックスされます。下のボタンでキャッシュを手動で管理できます。"
+      },
+      "cacheLabel": "辞典のキャッシュ",
+      "clearCache": "キャッシュを消去",
+      "refreshCache": "キャッシュを更新",
+      "refreshing": "更新中...",
+      "cacheNotes": "特技と呪文は、各セッションで初めて使うときに読み込まれた辞典からインデックスされます。消去でキャッシュを空にします。更新で消去してから、今読み込まれている辞典から作り直します。",
+      "automationMode": {
+        "name": "ルーンの自動化",
+        "hint": "自動ではルーンが発動するとすぐに解決します。チャットカードでは各ルーンのルールをチャットに投稿し、ボタンでダイスをロールして結果を適用できます。",
+        "auto": "自動",
+        "cards": "チャットカード"
+      },
+      "narrateUntargeted": {
+        "name": "目標なしのルーン攻撃を説明する",
+        "hint": "ルーン付きの武器での攻撃に目標が指定されていないとき、チャットカードを投稿します。「自動」ではダイスを振って、ルーンが何をしたはずかを説明します。「チャットカード」では目標を選ぶまで待ちます。出目1では何も投稿しません。"
+      },
+      "forgeWindowLabel": "ルーン鍛冶場のウィンドウ",
+      "forgeWindowReset": "ウィンドウのサイズをリセット",
+      "forgeWindowNotes": "ルーン鍛冶場を画面中央の既定のサイズに戻します。ウィンドウが大きくなりすぎたり、届かない位置に行ったりしたときに使います。",
+      "forgeWindowDone": "ルーン鍛冶場のウィンドウサイズをリセットしました。"
+    },
+    "presets": {
+      "save": "プリセットを保存",
+      "load": "プリセットを読み込む",
+      "dialogTitle": "ルーンのプリセットを保存",
+      "namePlaceholder": "プリセット名...",
+      "saved": "プリセット「{name}」を保存しました。",
+      "applied": "プリセット「{name}」を適用しました。",
+      "deleted": "プリセット「{name}」を削除しました。",
+      "empty": "この種類のアイテムには保存したプリセットがありません。",
+      "settingsTitle": "ルーンのプリセット",
+      "settingsHint": "保存したルーンのプリセットを確認・削除します。",
+      "delete": "削除",
+      "melee": "近接",
+      "ranged": "遠隔",
+      "armor": "鎧",
+      "noneForCategory": "{category}のプリセットはまだありません。",
+      "confirmDelete": "プリセット「{name}」を削除しますか？",
+      "metaEmp": "強化の刻印：{count}",
+      "metaFeat": "特技を刻印済み",
+      "metaSpell": "呪文を刻印済み"
+    },
+    "combo": {
+      "label": "コンボ",
+      "description": {
+        "ember-surge": "Emberbrandのクリティカル時、目標が燃えている間はRuinmarkによるACの亀裂がすべての攻撃に適用され、Forgebellが近くの味方全員を一度に呼び寄せる。",
+        "rift-break": "Stonecleftが命中すると、Sandgraspがセーヴィング・スローなしで発動し、Miragewardがそのラウンドの間パーティー全員を機会攻撃から守る。",
+        "crystal-anchor": "Undertowの引き寄せがSandholdを自動で発動させて移動速度を0にし、Burntraceの混乱がすべての能力値判定に広がる。",
+        "blight-field": "Ashcloudの雲が、移動する汚染された目標についていく。雲の中にいる者は遮蔽と不可視を失う。",
+        "ironwall": "Emberveilの押し出しがWardpulseをセーヴィング・スローなしで発動させ、ForgeshieldのACボーナスが{radius}{unit}以内の味方全員に広がる。",
+        "morrains-resolve": "守護者の突進が1ラウンドに1回のフリー・アクションになる。守り手はリアクションを使わずに味方を守りに駆けつける。"
+      }
+    },
+    "crack": {
+      "statOverCap": "{stats}が上限(30)を超えています",
+      "featMissing": "この特技はもう辞典にありません",
+      "spellMissing": "この呪文はもう辞典にありません",
+      "featDuplicate": "この特技はすでに{item}が与えています",
+      "spellDuplicate": "この呪文はすでに{item}が与えています"
+    },
+    "combat": {
+      "emberveil": {
+        "pushed": "{target}のEmberveilが{attacker}を{distance}{unit}押し返し、そのマスに戻れなくする。"
+      },
+      "forgeshield": {
+        "allies": "Forgeshieldにより、{target}から{radius}{unit}以内の味方は2ラウンドの間ACに+2を得る。"
+      },
+      "wardpulse": {
+        "blocked": "{attacker}は耐久力セーヴに失敗し、ボーナス・アクションを失う。",
+        "resisted": "{attacker}はWardpulseに抵抗した。"
+      },
+      "vanguard": {
+        "dialogTitle": "Vanguard - 守護者の突進",
+        "dialogContent": "<p>{actor}：守護者の突進を使って{ally}を守りますか？</p>",
+        "dialogFreeAction": "<p>{actor}：守護者の突進(フリー・アクション)を使って{ally}を守りますか？</p>",
+        "noPosition": "{actor}は隣接する有効な位置を見つけられなかった。",
+        "rushed": "{actor}は{ally}を守りに駆けつける。{attacker}はラウンド終了まですべての攻撃に不利を受ける。",
+        "partial": "{actor}は{ally}のもとへ駆けるが間に合わない。{attacker}はペナルティを受けない。"
+      },
+      "stonewarden": {
+        "flared": "{name}のStonewardenのルーンが輝き、重傷になったため{total}hpを回復する。",
+        "prone": "重傷の{name}が伏せ状態になり、Stonewardenが脈打って{total}hpを回復する。"
+      },
+      "ashenmantle": {
+        "erupted": "{name}のAshen Mantleが噴き出す。このラウンド、すべてのダメージに抵抗を得て、動かされることも伏せ状態にされることもない。"
+      },
+      "stonecleft": {
+        "pushed": "Stonecleftにより{target}は{distance}{unit}押し出され、よろめく。",
+        "resisted": "{target}はStonecleftに抵抗した。",
+        "autofail": "Stonecleftのクリティカル・ヒットで{target}は{distance}{unit}吹き飛ばされる。"
+      },
+      "mirageward": {
+        "active": "{target}の周りでMiragewardが揺らめく。{attacker}の次のターンまで機会攻撃を行えない。"
+      },
+      "emberbrand": {
+        "ignited": "{target}に燃えさしの焼き印が押される。{actor}の次のターンまで、{actor}と味方はそれに命中するたびに追加で{die}の{dtype}ダメージを与える。",
+        "tick": "{name}はEmberbrandにより追加で{total}の{dtype}ダメージを受ける。"
+      },
+      "sandgrasp": {
+        "seized": "砂漠の握撃が{target}を捕らえる。移動速度が{penalty}{unit}下がる。",
+        "resisted": "{target}はSandgraspに抵抗した。"
+      },
+      "ruinmark": {
+        "cracked": "Ruinmarkが{target}の守りに亀裂を入れる。{rounds}ラウンドの間AC-2。"
+      },
+      "forgebell": {
+        "rang": "Forgebellが鳴る。{ally}はリアクションを使って目標へ最大{distance}{unit}移動できる。",
+        "moved": "Forgebellが鳴る。{ally}は自動で{target}へ{distance}{unit}移動し、{ally}にはリアクションによる移動が{remaining}{unit}残る。",
+        "blocked": "Forgebellが鳴るが、{ally}から{target}への通り道がない。リアクションによる移動{distance}{unit}はすべて残る。",
+        "dialogTitle": "Forgebell - リアクション",
+        "anAlly": "味方",
+        "noAllies": "範囲内に味方なし",
+        "nearbyAllies": "近くの味方"
+      },
+      "burntrace": {
+        "marked": "Burntraceが{target}に印を残し、1ラウンドの間その攻撃に不利を与える。"
+      },
+      "sandhold": {
+        "held": "Sandholdにより{target}の移動が{penalty}{unit}下がる。"
+      },
+      "ashcloud": {
+        "erupted": "Ashcloudが噴き出す。雲の中にいる攻撃者の敵はセーヴィング・スローに失敗すると毒状態になる。",
+        "failed": "{name}はセーヴィング・スローに失敗し、{total}の毒ダメージを受ける。"
+      },
+      "undertow": {
+        "pulled": "Undertowが{target}を{actor}のほうへ{distance}{unit}引きずる。"
+      },
+      "scorcheye": {
+        "stripped": "Scorcheyeが{target}を隠すものを取り払う。あなたの次のターンまで遮蔽も不可視も使えない。"
+      },
+      "wasteblight": {
+        "poisoned": "Wasteblightが{target}を蝕む。その隣でターンを終えた攻撃者の敵は汚染がうつる危険がある。",
+        "spread": "{name}はセーヴィング・スローに失敗し、広がるWasteblightにより{total}の毒ダメージを受ける。",
+        "resisted": "{name}はWasteblightの広がりに抵抗した。"
+      },
+      "noGm": "ルーンを実行できませんでした。GMが接続している必要があります。"
+    },
+    "effects": {
+      "emberveilBlocked": "Emberveilに押し返された。自分の次のターン開始まで{target}のマスに入れない。",
+      "wardpulseBlock": "Wardpulseにより、自分の次のターン終了までボーナス・アクションは使えない。",
+      "forgeshield": "Forgeshieldのオーラにより、2ラウンドの間ACに+2。",
+      "vanguardDisadvantage": "守護者の突進により、ラウンド終了まですべての攻撃ロールに不利。",
+      "stonecleft": "Stonecleftにより、1ラウンドの間移動速度が半分。",
+      "mirageward": "Miragewardにより、{attacker}の次のターン開始まで機会攻撃を行えない。",
+      "miragewardParty": "Miragewardにより、{attacker}の次のターン開始まで機会攻撃を受けない。",
+      "ruinmark": "Ruinmarkにより、{rounds}ラウンドの間AC-2。",
+      "emberbranded": "Emberbrandの印。印を付けた者とその味方は、このクリーチャーに命中するたびに追加で{die}の{dtype}ダメージを与える。",
+      "sandgrasp": "Sandgraspにより移動速度が{penalty}{unit}低下。",
+      "burntrace": "Burntraceの印。1ラウンドの間、攻撃ロールに不利。",
+      "burntraceAnchored": "Burntraceの印。1ラウンドの間、攻撃ロールと能力値判定に不利。",
+      "sandhold": "Sandholdにより移動速度が{penalty}{unit}低下。",
+      "sandholdAnchored": "Sandhold(固定)により移動速度が0。",
+      "scorcheye": "Scorcheyeに隠れ場所を奪われた。{attacker}の次のターン開始まで、遮蔽と不可視の恩恵を受けられない。",
+      "scorcheyeBlightField": "汚染地帯にいる間、Scorcheyeに隠れ場所を奪われている。遮蔽と不可視の恩恵を受けられない。",
+      "wasteblight": "Wasteblightに蝕まれ、毒状態。蝕ませた者の敵は、隣でターンを終えると汚染がうつる危険がある。",
+      "ashenmantleResistance": "Ashen Mantleにより、1ラウンドの間すべてのダメージ種別に抵抗。",
+      "ashenmantleImmovable": "Ashen Mantleにより、1ラウンドの間動かされず、押されず、伏せ状態にもならない。",
+      "armorAc": "ルーンの守りによりACが{bonus}上昇。"
+    },
+    "common": {
+      "close": "閉じる",
+      "cancel": "キャンセル",
+      "confirm": "確認"
+    },
+    "effectNames": {
+      "emberveilBlocked": "Emberveilで阻止",
+      "bonusActionBlocked": "ボーナス・アクション不可",
+      "forgeshield": "Forgeshield",
+      "vanguardDisadvantage": "不利(守護者の突進)",
+      "stonecleft": "よろめき(Stonecleft)",
+      "mirageward": "Mirageward",
+      "miragewardParty": "Mirageward(パーティー)",
+      "ruinmark": "Ruinmark(AC亀裂)",
+      "emberbranded": "Emberbranded",
+      "sandgrasp": "Sandgrasp",
+      "burntrace": "Burntrace",
+      "burntraceAnchored": "Burntrace(固定)",
+      "sandhold": "Sandhold",
+      "sandholdAnchored": "Sandhold(固定)",
+      "scorcheye": "Scorcheye",
+      "scorcheyeBlightField": "Scorcheye(Blight Field)",
+      "wasteblight": "Wasteblight",
+      "ashenmantle": "Ashen Mantle",
+      "ashenmantleImmovable": "Ashen Mantle(不動)",
+      "armorAc": "ルーンの守り({item})",
+      "empowerment": "ルーン強化({item})"
+    },
+    "saves": {
+      "wardpulse": "Wardpulse(DC{dc})",
+      "wardpulseNoDc": "Wardpulse",
+      "stonecleft": "Stonecleft(DC{dc})",
+      "stonecleftNoDc": "Stonecleft",
+      "sandgrasp": "Sandgrasp(DC{dc})",
+      "sandgraspNoDc": "Sandgrasp",
+      "ashcloud": "Ashcloud(DC{dc})",
+      "ashcloudNoDc": "Ashcloud",
+      "wasteblight": "Wasteblightの広がり(DC{dc})",
+      "wasteblightNoDc": "Wasteblightの広がり"
+    },
+    "engine": {
+      "saveFlavor": "{rune}(DC{dc})",
+      "saveFlavorNoDc": "{rune}",
+      "resisted": "{name}は{rune}に抵抗した。",
+      "pushed": "{name}は{distance}{unit}押し出された。",
+      "pulled": "{name}は{distance}{unit}引きずられた。",
+      "moveBlocked": "{name}は動かせない。通り道がない。",
+      "damaged": "{name}は{total}の{type}ダメージを受けた。",
+      "damagedHalf": "{name}は{total}の{type}ダメージを受けた(セーヴで半減)。",
+      "healed": "{name}は{total}hp回復した。",
+      "tempHp": "{name}は一時的hpを{total}得た。",
+      "status": "{name}は{status}になった。",
+      "reminder": "{name}：{text}。",
+      "cloud": "{rune}が着弾点に雲を残す。",
+      "cloudTick": "{name}はセーヴィング・スローに失敗し、{rune}の雲の中で{total}ダメージを受けた。",
+      "cloudTickTyped": "{name}はセーヴィング・スローに失敗し、{rune}の雲の中で{total}の{dtype}ダメージを受けた。",
+      "light": "{name}は半径{radius}{unit}を明るく照らす。",
+      "lightDesc": "{rune}により明るい光を放っている。",
+      "statAcBonus": "{name}はACに+2を得た。",
+      "statAcBonusDesc": "{rune}によりACが2上昇。",
+      "statAcPenalty": "{name}のACが2下がった。",
+      "statAcPenaltyDesc": "{rune}によりACが2低下。",
+      "statSpeedPenalty": "{name}の移動速度が{penalty}{unit}下がった。",
+      "statSpeedPenaltyDesc": "{rune}により移動速度が{penalty}{unit}低下。",
+      "statSpeedPenaltyWalk": "{name}の歩行の移動速度が{penalty}{unit}下がった。",
+      "statSpeedPenaltyWalkDesc": "{rune}により歩行の移動速度が{penalty}{unit}低下。",
+      "statSpeedHalf": "{name}の移動が半分になった。",
+      "statSpeedHalfDesc": "{rune}により移動速度が半分。",
+      "statSpeedHalfWalk": "{name}の歩行の移動速度が半分になった。",
+      "statSpeedHalfWalkDesc": "{rune}により歩行の移動速度が半分。",
+      "statSpeedZero": "{name}の移動速度が0になった。",
+      "statSpeedZeroDesc": "{rune}により移動速度が0。",
+      "statSpeedZeroWalk": "{name}の歩行の移動速度が0になった。",
+      "statSpeedZeroWalkDesc": "{rune}により歩行の移動速度が0。",
+      "statDisadvAttack": "{name}は攻撃ロールに不利を受ける。",
+      "statDisadvAttackDesc": "{rune}により攻撃ロールに不利。",
+      "statInitAdv": "{name}はイニシアチブを有利で振る。",
+      "statInitAdvDesc": "{rune}によりイニシアチブに有利。",
+      "statResistAll": "{name}はすべてのダメージに抵抗を得た。",
+      "statResistAllDesc": "{rune}によりすべてのダメージ種別に抵抗。",
+      "statDisadvCheck": "{name}は能力値判定に不利を受ける。",
+      "statDisadvCheckDesc": "{rune}により能力値判定に不利。",
+      "lastsRound": "1ラウンド持続する。",
+      "lastsRounds": "{rounds}ラウンド持続する。",
+      "brand": "{name}に焼き印が押された：{by}とその味方の命中は追加で{die}ダメージを与える。",
+      "brandTyped": "{name}に焼き印が押された：{by}とその味方の命中は追加で{die}の{dtype}ダメージを与える。",
+      "brandDesc": "{by}とその味方がこのクリーチャーに命中させると、追加で{die}ダメージを与える({rune})。",
+      "brandDescTyped": "{by}とその味方がこのクリーチャーに命中させると、追加で{die}の{dtype}ダメージを与える({rune})。",
+      "brandTick": "{name}は{rune}により追加で{total}ダメージを受けた。",
+      "brandTickTyped": "{name}は{rune}により追加で{total}の{dtype}ダメージを受けた。",
+      "contagion": "{name}は伝染性を帯びた。",
+      "contagionDesc": "このクリーチャーの隣でターンを終えたクリーチャーは、セーヴィング・スローに失敗すると冒される({rune})。",
+      "contagionWhileDesc": "このクリーチャーが{status}の間、その隣でターンを終えたクリーチャーは、セーヴィング・スローに失敗すると冒される({rune})。",
+      "contagionSpread": "{name}は{rune}に冒され、{total}ダメージを受けた。",
+      "contagionSpreadTyped": "{name}は{rune}に冒され、{total}の{dtype}ダメージを受けた。",
+      "contagionResisted": "{name}は{rune}に抵抗した。",
+      "allyDashNone": "ルーンが呼びかけるが、応えられる味方が範囲内にいない(最大{distance}{unit})。",
+      "allyDashPick": "目標へ最大{distance}{unit}移動する味方を選んでください。",
+      "allyDashMoved": "{ally}は{target}へ{distance}{unit}移動した。",
+      "allyDashBlocked": "{ally}は{target}への通り道を見つけられない(最大{distance}{unit})。",
+      "guardianRushConfirm": "{actor}：リアクションを使って{ally}のそばへ駆けつけますか？",
+      "guardianRushNoPath": "{name}は味方に隣接する位置にたどり着けない。",
+      "guardianRushPartial": "{name}は{ally}のもとへ駆けるが、そばまで届かない。",
+      "guardianRush": "{name}は{ally}のそばへ駆けつけた。{attacker}は1ラウンドの間、攻撃に不利を受ける。",
+      "misconfigured": "{name}は設定に誤りがあるため飛ばされました。ルーン鍛冶場を開いて直してください。",
+      "statDenyBonus": "{name}はボーナス・アクションを失った。",
+      "statDenyReaction": "{name}はリアクションを失った。",
+      "statDenyBonusDesc": "{rune}によりボーナス・アクション不可。",
+      "statDenyReactionDesc": "{rune}によりリアクション不可。",
+      "statImmovable": "{name}は動かされず、伏せ状態にもならない。",
+      "statImmovableDesc": "{rune}により、動かされず伏せ状態にもならない。",
+      "teleportToward": "{name}は{distance}{unit}近くへ瞬間移動した。",
+      "teleportAway": "{name}は{distance}{unit}遠くへ瞬間移動した。",
+      "teleportBlocked": "{name}は瞬間移動できない。その方向に見える空間がない。"
+    },
+    "runeforge": {
+      "title": "ルーン鍛冶場",
+      "openTitle": "ルーン鍛冶場を開く",
+      "keybind": "ルーン鍛冶場を開く",
+      "missingRune": "不明なルーン",
+      "missingRuneDesc": "このルーンの定義はこのワールドにありません。読み込み直すか、スロットを空にしてください。",
+      "cursedName": "未鑑定のルーン",
+      "cursedDesc": "その刻印は読み解かれることを拒む。",
+      "tabs": {
+        "library": "ルーン一覧",
+        "editor": "ルーンエディター",
+        "combo": "コンボエディター"
+      },
+      "lib": {
+        "new": "+ 新しいルーンを鍛える",
+        "import": "JSONを読み込む",
+        "export": "すべて書き出す",
+        "coreMelee": "基本 - 近接",
+        "coreRanged": "基本 - 遠隔",
+        "coreArmor": "基本 - 鎧",
+        "empty": "まだ何もありません。",
+        "core": "基本",
+        "customBadge": "カスタム",
+        "confirmDelete": "ルーン「{name}」を削除しますか？使っているアイテムには不明なルーンのスロットが表示されます。",
+        "deleted": "ルーン「{name}」を削除しました。",
+        "saved": "ルーン「{name}」を鍛えました。",
+        "importResult": "ルーン{runes}件とコンボ{combos}件を読み込みました。",
+        "importErrors": "一部の項目を飛ばしました：{errors}",
+        "exportDone": "カスタムルーンをJSONファイルに書き出しました。",
+        "customMelee": "カスタム - 近接",
+        "customRanged": "カスタム - 遠隔",
+        "customArmor": "カスタム - 鎧",
+        "collapseAll": "すべて閉じる",
+        "expandAll": "すべて開く",
+        "filterAll": "すべて",
+        "filterCustom": "カスタム",
+        "filterCore": "基本"
+      },
+      "locked": {
+        "text": "これは基本ルーンです。モジュールに含まれていて編集できません。複製すると下地として使えます。",
+        "duplicate": "複製",
+        "copySuffix": "(コピー)",
+        "new": "新しく作る"
+      },
+      "step": {
+        "identity": "基本情報",
+        "trigger": "発動条件",
+        "save": "セーヴィング・スロー",
+        "limit": "使用回数の制限",
+        "actions": "動作 - 上から順に実行"
+      },
+      "identity": {
+        "namePh": "ルーン名...",
+        "browse": "SVGファイルを参照...",
+        "cursed": "呪い - アイテムが鑑定されるまで、ルーンの本当の名前と効果を隠す",
+        "cursedShort": "呪い",
+        "passiveAc": "常時AC - 装備中はレアリティに応じたACボーナスを与える"
+      },
+      "trigger": {
+        "onHit": {
+          "name": "命中時",
+          "desc": "この武器の攻撃が命中するたびに発動します。"
+        },
+        "onCrit": {
+          "name": "クリティカル時",
+          "desc": "クリティカル・ヒットのときだけ発動します。"
+        },
+        "whenStruck": {
+          "name": "被弾時",
+          "desc": "装備者が近接攻撃を受けたときに発動します。"
+        },
+        "halfHp": {
+          "name": "重傷",
+          "desc": "ダメージで装備者が重傷になったときに発動します。ワールドで変更していなければ、重傷はhpが半分以下の状態です。"
+        },
+        "turnStart": {
+          "name": "ターン開始時のオーラ",
+          "desc": "持ち主のターン開始時に発動し、{radius}{unit}以内のクリーチャーに作用します。"
+        },
+        "onMiss": {
+          "name": "攻撃失敗時",
+          "desc": "この武器の攻撃が外れたときに発動します。"
+        },
+        "onKill": {
+          "name": "撃破時",
+          "desc": "この武器で目標のhpを0にしたときに発動します。"
+        },
+        "onSpellCast": {
+          "name": "呪文発動時",
+          "desc": "使い手が呪文を発動したときに発動します。"
+        },
+        "whenMissed": {
+          "name": "回避時",
+          "desc": "近接攻撃が装備者に外れたときに発動します。"
+        },
+        "concBreak": {
+          "name": "精神集中の終了",
+          "desc": "装備者の精神集中が終わったときに発動します。"
+        },
+        "proximity": {
+          "name": "敵の接近",
+          "desc": "戦闘中、敵が初めて装備者から{radius}{unit}以内に入ったときに発動します。"
+        },
+        "combatStart": {
+          "name": "戦闘開始",
+          "desc": "戦闘が始まったとき、持ち主に一度だけ発動します。"
+        },
+        "turnEnd": {
+          "name": "ターン終了時のオーラ",
+          "desc": "持ち主のターン終了時に発動し、{radius}{unit}以内のクリーチャーに作用します。"
+        },
+        "allyStruck": {
+          "name": "味方の被弾",
+          "desc": "戦闘中の味方が近接攻撃を受けたとき、装備者に発動します。"
+        },
+        "whenProne": {
+          "name": "伏せ状態になったとき",
+          "desc": "装備者が倒されて伏せ状態になったときに発動します。"
+        }
+      },
+      "save": {
+        "enable": "セーヴィング・スローでこのルーンに抵抗できる",
+        "who": "セーヴを行う者",
+        "ability": "能力値",
+        "dc": "DC",
+        "critAuto": "クリティカル・ヒットではセーヴィング・スローが自動的に失敗する"
+      },
+      "who": {
+        "target": "命中した目標",
+        "attacker": "攻撃者",
+        "self": "使い手",
+        "selfArmor": "装備者",
+        "allies": "範囲内の味方",
+        "enemies": "範囲内の敵",
+        "area": "範囲内のクリーチャー"
+      },
+      "limit": {
+        "none": "無制限",
+        "round": "1ラウンドに1回",
+        "combat": "戦闘ごとに1回",
+        "rest": "休憩ごとに1回",
+        "lands": "セーヴィング・スローに成功された場合は使用回数を消費しない"
+      },
+      "act": {
+        "add": "+ 動作を追加",
+        "applies": "対象",
+        "onSave": "セーヴ成功時",
+        "negate": "無効",
+        "half": "半減",
+        "full": "常に適用",
+        "remove": "削除",
+        "radius": "半径",
+        "feet": "{value}{unit}",
+        "duration": "持続時間",
+        "rounds": "{rounds}R",
+        "roundsDie": "レアリティのダイス",
+        "affects": "作用する相手",
+        "immediate": "置いた瞬間に噴き出す",
+        "status": "セーヴ失敗時の状態",
+        "statusNone": "なし",
+        "distance": "距離",
+        "direction": "方向",
+        "effect": "効果",
+        "speeds": "移動速度の種類",
+        "mode": "モード",
+        "damageType": "ダメージ種別",
+        "damageTypeNone": "なし",
+        "condition": "状態",
+        "dieRange": {
+          "damage": "{min} - {max}ダメージ",
+          "healing": "{min} - {max}hp回復",
+          "tempHp": "一時的hp {min} - {max}",
+          "cloudDamage": "毎ラウンド{min} - {max}ダメージ",
+          "rounds": "{min} - {max}ラウンド"
+        },
+        "die": "ダイスを指定",
+        "diePlaceholder": "ダイスの値",
+        "dieDefault": "アイテムのレアリティのダイスを使う",
+        "dieInvalid": "ダイスの式が正しくありません",
+        "dieWarn": "最大{max}まで出ます。いつもの{ceiling}よりかなり高い値です。意図どおりか確認してください。",
+        "dieRangeDistance": "{min} - {max}{unit}",
+        "durationDie": "持続時間を指定"
+      },
+      "action": {
+        "move": {
+          "label": "コマを押す／引く"
+        },
+        "stat": {
+          "label": "数値を変更"
+        },
+        "damage": {
+          "label": "ダメージ／回復"
+        },
+        "status": {
+          "label": "状態を付与"
+        },
+        "reminder": {
+          "label": "覚え書き効果"
+        },
+        "cloud": {
+          "label": "残留する雲"
+        },
+        "light": {
+          "label": "コマのライト"
+        },
+        "teleport": {
+          "label": "瞬間移動"
+        },
+        "brand": {
+          "label": "焼き印"
+        },
+        "contagion": {
+          "label": "伝染"
+        },
+        "allyDash": {
+          "label": "味方の駆けつけ"
+        },
+        "guardianRush": {
+          "label": "守護者の突進"
+        }
+      },
+      "opt": {
+        "move": {
+          "away": "押し出す",
+          "toward": "引き寄せる"
+        },
+        "stat": {
+          "acBonus": "AC+2",
+          "acPenalty": "AC-2",
+          "speedPenalty": "移動速度ペナルティ",
+          "speedHalf": "移動速度半減",
+          "speedZero": "移動速度0",
+          "disadvAttack": "攻撃に不利",
+          "tempHp": "一時的hp",
+          "resistAll": "全ダメージ抵抗",
+          "initAdv": "イニシアチブに有利",
+          "disadvCheck": "判定に不利",
+          "denyBonus": "ボーナス・アクションを封じる",
+          "denyReaction": "リアクションを封じる",
+          "immovable": "動かされない"
+        },
+        "damage": {
+          "damage": "ダメージ",
+          "heal": "回復"
+        },
+        "affects": {
+          "all": "全クリーチャー",
+          "enemies": "敵だけ",
+          "allies": "味方だけ"
+        },
+        "teleport": {
+          "away": "遠くへ瞬間移動",
+          "toward": "近くへ瞬間移動"
+        },
+        "speeds": {
+          "all": "すべての移動速度",
+          "walk": "歩行のみ"
+        }
+      },
+      "reminderPh": "覚え書きの文、例：機会攻撃を行えない...",
+      "cloudNote": "着弾点にとどまります。雲の中でターンを開始したクリーチャーはこのセーヴを行い、失敗するとダメージを受けます。",
+      "preview": {
+        "title": "ライブプレビュー",
+        "locked": "基本(ロック)",
+        "forge": "ルーンを鍛える",
+        "forged": "鍛造済み",
+        "export": "JSONを書き出す",
+        "noActions": "このルーンが何をするか決めるため、動作を1つ以上追加してください。"
+      },
+      "svg": {
+        "title": "SVGからグリフを読み込む",
+        "path": "線を抽出",
+        "silhouette": "シルエットを着色",
+        "pathNote": "色を変えられる線で、描画のアニメーションも残ります。線画のアイコンに向いています。",
+        "silhouetteNote": "ルーンの色で塗った形です。複雑な絵にも使えます。",
+        "failed": "そのSVGを読み込めませんでした：{error}",
+        "pickImage": ".svgファイルを選んでください。"
+      },
+      "combo": {
+        "trio": "3つを選ぶ",
+        "identity": "コンボの基本情報",
+        "existing": "既存のカスタムコンボ",
+        "pickHint": "同じ分類のルーンを3つ選んでください。3つが同じアイテムの力のスロットにそろうとコンボが発動します。",
+        "complete": "3つそろいました。名前を付けて下で鍛えてください。",
+        "namePh": "コンボ名...",
+        "descPh": "3つがそろってはめ込まれたときに何が変わるか...",
+        "skipSave": "コンボが有効な間、構成ルーンのセーヴィング・スローをなくす",
+        "skipSaveFor": "{name}は必ず効く(セーヴィング・スローなし)",
+        "keepsExtra": "ファイルからの追加の動作：{count}個。コンボを鍛え直しても残ります。",
+        "save": "コンボを鍛える",
+        "saved": "コンボ「{name}」を鍛えました。",
+        "edit": "編集",
+        "confirmDelete": "コンボ「{name}」を削除しますか？",
+        "empty": "カスタムコンボはまだありません。",
+        "issuesHead": "まだ鍛えられません：",
+        "issueName": "このコンボに名前を付けてください。",
+        "issueRunes": "3つのスロットを、同じ分類の異なるルーンで埋めてください。",
+        "issueDescription": "このコンボがはめ込まれたときに何が起きるか書いてください。",
+        "issueOther": "{message}",
+        "category": "分類"
+      },
+      "err": {
+        "invalid": "鍛えられません：{errors}"
+      },
+      "phrase": {
+        "listSep": "、",
+        "listLast": "、",
+        "sentence": {
+          "save": "{lead}{who}はDC{dc}の{ability}セーヴを行う。",
+          "saveOr": "{lead}{who}はDC{dc}の{ability}セーヴを行い、失敗すると{effects}。",
+          "group": "{who}は{effects}{suffix}。",
+          "lead": "{lead}{rest}"
+        },
+        "critAuto": "クリティカル・ヒットではセーヴィング・スローは自動的に失敗する。",
+        "onSaveHalf": "(セーヴィング・スローに成功すれば半減)",
+        "onSaveFull": "(セーヴィング・スローの結果にかかわらず)",
+        "onSaveFail": "(セーヴィング・スローに失敗した場合)",
+        "trigger": {
+          "onHit": "命中時、",
+          "onCrit": "クリティカル・ヒット時、",
+          "whenStruck": "装備者が近接攻撃を受けたとき、",
+          "halfHp": "装備者が重傷になったとき、",
+          "turnStart": "持ち主のターン開始時、",
+          "onMiss": "攻撃が外れたとき、",
+          "onKill": "目標を倒したとき、",
+          "onSpellCast": "使い手が呪文を発動したとき、",
+          "whenMissed": "近接攻撃が装備者に外れたとき、",
+          "concBreak": "装備者の精神集中が終わったとき、",
+          "proximity": "敵が初めて装備者から{radius}{unit}以内に入ったとき、",
+          "combatStart": "戦闘が始まったとき、",
+          "turnEnd": "持ち主のターン終了時、",
+          "allyStruck": "味方が近接攻撃を受けたとき、",
+          "whenProne": "装備者が伏せ状態になったとき、"
+        },
+        "limit": {
+          "round": "1ラウンドに1回。",
+          "combat": "戦闘ごとに1回。",
+          "rest": "休憩ごとに1回。",
+          "lands": "セーヴィング・スローに成功された場合は使用回数を消費しない。"
+        },
+        "who": {
+          "target": "目標",
+          "attacker": "攻撃者",
+          "self": "使い手",
+          "selfArmor": "装備者",
+          "allies": "{radius}{unit}以内の味方",
+          "enemies": "{radius}{unit}以内の敵",
+          "area": "{radius}{unit}以内のクリーチャーそれぞれ"
+        },
+        "action": {
+          "move": {
+            "away": "最大{die}×{pip}{unit}押し出される",
+            "toward": "着弾点へ最大{die}×{pip}{unit}引きずられる"
+          },
+          "stat": {
+            "acBonus": "ACに+2を得る",
+            "acPenalty": "ACが2下がる",
+            "speedPenalty": "移動速度が{die}×{pip}{unit}下がる",
+            "speedPenaltyWalk": "歩行の移動速度が{die}×{pip}{unit}下がる",
+            "speedHalf": "移動が半分になる",
+            "speedHalfWalk": "歩行の移動速度が半分になる",
+            "speedZero": "移動速度が0になる",
+            "speedZeroWalk": "歩行の移動速度が0になる",
+            "disadvAttack": "攻撃ロールに不利を受ける",
+            "tempHp": "一時的hpを{die}得る",
+            "resistAll": "すべてのダメージに抵抗を得る",
+            "initAdv": "イニシアチブを有利で振る",
+            "disadvCheck": "能力値判定に不利を受ける",
+            "denyBonus": "ボーナス・アクションを失う",
+            "denyReaction": "リアクションを失う",
+            "immovable": "動かされず伏せ状態にもならない"
+          },
+          "damage": "{die}の{type}ダメージを受ける",
+          "heal": "{die}hp回復する",
+          "status": "{status}になる",
+          "cloud": "着弾点に半径{radius}{unit}の雲が{rounds}ラウンドの間残る。雲の中でターンを開始したクリーチャーはDC{dc}の{ability}セーヴを行い、失敗すると{die}のダメージを受ける。",
+          "cloudOne": "着弾点に半径{radius}{unit}の雲が1ラウンドの間残る。雲の中でターンを開始したクリーチャーはDC{dc}の{ability}セーヴを行い、失敗すると{die}のダメージを受ける。",
+          "cloudTyped": "着弾点に半径{radius}{unit}の雲が{rounds}ラウンドの間残る。雲の中でターンを開始したクリーチャーはDC{dc}の{ability}セーヴを行い、失敗すると{die}の{type}ダメージを受ける。",
+          "cloudTypedOne": "着弾点に半径{radius}{unit}の雲が1ラウンドの間残る。雲の中でターンを開始したクリーチャーはDC{dc}の{ability}セーヴを行い、失敗すると{die}の{type}ダメージを受ける。",
+          "cloudStatus": "セーヴに失敗すると{status}にもなる。",
+          "light": "1ラウンドの間、半径{radius}{unit}を明るく照らす",
+          "teleport": {
+            "away": "見えている空間へ最大{radius}{unit}遠くに瞬間移動する",
+            "toward": "見えている空間へ最大{radius}{unit}近くに瞬間移動する"
+          },
+          "brand": "焼き印を押される - 焼き印がある間、あなたと味方はそれに命中するたびに追加で{die}ダメージを与える",
+          "brandTyped": "焼き印を押される - 焼き印がある間、あなたと味方はそれに命中するたびに追加で{die}の{type}ダメージを与える",
+          "contagion": "伝染性を帯びる - その隣でターンを終えたクリーチャーはDC{dc}の{ability}セーヴを行い、失敗すると冒されて{die}ダメージを受ける",
+          "contagionWhile": "{status}の間、伝染性を帯びる - その隣でターンを終えたクリーチャーはDC{dc}の{ability}セーヴを行い、失敗すると冒されて{die}ダメージを受ける",
+          "contagionTyped": "伝染性を帯びる - その隣でターンを終えたクリーチャーはDC{dc}の{ability}セーヴを行い、失敗すると冒されて{die}の{type}ダメージを受ける",
+          "contagionWhileTyped": "{status}の間、伝染性を帯びる - その隣でターンを終えたクリーチャーはDC{dc}の{ability}セーヴを行い、失敗すると冒されて{die}の{type}ダメージを受ける",
+          "allyDash": "近くの味方1体が、すぐに目標へ最大{die}×{pip}{unit}移動できる。",
+          "guardianRush": "装備者はリアクションを使って、攻撃を受けた味方の隣へ移動できる。たどり着けば、攻撃者は1ラウンドの間、攻撃に不利を受ける。"
+        },
+        "forRound": "(1ラウンド)",
+        "forRounds": "({rounds}ラウンド)",
+        "forRoundsDie": "({die}ラウンド)",
+        "passiveAc": "装備中、ルーンのレアリティに応じた常時ACボーナスを与える。"
+      },
+      "brandNote": "目標に印を付ける。印がある間、以後の命中はそれぞれレアリティのダイス1個分の追加ダメージを与える。",
+      "contagionNote": "目標の隣でターンを終えたクリーチャーは、選んだ状態がうつる危険がある。",
+      "guardianNote": "装備者はリアクションを使って、攻撃を受けた味方の隣へ移動できる。たどり着けば、攻撃者は攻撃に不利を受ける。",
+      "tmpl": {
+        "mirageward": "あなたの次のターン開始まで機会攻撃を行えない。",
+        "scorcheye": "あなたの次のターン開始まで遮蔽と不可視の恩恵を受けられない。",
+        "emberveil": "自分の次のターン開始まで、あなたのマスに戻れない。",
+        "wardpulse": "自分の次のターン終了までボーナス・アクションを失う。"
+      },
+      "issues": {
+        "head": "まだ鍛えられません：",
+        "name": "このルーンに名前を付けてください。",
+        "actionsNone": "動作を1つ以上追加してください。",
+        "reminderText": "動作{index}(覚え書き)に文を入力してください。",
+        "actionTrigger": "動作{index}の対象か種類が、今の発動条件に合わなくなりました。",
+        "trigger": "この分類で使える発動条件を選んでください。",
+        "other": "{message}"
+      }
+    },
+    "UpdateCheck": {
+      "Title": "Runic Itemsの更新",
+      "Tooltip": "アップデートがあります：{version}",
+      "ViewHistory": "GitHubですべての履歴を見る",
+      "NoNotes": "このバージョンのリリースノートはありません。",
+      "Close": "閉じる"
+    },
+    "migration": {
+      "warnFound": "[Runic Items] もう存在しないルーンを使っているアイテムが{count}個あります。詳しくはコンソールを見てください。",
+      "magicalMissed": "[Runic Items] 一部のルーン付きの武器を魔法の武器としてマークできませんでした。再読み込みして、もう一度お試しください。",
+      "attuneFirst": "[Runic Items] 次の武器は魔法の武器になったため、ルーンを使うには同調が必要です：{names}"
+    },
+    "rune": {
+      "stonecleft": {
+        "description": "命中時、目標はDC13の筋力セーヴを行い、失敗すると{die}×{pip}{unit}押し出され、1ラウンドの間移動が半分になる。クリティカル・ヒットではセーヴに自動的に失敗する。",
+        "descriptionNoDc": "命中時、目標は筋力セーヴを行い、失敗すると{die}×{pip}{unit}押し出され、1ラウンドの間移動が半分になる。クリティカル・ヒットではセーヴに自動的に失敗する。"
+      },
+      "mirageward": {
+        "description": "命中時、目標はあなたの次のターン開始まで機会攻撃を行えなくなる。"
+      },
+      "emberbrand": {
+        "description": "クリティカル・ヒット時、目標に燃えさしの焼き印が押される。あなたの次のターン開始まで、あなたと味方は目標に命中するたびに追加で{die}の火か光輝ダメージを与える。種別は焼き印が押されたときにランダムに決まる。"
+      },
+      "sandgrasp": {
+        "description": "命中時、目標はDC15の筋力セーヴを行い、失敗すると自分の次のターン終了まで移動速度が{die}×{pip}{unit}下がる。",
+        "descriptionNoDc": "命中時、目標は筋力セーヴを行い、失敗すると自分の次のターン終了まで移動速度が{die}×{pip}{unit}下がる。"
+      },
+      "ruinmark": {
+        "description": "命中時、目標の鎧に亀裂が入る。{die}ラウンドの間ACが2下がる。どの攻撃者もこの隙を突ける。"
+      },
+      "forgebell": {
+        "description": "命中時、ルーンが鍛冶場の鐘のように鳴る。{radius}{unit}以内の味方1体はリアクションを使って目標へ最大{die}×{pip}{unit}移動できる。"
+      },
+      "burntrace": {
+        "description": "命中時、目標に焦げ跡が残る。1ラウンドの間、攻撃ロールに不利を受ける。"
+      },
+      "sandhold": {
+        "description": "命中時、砂漠の砂が目標の周りで固まる。1ラウンドの間、移動速度が{die}×{pip}{unit}下がる。"
+      },
+      "ashcloud": {
+        "description": "命中時、着弾点で裂け目の灰の雲が噴き出し、3ラウンド残る。雲の中にいるあなたの敵はDC14の耐久力セーヴに失敗すると毒状態になり、{die}の毒ダメージを受ける。雲の中でターンを開始したときにも再びセーヴを行う。",
+        "descriptionNoDc": "命中時、着弾点で裂け目の灰の雲が噴き出し、3ラウンド残る。雲の中にいるあなたの敵は耐久力セーヴに失敗すると毒状態になり、{die}の毒ダメージを受ける。雲の中でターンを開始したときにも再びセーヴを行う。"
+      },
+      "undertow": {
+        "description": "命中時、裂け目の力が目標をあなたのほうへ{die}×{pip}{unit}引きずる。"
+      },
+      "scorcheye": {
+        "description": "命中時、砂漠の陽炎のような鋭さが隠れ場所を暴く。目標はあなたの次のターン開始まで遮蔽と不可視の恩恵を受けられない。"
+      },
+      "wasteblight": {
+        "description": "命中時、裂け目の汚染が目標に広がる。目標が毒状態の間、その隣でターンを終えたあなたの敵はDC13の耐久力セーヴに失敗すると毒状態になり、{die}の毒ダメージを受ける。",
+        "descriptionNoDc": "命中時、裂け目の汚染が目標に広がる。目標が毒状態の間、その隣でターンを終えたあなたの敵は耐久力セーヴに失敗すると毒状態になり、{die}の毒ダメージを受ける。"
+      },
+      "emberveil": {
+        "description": "ルーンのレアリティに応じた常時ACボーナスを与える。近接攻撃を受けると、攻撃者はまっすぐ{die}×{pip}{unit}押し返され、自分の次のターン開始まであなたのマスに戻れない。"
+      },
+      "stonewarden": {
+        "description": "装備者が重傷になると、ルーンが輝いて{die}hp回復させる。重傷の装備者が伏せ状態になったときにも輝く。戦闘ごとに1回。"
+      },
+      "vanguard": {
+        "description": "味方が近接攻撃を受けたとき、装備者はリアクションを使ってその味方の隣へ移動できる。味方の隣まで届いた場合、攻撃者はラウンド終了まですべての攻撃に不利を受ける。戦闘ごとに1回。"
+      },
+      "wardpulse": {
+        "description": "近接攻撃を受けると、攻撃者はDC14の耐久力セーヴを行い、失敗すると自分の次のターン終了までボーナス・アクションを失う。1ラウンドに1回。",
+        "descriptionNoDc": "近接攻撃を受けると、攻撃者は耐久力セーヴを行い、失敗すると自分の次のターン終了までボーナス・アクションを失う。1ラウンドに1回。"
+      },
+      "forgeshield": {
+        "description": "近接攻撃を受けると、装備者から{radius}{unit}以内の味方は2ラウンドの間ACに+2を得る。"
+      },
+      "ashenmantle": {
+        "description": "装備者が初めて重傷になったとき、1ラウンドの間すべてのダメージ種別に抵抗を得て、抵抗が有効な間は動かされず伏せ状態にもならない。休憩ごとに1回。"
+      },
+      "ability": {
+        "str": {
+          "description": "筋力の刻印1つごとに、選んだ能力値に+1。"
+        },
+        "dex": {
+          "description": "敏捷力の刻印1つごとに、選んだ能力値に+1。"
+        },
+        "con": {
+          "description": "耐久力の刻印1つごとに、選んだ能力値に+1。"
+        },
+        "int": {
+          "description": "知力の刻印1つごとに、選んだ能力値に+1。"
+        },
+        "wis": {
+          "description": "判断力の刻印1つごとに、選んだ能力値に+1。"
+        },
+        "cha": {
+          "description": "魅力の刻印1つごとに、選んだ能力値に+1。"
+        }
+      }
+    },
+    "validate": {
+      "notObject": "ルーンの定義として正しくありません。",
+      "name": "名前が必要です(最大60文字)。",
+      "category": "分類は近接、遠隔、鎧のいずれかにしてください。",
+      "color": "色は正しい16進数の値にしてください。",
+      "glyph": "グリフが必要です。",
+      "glyphMode": "グリフのモードは線かシルエットにしてください。",
+      "glyphView": "グリフのビューは正しいSVGのviewBoxにしてください。",
+      "passiveAcType": "常時ACはtrueかfalseにしてください。",
+      "passiveAcCategory": "常時ACは鎧のルーンにだけ使えます。",
+      "triggerUnknown": "不明な発動条件：{trigger}。",
+      "triggerCategory": "{trigger}はこの分類では使えません。",
+      "saveType": "セーヴィング・スローはオブジェクトか空にしてください。",
+      "saveWho": "セーヴを行う者は目標、攻撃者、装備者自身のいずれかにしてください。",
+      "saveWhoTrigger": "{who}はこの発動条件では使えません。",
+      "saveAbility": "セーヴの能力値が正しくありません。",
+      "saveDc": "セーヴのDCは5～30にしてください。",
+      "saveCritType": "クリティカル時の自動失敗はtrueかfalseにしてください。",
+      "usesPer": "使用回数の制限はラウンド、戦闘、休憩のいずれかにしてください。",
+      "usesLands": "使用回数の制限のセーヴィング・スロー成功時のオプションはオンかオフにしてください。",
+      "actionsCount": "動作は1～8個追加してください。",
+      "actionType": "動作{index}の種類が不明です。",
+      "actionKey": "動作{index}にキーが必要です。",
+      "actionTypeTrigger": "動作{index}はこの発動条件では使えません。",
+      "actionRounds": "動作{index}の持続時間は1～10ラウンドにしてください。",
+      "actionRadius": "動作{index}の半径は{min}～{max}{unit}にしてください。",
+      "actionDc": "動作{index}のDCは5～30にしてください。",
+      "actionAbility": "動作{index}のセーヴの能力値が正しくありません。",
+      "actionStatus": "動作{index}の状態が不明です。",
+      "actionAffectsCloud": "動作{index}の対象は全員か敵にしてください。",
+      "actionImmediate": "動作{index}の即時フラグはtrueかfalseにしてください。",
+      "actionAffectsContagion": "動作{index}の対象が正しくありません。",
+      "actionTargetPoint": "動作{index}は地点を対象にしてください。",
+      "actionTargetTrigger": "動作{index}の対象はこの発動条件では使えません。",
+      "actionOnSave": "動作{index}のセーヴ結果が正しくありません。",
+      "actionOnSaveHalf": "セーヴで半減できるのはダメージの動作だけです。",
+      "actionDir": "動作{index}の方向は遠くか近くにしてください。",
+      "actionStat": "動作{index}の数値の選択肢が不明です。",
+      "actionSpeeds": "動作{index}の移動速度の選択肢が不明です。",
+      "actionKind": "動作{index}はダメージか回復にしてください。",
+      "actionDtype": "動作{index}のダメージ種別が不明です。",
+      "actionText": "動作{index}に覚え書きの文を入力してください。",
+      "actionDieType": "動作{index}のダイスの式は40文字以内の文字列にしてください。",
+      "actionDieFormula": "動作{index}のダイスの式（{die}）が正しくありません。",
+      "comboGlyph": "コンボのグリフが必要です。",
+      "comboRunesCount": "異なるルーンをちょうど3つ選んでください。",
+      "comboRuneUnresolved": "ルーン「{id}」はもうありません。",
+      "comboRuneCategory": "3つのルーンは同じ分類にしてください。",
+      "comboSkipSaveFor": "必ず効く一覧には3つのルーンを指定してください。",
+      "comboExtraActions": "追加の動作は4個までにしてください。",
+      "comboDescription": "説明が必要です(最大400文字)。",
+      "actionDistance": "動作{index}の瞬間移動の距離は{options}{unit}のいずれかにしてください。"
+    },
+    "store": {
+      "invalidJson": "JSONが正しくありません：{message}",
+      "newerSchema": "このファイルには新しいバージョンのモジュールが必要です(スキーマ{fileVersion}、このインストールは{maxSchema}まで対応)。",
+      "emptyImport": "ファイルにルーンもコンボもありません。",
+      "runeImportError": "ルーン「{name}」：{errors}",
+      "comboImportError": "コンボ「{name}」：{message}",
+      "trioCoreCombo": "この3つはすでに基本コンボになっています。",
+      "trioCustomCombo": "この3つはすでにカスタムコンボになっています。"
+    },
+    "narrate": {
+      "header": "{item}は指定した目標に何も命中しなかった。手動で解決してください：",
+      "saveGate": "{who}はDC{dc}の{ability}セーヴを行う。",
+      "scripted": "{rune}を目標に対して解決する。",
+      "teleport": {
+        "away": "{name}は最大{radius}{unit}遠くへ瞬間移動する。",
+        "toward": "{name}は最大{radius}{unit}近くへ瞬間移動する。"
+      },
+      "allyDash": "{radius}{unit}以内の味方1体は目標へ最大{distance}{unit}移動できる。",
+      "guardianRush": "装備者はリアクションを使って、攻撃を受けた味方の隣へ移動できる。",
+      "contagionSave": "隣接するクリーチャーはDC{dc}の{ability}セーヴを行う。",
+      "who": {
+        "self": "装備者",
+        "target": "目標",
+        "attacker": "攻撃者",
+        "allies": "{radius}{unit}以内の味方それぞれ",
+        "enemies": "{radius}{unit}以内の敵それぞれ",
+        "area": "{radius}{unit}以内のクリーチャーそれぞれ"
+      }
+    },
+    "cards": {
+      "trigger": {
+        "onHit": "{actor}が{target}に命中。",
+        "onCrit": "{actor}が{target}にクリティカル・ヒット。",
+        "onMiss": "{actor}の攻撃が{target}に外れた。",
+        "onKill": "{actor}が{target}のhpを0にした。",
+        "onSpellCast": "{actor}が呪文を発動した。",
+        "whenStruck": "{attacker}の近接攻撃が{actor}に命中。",
+        "whenMissed": "{attacker}の近接攻撃が{actor}に外れた。",
+        "halfHp": "{actor}が重傷になった。",
+        "concBreak": "{actor}の精神集中が終了した。",
+        "proximity": "{attacker}が{actor}の{distance}{unit}以内に入った。",
+        "allyStruck": "{attacker}の近接攻撃が{target}に命中。",
+        "whenProne": "{actor}が伏せ状態になった。",
+        "combatStart": "戦闘開始。",
+        "turnStart": "{actor}のターン開始。",
+        "turnEnd": "{actor}のターン終了。",
+        "brandTick": "{actor}が焼き印のある{target}に命中。",
+        "cloudTick": "{target}が雲の中でターン開始。",
+        "contagionSpread": "{target}が{attacker}の隣でターン終了。",
+        "untargeted": "{actor}が目標を選ばずに攻撃。",
+        "onHitSeveral": "{actor}が複数のクリーチャーに命中。",
+        "onCritSeveral": "{actor}が複数のクリーチャーにクリティカル・ヒット。"
+      },
+      "roll": {
+        "distance": "距離をロール",
+        "speedLoss": "移動速度の減少をロール",
+        "runeDamage": "ルーンのダメージをロール",
+        "healing": "回復をロール",
+        "duration": "持続時間をロール",
+        "tempHp": "一時的hpをロール"
+      },
+      "rolled": {
+        "distance": "距離",
+        "speedLoss": "移動速度の減少",
+        "runeDamage": "ルーンのダメージ",
+        "healing": "回復",
+        "duration": "持続時間",
+        "tempHp": "一時的hp"
+      },
+      "rollFlavor": "{rune}：{label}",
+      "rollSave": "{ability}セーヴをロール",
+      "savingThrow": "{ability}セーヴィング・スロー、DC{dc}",
+      "savingThrowNoDc": "{ability}セーヴィング・スロー",
+      "savePassed": "{name}はセーヴィング・スローに成功した。",
+      "saveFailed": "{name}はセーヴィング・スローに失敗した。",
+      "saveAtTable": "DC{dc}の{ability}セーヴィング・スローは卓で解決する。",
+      "saveAtTableNoDc": "{ability}セーヴィング・スローは卓で解決する。",
+      "critFails": "クリティカル・ヒットのため、セーヴィング・スローは失敗となる。",
+      "alwaysLands": "コンボによりこのセーヴィング・スローは不要になる。",
+      "noEffect": "セーヴィング・スローに成功した場合、効果なし。",
+      "noDamage": "半減の結果、{name}はダメージを受けない。",
+      "push": "{from}から最大{distance}{unit}押し出す",
+      "speedHalved": "1ラウンドの間、移動が半分になる",
+      "speedReduced": "次の自分のターン終了まで移動速度が{distance}{unit}減少する",
+      "noOpportunity": "{from}の次のターン開始まで機会攻撃を行えない",
+      "shielded": "{from}の次のターン開始まで機会攻撃を受けない",
+      "rush": "{ally}の隣へ移動させる",
+      "disadvantage": "ラウンド終了まで攻撃ロールに不利を受ける",
+      "mustReach": "先に{name}が{ally}の隣に着く必要がある。",
+      "damage": "{total}の{type}ダメージ",
+      "damageHalf": "セーヴィング・スロー成功により半減した{total}の{type}ダメージ",
+      "heal": "{total}hp回復する",
+      "moved": "{distance}{unit}移動した",
+      "targets": "目標",
+      "button": {
+        "applyPush": "押し出しを適用",
+        "applyEffect": "効果を適用",
+        "addReminder": "リマインダーを追加",
+        "applyDamage": "ダメージを適用",
+        "applyHealing": "回復を適用",
+        "applyDisadvantage": "不利を適用",
+        "move": "{name}を移動",
+        "useReaction": "リアクションを使用",
+        "rush": "守護者の突進を使用",
+        "applyPull": "引き寄せを適用",
+        "applyBlink": "瞬間移動を適用",
+        "applyTempHp": "一時的hpを適用",
+        "applyCondition": "状態を適用",
+        "applyLight": "光を適用",
+        "placeCloud": "雲を配置",
+        "useTarget": "目標のコマを使う",
+        "pick": "選ぶ"
+      },
+      "chose": {
+        "useReaction": "リアクション使用済み。",
+        "rush": "守護者の突進使用済み。"
+      },
+      "chosen": {
+        "useReaction": "{name}は{rune}にリアクションを使用した。",
+        "rush": "{name}は{rune}を使用した。"
+      },
+      "applied": "適用済み",
+      "kept": "{name}にかかっている、より強い{effect}が残った。",
+      "expired": "この機会は過ぎた。",
+      "used": {
+        "round": "このラウンドで使用済み。",
+        "combat": "この戦闘で使用済み。",
+        "rest": "休憩まで使用済み。"
+      },
+      "gmOnly": "{name}の分はGMが行えます。",
+      "ownerOnly": "{name}のプレイヤーかGMが行えます。",
+      "gone": "{name}はもうこのシーンにいません。",
+      "hiddenCreature": "隠れたクリーチャー",
+      "notHere": "{name}は表示中のシーンにいません。適用するにはそのシーンを表示してください。",
+      "notOnLevel": "{name}は表示中でない階層にいます。適用するにはその階層を表示してください。",
+      "receipt": {
+        "moved": "{name}は{distance}{unit}移動した。",
+        "blocked": "{name}はこの経路ではこれ以上進めない。",
+        "held": "Ashen Mantleが続く間、{name}は動かされず、伏せ状態にもならない。",
+        "heldBy": "{rune}が続く間、{name}は動かされず、伏せ状態にもならない。",
+        "effect": "{name}は{effect}を受けた。",
+        "damage": "{name}は{amount}の{type}ダメージを受けた。",
+        "heal": "{name}は{amount}hp回復した。",
+        "rolled": "出目は{rolled}だった。",
+        "rolledSaved": "出目は{rolled}、セーヴ後は{saved}だった。",
+        "damagePlain": "{name}は{amount}ダメージを受けた。",
+        "cloud": "ルーンが発動したときに{name}がいた位置に雲を配置した。",
+        "cloudHere": "{name}の位置に雲を配置した。"
+      },
+      "noSheet": "{name}にはキャラクターシートがないため、ルーンを解決できません。",
+      "failed": "この手順を完了できませんでした。コマがまだシーンにあるか確認して、もう一度お試しください。",
+      "gmLeft": "GMが適用中に退出しました。もう一度押す前に、適用されたか確認してください。",
+      "stat": {
+        "statAcBonus": "ACに+2",
+        "statAcPenalty": "ACが2下がる",
+        "statSpeedHalf": "移動が半分になる",
+        "statSpeedHalfWalk": "歩行の移動速度が半分になる",
+        "statSpeedZero": "移動速度が0になる",
+        "statSpeedZeroWalk": "歩行の移動速度が0になる",
+        "statDisadvAttack": "攻撃ロールに不利",
+        "statDisadvCheck": "能力値判定に不利",
+        "statResistAll": "すべてのダメージに抵抗",
+        "statInitAdv": "イニシアチブに有利",
+        "statDenyBonus": "ボーナス・アクションなし",
+        "statDenyReaction": "リアクションなし",
+        "statImmovable": "動かされず伏せ状態にもならない"
+      },
+      "slowed": "移動速度が{distance}{unit}減少する",
+      "slowedWalk": "歩行の移動速度が{distance}{unit}減少する",
+      "tempHp": "一時的hp {total}",
+      "condition": "状態：{status}",
+      "pull": "{from}の方へ最大{distance}{unit}引き寄せる",
+      "blinkAway": "{from}から最大{distance}{unit}離れた場所へ瞬間移動させる",
+      "blinkToward": "{from}の方へ最大{distance}{unit}瞬間移動させる",
+      "light": "半径{radius}{unit}の明るい光",
+      "forRound": "{what}（1ラウンド）",
+      "forRounds": "{what}（{rounds}ラウンド）",
+      "untilTurnStart": "{what}（{name}の次のターン開始まで）",
+      "untilTurnEnd": "{what}（{name}の次のターン終了まで）",
+      "noConcealment": "遮蔽と不可視の利益を得られない",
+      "noReentry": "自分の次のターン開始まで{name}のマスに入れない",
+      "immovable": "意に反して動かされない",
+      "disadvAttackCheck": "攻撃ロールと能力値判定に不利",
+      "dash": "{to}の方へ最大{distance}{unit}移動させる",
+      "cloud": "ルーンが発動したときに{name}がいた位置を中心とする半径{radius}{unit}の雲",
+      "cloudHere": "{name}を中心とする半径{radius}{unit}の雲",
+      "branded": "{by}か味方が命中させるたびに{die}の{type}ダメージを受ける",
+      "brandedPlain": "{by}か味方が命中させるたびに{die}ダメージを受ける",
+      "contagion": "隣でターンを終えたクリーチャーにうつることがある",
+      "contagionWhile": "{status}の間、隣でターンを終えたクリーチャーにうつることがある",
+      "damagePlain": "{total}ダメージ",
+      "applying": "{user}が適用中。",
+      "unfinished": "{user}が適用を始めたが、完了しなかった。もう一度適用する前に確認すること。",
+      "swing": {
+        "subtitle": "目標待ち",
+        "rule": "この攻撃をロールしたとき目標が指定されていなかったため、ルーンは待機中です。攻撃したクリーチャーを目標に指定し、「目標のコマを使う」を押してください。ロールをそのクリーチャーのACと比べ、そこからルーンを進めます。",
+        "what": "目標に指定しているコマとロールを比べ、武器のルーンのカードを投稿します。",
+        "targetFirst": "目標が指定されていません。攻撃したクリーチャーを目標に指定してから、もう一度押してください。",
+        "otherScene": "この攻撃は別のシーンでロールされました。目標を選ぶにはそのシーンを表示してください。",
+        "aimed": "{actor}の攻撃を{targets}と比べます。",
+        "hit": "命中",
+        "miss": "外れ",
+        "waiting": "解決するには、GMが接続している必要があります。",
+        "subtitleDone": "目標を選択済み",
+        "ruleDone": "この攻撃をロールしたとき目標が指定されていませんでした。目標はあとで選ばれました。別のクリーチャーにルーンを使うには、そのクリーチャーを目標に指定して、もう一度「目標のコマを使う」を押してください。すでに適用されたものはそのまま残ります。",
+        "pickRule": "この攻撃は複数のクリーチャーに命中しましたが、ルーンが効果を及ぼすのはそのうち1体です。そのクリーチャーの横の「選ぶ」を押すと、そこからルーンを進めます。",
+        "pickRuleDone": "この攻撃は複数のクリーチャーに命中しましたが、ルーンが効果を及ぼすのはそのうち1体です。別のクリーチャーにルーンを使うには、その横の「選ぶ」を押してください。すでに適用されたものはそのまま残ります。",
+        "pickWhat": "ロールが複数のクリーチャーに命中しました。「選ぶ」を押すと、そのクリーチャーに対する武器のルーンのカードを投稿します。",
+        "pickFor": "{name}を選ぶ",
+        "picked": "{actor}のルーンを{target}に対して投稿します。"
+      },
+      "byHand": {
+        "rule": "{gm}が別のシーンを表示していたため、この移動は行われていません。シーンを表示してからボタンを押すか、コマを手動で動かしてください。",
+        "ruleLevel": "{gm}が別の階層を表示していたため、この移動は行われていません。その階層を表示してからボタンを押すか、コマを手動で動かしてください。"
+      }
+    },
+    "movement": {
+      "forced": "強制移動"
+    }
+  }
+}

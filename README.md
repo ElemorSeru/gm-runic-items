@@ -18,7 +18,9 @@ Each weapon or armor item sheet gains a **Solvarian Runecraft** panel in the Det
 - **Runic Empowerment** - up to 5 ability score boosts, each adding +1 to the chosen stat
 - **Runic Legacy** - one feat and one spell granted directly from any loaded compendium
 
-Runes activate when the item is equipped (and attuned if required). Effects fire through Foundry's hooks, so no macros or manual triggering needed. A few effects that give attack-roll disadvantage or spend a reaction need midi-qol to be enforced automatically. See Compatibility Notes.
+Runes activate when the item is equipped (and attuned if required). A weapon with runes on it is marked Magical so its own attacks count as magical too. Effects fire through Foundry's hooks, so no macros or manual triggering needed. A few effects that give attack-roll disadvantage or take away a bonus action or reaction need midi-qol to be enforced automatically. See Compatibility Notes.
+
+If your table would rather roll and apply rune effects by hand, set **Rune Automation** to **Chat cards**. Each rune then posts its rule to chat with buttons for its rolls and for what it would do, and nothing changes until someone presses one.
 
 GMs and Assistant GMs can also build their own power runes and combos in the **Runeforge** window. Custom runes appear in the same pickers and run on the same automation engine as the built-in ones. See the Runeforge section below.
 
@@ -31,8 +33,9 @@ GMs and Assistant GMs can also build their own power runes and combos in the **R
 ## Features
 
 - **18 power runes** across melee weapons, ranged weapons, and armor; each with distinct combat effects that fire automatically on hits, crits, and turn events
+- **Chat cards** - an optional mode where a rune posts its rule to chat with buttons to roll its dice and apply the results. The player who owns a creature rolls and applies for it, and a GM can press anything
 - **6 combo runes** that appear when all 3 power slots form a matched trio. The combo slot animates into existence with a forge effect and its own unique glyph & tooltip 
-- **Runeforge** - build custom power runes from 15 triggers, an optional saving throw gate, use limits, and an ordered action list; custom runes run on the same engine as the built-in ones, and duplicating a core rune yields a mechanically identical, fully editable copy
+- **Runeforge** - build custom power runes from 15 triggers, an optional saving throw gate, use limits, and an ordered action list; custom runes run on the same engine as the built-in ones, and duplicating a core rune yields a fully editable copy
 - **Custom combos** - define your own three rune trios and remove the saving throw from member runes while the trio is socketed
 - **Import and export** - share custom runes and combos as JSON files; imports are validated entry by entry
 - **Cursed runes** - optionally conceal a custom rune's name and effect from players until the item is identified
@@ -78,7 +81,7 @@ Ember Surge, Rift Break, Crystal Anchor, Blight Field, Ironwall, Morrain's Resol
 | Requirement | Version |
 |-------------|---------|
 | Foundry VTT | 12+ |
-| D&D 5e System | 4.1.0 - 6.x |
+| D&D 5e System | 4.1.0 - 6.1 |
 
 ---
 
@@ -114,9 +117,9 @@ Ember Surge, Rift Break, Crystal Anchor, Blight Field, Ironwall, Morrain's Resol
 The Runeforge is the custom rune builder, available to GMs and Assistant GMs. It opens from any of these:
 
 - The hammer icon in the Solvarian Runecraft panel header
-- The keybinding (Ctrl+Shift+R by default, remappable)
+- The keybinding (Ctrl+Alt+R by default, remappable)
 
-A custom rune is assembled from five parts: identity (name, category, color, glyph; picked from a palette or imported from an SVG file), a trigger (when it fires), an optional saving throw gate, a use limit, and an ordered list of actions (what it does, and to whom). The live preview shows the generated rune description as you build. Core runes appear in the Runeforge library as locked entries that can never be edited, but Duplicate produces a mechanically identical copy (same trigger, save, use limit, and actions) ready to tweak. The specialized core mechanics (Brand, Contagion, Ally Dash, Guardian Rush, Passive AC) are also available as building blocks for runes made from scratch.
+A custom rune is assembled from five parts: identity (name, category, color, glyph; picked from a palette or imported from an SVG file), a trigger (when it fires), an optional saving throw gate, a use limit, and an ordered list of actions (what it does, and to whom). The live preview shows the generated rune description as you build. Core runes appear in the Runeforge library as locked entries that can never be edited, but Duplicate produces a copy with the same trigger, save, use limit, and actions, ready to tweak. The specialized core mechanics (Brand, Contagion, Ally Dash, Guardian Rush, Passive AC) are also available as building blocks for runes made from scratch.
 
 Custom combos work the same way: pick any three runes of one category, name the combo, and optionally remove the saving throw from member runes while the trio is socketed.
 
@@ -129,6 +132,8 @@ Everything is stored in the world and can be exported to JSON and imported into 
 | Setting | Description |
 |---------|-------------|
 | Minimum Role to Edit Runes | Lowest user role that can assign runes. Defaults to Game Master. |
+| Rune Automation | Automatic resolves runes as they trigger. Chat cards posts each rune's rule to chat with buttons to roll and apply. Defaults to Automatic. |
+| Describe untargeted rune attacks | A runed weapon attack with no target still posts a chat card. In Automatic it says what the runes would have done, with the dice rolled. In Chat cards it waits for you to target the creature. Defaults to on. |
 | Compendium Cache | Manage the feat/spell index used by the legacy picker. |
 | Rune Presets | Open the preset manager to view and delete saved configurations. |
 
@@ -146,13 +151,14 @@ Everything is stored in the world and can be exported to JSON and imported into 
 
 - Vanguard's Guardian's Rush moves tokens and requires an active combat encounter.
 - Legacy grants add items directly to the actor's item list tagged with the source item's name.
-- Attack-roll disadvantage (Burntrace, Vanguard's Guardian's Rush, and the Crystal Anchor combo) uses a midi-qol flag. Without midi-qol those effects still show on the target as a reminder but the disadvantage isn't enforced. Crystal Anchor's ability-check disadvantage is handled by core dnd5e 4.3+ and doesn't need midi-qol. On 4.1 - 4.2 it's a reminder.
-- Mirageward's opportunity-attack denial and Wardpulse/Ironwall's bonus-action denial write midi-qol's action-economy flag (marking the reaction or bonus action as spent) and need midi-qol's action-economy enforcement turned on. Without midi-qol both still show on the target as a reminder for the table to apply.
-- Ashcloud (and the cloud spawned by the Blight Field combo) only rolls saves and applies poison damage for hostile NPC tokens. Allied and player tokens standing in the cloud are not affected by the automation.
-- Custom rune attack-roll disadvantage uses the same midi-qol flag as the built-in runes. The check disadvantage option is handled by core dnd5e 4.3+ and also writes the midi-qol flag.
-- Rune and combo damage is applied as a typed damage instance, so target resistance, vulnerability, and immunity apply the same as any other damage source.
-- The On Kill trigger attributes a kill to the last runic weapon that hit the target within the previous 60 seconds.
-- The Enemy Approach trigger fires once when an enemy enters 10 ft of the wearer and re-arms after they leave that radius.
+- Attack-roll disadvantage (Burntrace, Vanguard's Guardian's Rush, and the Crystal Anchor combo) uses a midi-qol flag. Without midi-qol those effects still show on the target as a reminder but the disadvantage isn't enforced. Crystal Anchor's ability-check disadvantage doesn't need midi-qol.
+- Wardpulse/Ironwall's bonus-action denial and a custom rune's Deny Reaction write midi-qol's action-economy flag (marking the bonus action or reaction as spent) and need midi-qol's action-economy enforcement turned on. Without midi-qol both still show on the target as a reminder for the table to apply. Mirageward's opportunity-attack denial is a reminder either way, so the target keeps its other reactions.
+- Ashcloud and the Blight Field cloud go after the enemies of whoever made them: a player's cloud hits hostile tokens, a monster's hits the party. Everyone caught when it appears saves separately against a single damage roll.
+- Custom rune attack-roll disadvantage uses the same midi-qol flag as the built-in runes. The check disadvantage option doesn't need midi-qol and writes its flag too.
+- Rune and combo damage goes through dnd5e with its type, so resistance, vulnerability and immunity count, and chat shows the damage dnd5e applied. On a critical hit, rune damage on the struck creature follows your dnd5e critical settings.
+- Speed effects slow every movement type a creature has, even one a grapple or another effect has at 0 for now. A Forge speed action can be set to walking only.
+- The On Kill trigger goes to the weapon whose damage dropped the target. When that can't be told, it goes to the last runed weapon that hit the target that turn, or within the last minute outside a fight.
+- The Enemy Approach trigger fires once when an enemy enters 10 ft of the wearer and re-arms after they leave that radius. It only fires during a combat the wearer is in.
 - The Ally Struck trigger and the Guardian Rush action (custom-rune equivalents of Vanguard's mechanic) require an active combat encounter, same as Vanguard itself.
 - The Ally Dash and Guardian Rush actions pathfind around blocked squares and other tokens, moving as close as possible if the ideal destination isn't reachable.
 - The in-sheet panel is titled **Solvarian Runecraft**.
@@ -189,6 +195,14 @@ Save an item's full rune configuration as a named preset, then load it onto any 
   <img src="assets/screenshots/SaveRunePreset.png" alt="Save Rune Preset dialog" width="400">
   <img src="assets/screenshots/LoadRunePreset.png" alt="Loading a saved preset onto a compatible item" width="400">
 </p>
+
+---
+
+## Languages
+
+The module is in English for now.
+
+The `lang` folder also has Español, Français, Português (Brasil), Русский, 日本語, 简体中文 and Հայերեն files. They're machine translated, so they stay switched off until a native speaker has checked them. If you can help with one, fix the file and send it through an issue or pull request.
 
 ---
 

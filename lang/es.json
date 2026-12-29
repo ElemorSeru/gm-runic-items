@@ -1,0 +1,1110 @@
+{
+  "gm-runic-items": {
+    "panel": {
+      "title": "Runología solvariana",
+      "power": "Poder rúnico",
+      "empowerment": "Potenciación rúnica",
+      "empowermentHint": "cada inscripción suma +1 a la característica elegida",
+      "legacy": "Legado rúnico",
+      "feat": "Dote",
+      "spell": "Conjuro"
+    },
+    "rarity": {
+      "Common": "Común",
+      "Uncommon": "Poco común",
+      "Rare": "Raro",
+      "VeryRare": "Muy raro",
+      "Legendary": "Legendario"
+    },
+    "picker": {
+      "title": "¿Qué objetivo?",
+      "intro": "{item} golpeó a más de un objetivo. Elige a cuál afectan sus runas.",
+      "away": "a {distance} {unit}",
+      "declined": "No se aplicó ningún efecto de runa de {item}.",
+      "remove": "Quitar",
+      "searchFeats": "Buscar dotes...",
+      "searchSpells": "Buscar conjuros...",
+      "loading": "Cargando datos de los compendios...",
+      "showingFirst": "Mostrando los primeros {limit} de {total} - escribe para filtrar",
+      "countAvailable": "{total} {type} disponibles",
+      "noMatch": "Ningún {type} coincide con \"{query}\"",
+      "typeFeats": "dotes",
+      "typeSpells": "conjuros",
+      "featInscribed": "Dote inscrita en este objeto.",
+      "spellInscribed": "Conjuro de nivel {level} inscrito en este objeto."
+    },
+    "notify": {
+      "legacyGranted": "Legado rúnico: \"{name}\" concedido a {actor}.",
+      "legacyEquipRequired": "Legado rúnico: \"{item}\" tiene que estar equipado para que la concesión surta efecto.",
+      "legacyAttuneRequired": "Legado rúnico: \"{item}\" tiene que estar equipado y sintonizado para que la concesión surta efecto.",
+      "grantedBy": "Concedido por {item}",
+      "cacheCleared": "[Runic Items] Caché de compendios vaciada.",
+      "cacheReady": "[Runic Items] Caché lista: {feats} dotes y {spells} conjuros en {packs} compendios."
+    },
+    "settings": {
+      "minRoleToEdit": {
+        "name": "Rol mínimo para editar runas",
+        "hint": "El rol de usuario más bajo que puede abrir los selectores de runas y asignar runas. Tienen acceso los roles de ese nivel o superior. Por ejemplo, elegir De confianza también da acceso a Asistente del GM y a GM. Por defecto, solo el GM."
+      },
+      "cacheInfo": {
+        "name": "Caché de compendios",
+        "hint": "Las dotes y los conjuros se indexan desde los compendios cargados la primera vez que se usan. Usa los botones de abajo para gestionar la caché a mano."
+      },
+      "cacheLabel": "Caché de compendios",
+      "clearCache": "Vaciar caché",
+      "refreshCache": "Actualizar caché",
+      "refreshing": "Actualizando...",
+      "cacheNotes": "Las dotes y los conjuros se indexan desde los compendios cargados la primera vez que se usan en cada sesión. Vaciar deja la caché vacía. Actualizar la vacía y la reconstruye desde los compendios cargados ahora.",
+      "automationMode": {
+        "name": "Automatización de runas",
+        "hint": "Automático resuelve las runas en cuanto se activan. Con Tarjetas de chat, cada runa publica su regla en el chat, con botones para tirar sus dados y aplicar los resultados.",
+        "auto": "Automático",
+        "cards": "Tarjetas de chat"
+      },
+      "narrateUntargeted": {
+        "name": "Describir ataques rúnicos sin objetivo",
+        "hint": "Publica una tarjeta en el chat cuando un ataque con un arma rúnica no tiene nada seleccionado como objetivo. Automático tira los dados y describe lo que habrían hecho sus runas, y Tarjetas de chat espera a que elijas el objetivo. Con un 1 natural no se publica nada."
+      },
+      "forgeWindowLabel": "Ventana de la Forja de runas",
+      "forgeWindowReset": "Restablecer tamaño",
+      "forgeWindowNotes": "Devuelve la Forja de runas a su tamaño predeterminado en el centro de la pantalla. Úsalo si la ventana queda demasiado grande o fuera de alcance.",
+      "forgeWindowDone": "Tamaño de la ventana de la Forja de runas restablecido."
+    },
+    "presets": {
+      "save": "Guardar preajuste",
+      "load": "Cargar preajuste",
+      "dialogTitle": "Guardar preajuste de runas",
+      "namePlaceholder": "Nombre del preajuste...",
+      "saved": "Preajuste \"{name}\" guardado.",
+      "applied": "Preajuste \"{name}\" aplicado.",
+      "deleted": "Preajuste \"{name}\" borrado.",
+      "empty": "No hay preajustes guardados para este tipo de objeto.",
+      "settingsTitle": "Preajustes de runas",
+      "settingsHint": "Mira y borra las configuraciones de runas guardadas.",
+      "delete": "Borrar",
+      "melee": "Cuerpo a cuerpo",
+      "ranged": "A distancia",
+      "armor": "Armadura",
+      "noneForCategory": "Aún no hay preajustes de {category}.",
+      "confirmDelete": "¿Borrar el preajuste \"{name}\"?",
+      "metaEmp": "Inscripciones de potenciación: {count}",
+      "metaFeat": "Dote inscrita",
+      "metaSpell": "Conjuro inscrito"
+    },
+    "combo": {
+      "label": "Combo",
+      "description": {
+        "ember-surge": "Con un crítico de Emberbrand, la grieta en la CA de Ruinmark se aplica a todos los ataques mientras el objetivo arde, y Forgebell llama a la vez a todos los aliados cercanos.",
+        "rift-break": "Cuando Stonecleft acierta, Sandgrasp se activa sin tirada de salvación y Mirageward protege a todo el grupo de los ataques de oportunidad durante la ronda.",
+        "crystal-anchor": "El tirón de Undertow activa Sandhold automáticamente y deja la velocidad en cero, mientras la desorientación de Burntrace se extiende a todas las pruebas de característica.",
+        "blight-field": "La nube de Ashcloud sigue al objetivo infectado cuando se mueve. Todo el que esté en la nube pierde la cobertura y la invisibilidad.",
+        "ironwall": "El empujón de Emberveil activa Wardpulse sin tirada de salvación, y la bonificación a la CA de Forgeshield se extiende a todos los aliados a {radius} {unit} o menos.",
+        "morrains-resolve": "La Carga del guardián pasa a ser una acción gratuita, una vez por ronda. El defensor corre a proteger a sus aliados sin gastar su reacción."
+      }
+    },
+    "crack": {
+      "statOverCap": "{stats} por encima del máximo (30)",
+      "featMissing": "La dote ya no está en los compendios",
+      "spellMissing": "El conjuro ya no está en los compendios",
+      "featDuplicate": "Dote ya concedida por {item}",
+      "spellDuplicate": "Conjuro ya concedido por {item}"
+    },
+    "combat": {
+      "emberveil": {
+        "pushed": "Emberveil de {target} repele a {attacker} {distance} {unit} y no puede volver a entrar en su espacio."
+      },
+      "forgeshield": {
+        "allies": "Los aliados a {radius} {unit} o menos de {target} ganan +2 a la CA durante 2 rondas gracias a Forgeshield."
+      },
+      "wardpulse": {
+        "blocked": "{attacker} falla la tirada de salvación de CON y pierde su acción adicional.",
+        "resisted": "{attacker} resiste Wardpulse."
+      },
+      "vanguard": {
+        "dialogTitle": "Vanguard - Carga del guardián",
+        "dialogContent": "<p>{actor}: ¿usar la Carga del guardián para proteger a {ally}?</p>",
+        "dialogFreeAction": "<p>{actor}: ¿usar la Carga del guardián (acción gratuita) para proteger a {ally}?</p>",
+        "noPosition": "{actor} no encontró una posición adyacente válida.",
+        "rushed": "{actor} corre a proteger a {ally}. {attacker} tiene desventaja en todos sus ataques hasta el final de la ronda.",
+        "partial": "{actor} corre hacia {ally} pero no llega a tiempo. {attacker} no sufre penalización."
+      },
+      "stonewarden": {
+        "flared": "La runa Stonewarden de {name} se enciende al quedar ensangrentado y le devuelve {total} PG.",
+        "prone": "Stonewarden late cuando {name} queda derribado estando ensangrentado y le devuelve {total} PG."
+      },
+      "ashenmantle": {
+        "erupted": "Ashen Mantle de {name} estalla. Gana resistencia a todo el daño y no puede ser movido ni derribado esta ronda."
+      },
+      "stonecleft": {
+        "pushed": "Stonecleft empuja a {target} {distance} {unit} y lo deja tambaleándose.",
+        "resisted": "{target} resiste Stonecleft.",
+        "autofail": "Un golpe crítico de Stonecleft lanza a {target} {distance} {unit} hacia atrás."
+      },
+      "mirageward": {
+        "active": "Mirageward titila alrededor de {target}. No puede hacer ataques de oportunidad hasta el siguiente turno de {attacker}."
+      },
+      "emberbrand": {
+        "ignited": "{target} queda marcado con fuego de ascuas. {actor} y sus aliados infligen {die} de daño de {dtype} adicional cada vez que lo golpeen, hasta el siguiente turno de {actor}.",
+        "tick": "{name} recibe {total} de daño de {dtype} adicional por Emberbrand."
+      },
+      "sandgrasp": {
+        "seized": "Un agarre del desierto atrapa a {target}. Su velocidad se reduce en {penalty} {unit}.",
+        "resisted": "{target} resiste Sandgrasp."
+      },
+      "ruinmark": {
+        "cracked": "Ruinmark agrieta la guardia de {target}. CA -2 durante {rounds} rondas."
+      },
+      "forgebell": {
+        "rang": "Forgebell suena. {ally} puede usar su reacción para moverse hasta {distance} {unit} hacia el objetivo.",
+        "moved": "Forgebell suena. {ally} se mueve automáticamente {distance} {unit} hacia {target}, y a {ally} aún le quedan {remaining} {unit} del movimiento de reacción.",
+        "blocked": "Forgebell suena, pero {ally} no tiene camino libre hacia {target}. Le quedan los {distance} {unit} completos del movimiento de reacción.",
+        "dialogTitle": "Forgebell - Reacción",
+        "anAlly": "un aliado",
+        "noAllies": "ningún aliado a su alcance",
+        "nearbyAllies": "aliados cercanos"
+      },
+      "burntrace": {
+        "marked": "Burntrace marca a {target}, que tiene desventaja en sus ataques durante 1 ronda."
+      },
+      "sandhold": {
+        "held": "Sandhold reduce el movimiento de {target} en {penalty} {unit}."
+      },
+      "ashcloud": {
+        "erupted": "Ashcloud estalla. Los enemigos del atacante en la nube deben superar una tirada de salvación o quedar envenenados.",
+        "failed": "{name} falla la tirada de salvación y recibe {total} de daño de veneno."
+      },
+      "undertow": {
+        "pulled": "Undertow arrastra a {target} {distance} {unit} hacia {actor}."
+      },
+      "scorcheye": {
+        "stripped": "Scorcheye le quita a {target} lo que lo oculta. No puede usar cobertura ni invisibilidad hasta tu siguiente turno."
+      },
+      "wasteblight": {
+        "poisoned": "Wasteblight infecta a {target}. Los enemigos del atacante que terminen su turno a su lado corren el riesgo de contagiarse de la corrupción.",
+        "spread": "{name} falla la tirada de salvación y recibe {total} de daño de veneno porque Wasteblight se extiende.",
+        "resisted": "{name} resiste la propagación de Wasteblight."
+      },
+      "noGm": "No se pudieron ejecutar las runas. Tiene que haber un GM conectado."
+    },
+    "effects": {
+      "emberveilBlocked": "Repelido por Emberveil. No puede entrar en el espacio de {target} hasta el principio de su siguiente turno.",
+      "wardpulseBlock": "Wardpulse bloquea la acción adicional hasta el final de su siguiente turno.",
+      "forgeshield": "CA aumentada en 2 durante 2 rondas por el aura de Forgeshield.",
+      "vanguardDisadvantage": "Desventaja en todas las tiradas de ataque hasta el final de la ronda por la Carga del guardián.",
+      "stonecleft": "La velocidad de movimiento se reduce a la mitad durante 1 ronda por Stonecleft.",
+      "mirageward": "No puede hacer ataques de oportunidad hasta el principio del siguiente turno de {attacker} por Mirageward.",
+      "miragewardParty": "A salvo de ataques de oportunidad hasta el principio del siguiente turno de {attacker} por Mirageward.",
+      "ruinmark": "CA reducida en 2 durante {rounds} ronda(s) por Ruinmark.",
+      "emberbranded": "Marcado por Emberbrand. Quien lo marcó y sus aliados infligen {die} de daño de {dtype} adicional cada vez que golpean a esta criatura.",
+      "sandgrasp": "Velocidad de movimiento reducida en {penalty} {unit} por Sandgrasp.",
+      "burntrace": "Marcado por Burntrace. Desventaja en las tiradas de ataque durante 1 ronda.",
+      "burntraceAnchored": "Marcado por Burntrace. Desventaja en las tiradas de ataque y en las pruebas de característica durante 1 ronda.",
+      "sandhold": "Velocidad de movimiento reducida en {penalty} {unit} por Sandhold.",
+      "sandholdAnchored": "Velocidad de movimiento reducida a 0 por Sandhold (anclado).",
+      "scorcheye": "Scorcheye le quitó lo que lo oculta. No puede beneficiarse de cobertura ni invisibilidad hasta el principio del siguiente turno de {attacker}.",
+      "scorcheyeBlightField": "Scorcheye le quitó lo que lo oculta mientras está en el campo infectado. No puede beneficiarse de cobertura ni invisibilidad.",
+      "wasteblight": "Infectado por Wasteblight y envenenado. Los enemigos de quien lo infectó corren el riesgo de contagiarse de la corrupción si terminan su turno a su lado.",
+      "ashenmantleResistance": "Resistencia a todos los tipos de daño durante 1 ronda por Ashen Mantle.",
+      "ashenmantleImmovable": "No puede ser movido, empujado ni derribado durante 1 ronda por Ashen Mantle.",
+      "armorAc": "CA aumentada en {bonus} por la Guarda rúnica."
+    },
+    "common": {
+      "close": "Cerrar",
+      "cancel": "Cancelar",
+      "confirm": "Confirmar"
+    },
+    "effectNames": {
+      "emberveilBlocked": "Bloqueado por Emberveil",
+      "bonusActionBlocked": "Acción adicional bloqueada",
+      "forgeshield": "Forgeshield",
+      "vanguardDisadvantage": "Desventaja por la Carga del guardián",
+      "stonecleft": "Tambaleante (Stonecleft)",
+      "mirageward": "Mirageward",
+      "miragewardParty": "Mirageward (grupo)",
+      "ruinmark": "Ruinmark (CA agrietada)",
+      "emberbranded": "Emberbranded",
+      "sandgrasp": "Sandgrasp",
+      "burntrace": "Burntrace",
+      "burntraceAnchored": "Burntrace (anclado)",
+      "sandhold": "Sandhold",
+      "sandholdAnchored": "Sandhold (anclado)",
+      "scorcheye": "Scorcheye",
+      "scorcheyeBlightField": "Scorcheye (Blight Field)",
+      "wasteblight": "Wasteblight",
+      "ashenmantle": "Ashen Mantle",
+      "ashenmantleImmovable": "Ashen Mantle (inamovible)",
+      "armorAc": "Guarda rúnica ({item})",
+      "empowerment": "Potenciación rúnica ({item})"
+    },
+    "saves": {
+      "wardpulse": "Wardpulse (CD {dc})",
+      "wardpulseNoDc": "Wardpulse",
+      "stonecleft": "Stonecleft (CD {dc})",
+      "stonecleftNoDc": "Stonecleft",
+      "sandgrasp": "Sandgrasp (CD {dc})",
+      "sandgraspNoDc": "Sandgrasp",
+      "ashcloud": "Ashcloud (CD {dc})",
+      "ashcloudNoDc": "Ashcloud",
+      "wasteblight": "Propagación de Wasteblight (CD {dc})",
+      "wasteblightNoDc": "Propagación de Wasteblight"
+    },
+    "engine": {
+      "saveFlavor": "{rune} (CD {dc})",
+      "saveFlavorNoDc": "{rune}",
+      "resisted": "{name} resiste {rune}.",
+      "pushed": "{name} es empujado {distance} {unit}.",
+      "pulled": "{name} es arrastrado {distance} {unit}.",
+      "moveBlocked": "{name} no puede moverse. No hay camino libre.",
+      "damaged": "{name} recibe {total} de daño de {type}.",
+      "damagedHalf": "{name} recibe {total} de daño de {type} (a la mitad por la tirada de salvación).",
+      "healed": "{name} recupera {total} PG.",
+      "tempHp": "{name} gana {total} PG temporales.",
+      "status": "{name} queda {status}.",
+      "reminder": "{name}: {text}.",
+      "cloud": "{rune} deja una nube persistente en el punto de impacto.",
+      "cloudTick": "{name} falla la tirada de salvación y recibe {total} de daño dentro de la nube de {rune}.",
+      "cloudTickTyped": "{name} falla la tirada de salvación y recibe {total} de daño de {dtype} dentro de la nube de {rune}.",
+      "light": "{name} emite luz brillante en un radio de {radius} {unit}.",
+      "lightDesc": "Emite luz brillante por {rune}.",
+      "statAcBonus": "{name} gana +2 a la CA.",
+      "statAcBonusDesc": "CA aumentada en 2 por {rune}.",
+      "statAcPenalty": "La CA de {name} se reduce en 2.",
+      "statAcPenaltyDesc": "CA reducida en 2 por {rune}.",
+      "statSpeedPenalty": "La velocidad de {name} se reduce en {penalty} {unit}.",
+      "statSpeedPenaltyDesc": "Velocidad de movimiento reducida en {penalty} {unit} por {rune}.",
+      "statSpeedPenaltyWalk": "La velocidad caminando de {name} se reduce en {penalty} {unit}.",
+      "statSpeedPenaltyWalkDesc": "Velocidad caminando reducida en {penalty} {unit} por {rune}.",
+      "statSpeedHalf": "El movimiento de {name} se reduce a la mitad.",
+      "statSpeedHalfDesc": "Velocidad de movimiento a la mitad por {rune}.",
+      "statSpeedHalfWalk": "La velocidad caminando de {name} se reduce a la mitad.",
+      "statSpeedHalfWalkDesc": "Velocidad caminando a la mitad por {rune}.",
+      "statSpeedZero": "La velocidad de {name} se reduce a 0.",
+      "statSpeedZeroDesc": "Velocidad de movimiento reducida a 0 por {rune}.",
+      "statSpeedZeroWalk": "La velocidad caminando de {name} se reduce a 0.",
+      "statSpeedZeroWalkDesc": "Velocidad caminando reducida a 0 por {rune}.",
+      "statDisadvAttack": "{name} tiene desventaja en las tiradas de ataque.",
+      "statDisadvAttackDesc": "Desventaja en las tiradas de ataque por {rune}.",
+      "statInitAdv": "{name} tira la iniciativa con ventaja.",
+      "statInitAdvDesc": "Ventaja en la iniciativa por {rune}.",
+      "statResistAll": "{name} gana resistencia a todo el daño.",
+      "statResistAllDesc": "Resistencia a todos los tipos de daño por {rune}.",
+      "statDisadvCheck": "{name} tiene desventaja en las pruebas de característica.",
+      "statDisadvCheckDesc": "Desventaja en las pruebas de característica por {rune}.",
+      "lastsRound": "Dura 1 ronda.",
+      "lastsRounds": "Dura {rounds} rondas.",
+      "brand": "{name} queda marcado: los golpes de {by} y sus aliados infligen {die} de daño adicional.",
+      "brandTyped": "{name} queda marcado: los golpes de {by} y sus aliados infligen {die} de daño de {dtype} adicional.",
+      "brandDesc": "Los golpes de {by} y sus aliados contra esta criatura infligen {die} de daño adicional ({rune}).",
+      "brandDescTyped": "Los golpes de {by} y sus aliados contra esta criatura infligen {die} de daño de {dtype} adicional ({rune}).",
+      "brandTick": "{name} recibe {total} de daño adicional por {rune}.",
+      "brandTickTyped": "{name} recibe {total} de daño de {dtype} adicional por {rune}.",
+      "contagion": "{name} se vuelve contagioso.",
+      "contagionDesc": "Las criaturas que terminan su turno junto a esta criatura deben superar una tirada de salvación o quedar afectadas ({rune}).",
+      "contagionWhileDesc": "Mientras esta criatura está {status}, las criaturas que terminan su turno junto a ella deben superar una tirada de salvación o quedar afectadas ({rune}).",
+      "contagionSpread": "{rune} afecta a {name}, que recibe {total} de daño.",
+      "contagionSpreadTyped": "{rune} afecta a {name}, que recibe {total} de daño de {dtype}.",
+      "contagionResisted": "{name} resiste {rune}.",
+      "allyDashNone": "La runa llama, pero no hay ningún aliado a su alcance para responder (hasta {distance} {unit}).",
+      "allyDashPick": "Elige un aliado que se mueva hasta {distance} {unit} hacia el objetivo.",
+      "allyDashMoved": "{ally} se mueve {distance} {unit} hacia {target}.",
+      "allyDashBlocked": "{ally} no encuentra camino hacia {target} (hasta {distance} {unit}).",
+      "guardianRushConfirm": "{actor}: ¿usar tu reacción para correr al lado de {ally}?",
+      "guardianRushNoPath": "{name} no puede llegar a una posición adyacente al aliado.",
+      "guardianRushPartial": "{name} corre hacia {ally} pero no llega a su lado.",
+      "guardianRush": "{name} corre al lado de {ally}. {attacker} tiene desventaja en sus ataques durante 1 ronda.",
+      "misconfigured": "{name} está mal configurada y se omitió. Abre la Forja de runas para arreglarla.",
+      "statDenyBonus": "{name} pierde su acción adicional.",
+      "statDenyReaction": "{name} pierde su reacción.",
+      "statDenyBonusDesc": "Acción adicional anulada por {rune}.",
+      "statDenyReactionDesc": "Reacción anulada por {rune}.",
+      "statImmovable": "{name} no puede ser movido ni derribado.",
+      "statImmovableDesc": "No puede ser movido ni derribado por {rune}.",
+      "teleportToward": "{name} se teletransporta {distance} {unit} más cerca.",
+      "teleportAway": "{name} se teletransporta {distance} {unit} más lejos.",
+      "teleportBlocked": "{name} no puede teletransportarse. No hay ningún espacio visible en esa dirección."
+    },
+    "runeforge": {
+      "title": "Forja de runas",
+      "openTitle": "Abrir la Forja de runas",
+      "keybind": "Abrir la Forja de runas",
+      "missingRune": "Runa desconocida",
+      "missingRuneDesc": "La definición de esta runa no está disponible en este mundo. Vuelve a importarla o vacía la ranura.",
+      "cursedName": "Runa sin identificar",
+      "cursedDesc": "Sus marcas se resisten a ser leídas.",
+      "tabs": {
+        "library": "Biblioteca de runas",
+        "editor": "Editor de runas",
+        "combo": "Editor de combos"
+      },
+      "lib": {
+        "new": "+ Forjar runa nueva",
+        "import": "Importar JSON",
+        "export": "Exportar todo",
+        "coreMelee": "Básicas - Cuerpo a cuerpo",
+        "coreRanged": "Básicas - A distancia",
+        "coreArmor": "Básicas - Armadura",
+        "empty": "Aún no hay nada.",
+        "core": "Básica",
+        "customBadge": "Personalizada",
+        "confirmDelete": "¿Borrar la runa \"{name}\"? Los objetos que la usen mostrarán una ranura de runa desconocida.",
+        "deleted": "Runa \"{name}\" borrada.",
+        "saved": "Runa \"{name}\" forjada.",
+        "importResult": "Se importaron {runes} runas y {combos} combos.",
+        "importErrors": "Se omitieron algunas entradas: {errors}",
+        "exportDone": "Runas personalizadas exportadas a un archivo JSON.",
+        "customMelee": "Propias - Cuerpo a cuerpo",
+        "customRanged": "Propias - A distancia",
+        "customArmor": "Propias - Armadura",
+        "collapseAll": "Contraer todo",
+        "expandAll": "Expandir todo",
+        "filterAll": "Todas",
+        "filterCustom": "Personalizadas",
+        "filterCore": "Básicas"
+      },
+      "locked": {
+        "text": "Esta es una runa básica. Viene con el módulo y no se puede editar. Duplícala para usarla como punto de partida.",
+        "duplicate": "Duplicar",
+        "copySuffix": "(copia)",
+        "new": "Crear una nueva"
+      },
+      "step": {
+        "identity": "Identidad",
+        "trigger": "Activador",
+        "save": "Tirada de salvación",
+        "limit": "Límite de usos",
+        "actions": "Acciones - se ejecutan de arriba abajo"
+      },
+      "identity": {
+        "namePh": "Nombre de la runa...",
+        "browse": "Buscar archivo SVG...",
+        "cursed": "Maldita - oculta el nombre y el efecto reales de la runa hasta que se identifique el objeto",
+        "cursedShort": "Maldita",
+        "passiveAc": "CA pasiva - da la bonificación a la CA por rareza mientras está equipada"
+      },
+      "trigger": {
+        "onHit": {
+          "name": "Al impactar",
+          "desc": "Se activa cada vez que el ataque de esta arma impacta."
+        },
+        "onCrit": {
+          "name": "Con un crítico",
+          "desc": "Solo se activa con un golpe crítico."
+        },
+        "whenStruck": {
+          "name": "Al ser golpeado",
+          "desc": "Se activa cuando un ataque cuerpo a cuerpo golpea al portador."
+        },
+        "halfHp": {
+          "name": "Ensangrentado",
+          "desc": "Se activa cuando el daño deja al portador ensangrentado, con la mitad de sus PG o menos salvo que tu mundo lo cambie."
+        },
+        "turnStart": {
+          "name": "Aura al empezar el turno",
+          "desc": "Se activa al principio del turno del dueño y afecta a las criaturas a {radius} {unit} o menos."
+        },
+        "onMiss": {
+          "name": "Al fallar",
+          "desc": "Se activa cuando el ataque de esta arma falla."
+        },
+        "onKill": {
+          "name": "Al matar",
+          "desc": "Se activa cuando esta arma deja a un objetivo a 0 PG."
+        },
+        "onSpellCast": {
+          "name": "Al lanzar un conjuro",
+          "desc": "Se activa cuando quien la empuña lanza un conjuro."
+        },
+        "whenMissed": {
+          "name": "Al ser fallado",
+          "desc": "Se activa cuando un ataque cuerpo a cuerpo falla contra el portador."
+        },
+        "concBreak": {
+          "name": "Fin de la concentración",
+          "desc": "Se activa cuando termina la concentración del portador."
+        },
+        "proximity": {
+          "name": "Enemigo cerca",
+          "desc": "Se activa en combate cuando un enemigo se acerca por primera vez a {radius} {unit} o menos del portador."
+        },
+        "combatStart": {
+          "name": "Inicio del combate",
+          "desc": "Se activa una vez para el dueño cuando empieza el combate."
+        },
+        "turnEnd": {
+          "name": "Aura al acabar el turno",
+          "desc": "Se activa al final del turno del dueño y afecta a las criaturas a {radius} {unit} o menos."
+        },
+        "allyStruck": {
+          "name": "Aliado golpeado",
+          "desc": "Se activa para el portador cuando un aliado en combate recibe un ataque cuerpo a cuerpo."
+        },
+        "whenProne": {
+          "name": "Al quedar derribado",
+          "desc": "Se activa cuando el portador queda derribado."
+        }
+      },
+      "save": {
+        "enable": "Una tirada de salvación puede resistir esta runa",
+        "who": "Quién tira la salvación",
+        "ability": "Característica",
+        "dc": "CD",
+        "critAuto": "Los golpes críticos hacen fallar la tirada de salvación automáticamente"
+      },
+      "who": {
+        "target": "El objetivo golpeado",
+        "attacker": "El atacante",
+        "self": "Quien la empuña",
+        "selfArmor": "El portador",
+        "allies": "Aliados al alcance",
+        "enemies": "Enemigos al alcance",
+        "area": "Criaturas en el área"
+      },
+      "limit": {
+        "none": "Ilimitado",
+        "round": "Una vez por ronda",
+        "combat": "Una vez por combate",
+        "rest": "Una vez por descanso",
+        "lands": "Una tirada de salvación superada no lo gasta"
+      },
+      "act": {
+        "add": "+ Añadir acción",
+        "applies": "Se aplica a",
+        "onSave": "Si supera la salvación",
+        "negate": "Se anula",
+        "half": "A la mitad",
+        "full": "Se aplica siempre",
+        "remove": "Borrar",
+        "radius": "Radio",
+        "feet": "{value} {unit}",
+        "duration": "Duración",
+        "rounds": "{rounds} r",
+        "roundsDie": "Dado de rareza",
+        "affects": "Afecta a",
+        "immediate": "Estalla nada más colocarse",
+        "status": "Estado si falla la salvación",
+        "statusNone": "Ninguno",
+        "distance": "Distancia",
+        "direction": "Dirección",
+        "effect": "Efecto",
+        "speeds": "Velocidades",
+        "mode": "Modo",
+        "damageType": "Tipo de daño",
+        "damageTypeNone": "Ninguno",
+        "condition": "Estado",
+        "dieRange": {
+          "damage": "{min} - {max} de daño",
+          "healing": "{min} - {max} PG curados",
+          "tempHp": "{min} - {max} PG temporales",
+          "cloudDamage": "{min} - {max} de daño cada ronda",
+          "rounds": "{min} - {max} rondas"
+        },
+        "die": "Cambiar dado",
+        "diePlaceholder": "Valor del dado",
+        "dieDefault": "Usa el dado de rareza del objeto",
+        "dieInvalid": "No es una fórmula de dados válida",
+        "dieWarn": "Puede sacar hasta {max}, bastante más que el {ceiling} habitual. Comprueba que es lo que quieres.",
+        "dieRangeDistance": "{min} - {max} {unit}",
+        "durationDie": "Cambiar duración"
+      },
+      "action": {
+        "move": {
+          "label": "Empujar / atraer ficha"
+        },
+        "stat": {
+          "label": "Modificar estadística"
+        },
+        "damage": {
+          "label": "Daño / curación"
+        },
+        "status": {
+          "label": "Aplicar estado"
+        },
+        "reminder": {
+          "label": "Efecto recordatorio"
+        },
+        "cloud": {
+          "label": "Nube persistente"
+        },
+        "light": {
+          "label": "Luz en la ficha"
+        },
+        "teleport": {
+          "label": "Teletransporte"
+        },
+        "brand": {
+          "label": "Marca"
+        },
+        "contagion": {
+          "label": "Contagio"
+        },
+        "allyDash": {
+          "label": "Carrera del aliado"
+        },
+        "guardianRush": {
+          "label": "Carga del guardián"
+        }
+      },
+      "opt": {
+        "move": {
+          "away": "Empujar lejos",
+          "toward": "Atraer hacia"
+        },
+        "stat": {
+          "acBonus": "CA +2",
+          "acPenalty": "CA -2",
+          "speedPenalty": "Penalización a la velocidad",
+          "speedHalf": "Velocidad a la mitad",
+          "speedZero": "Velocidad 0",
+          "disadvAttack": "Desv. en ataques",
+          "tempHp": "PG temporales",
+          "resistAll": "Resistir todo",
+          "initAdv": "Ventaja en iniciativa",
+          "disadvCheck": "Desv. en pruebas",
+          "denyBonus": "Anular acción adicional",
+          "denyReaction": "Anular reacción",
+          "immovable": "No se puede mover"
+        },
+        "damage": {
+          "damage": "Daño",
+          "heal": "Curación"
+        },
+        "affects": {
+          "all": "Todas las criaturas",
+          "enemies": "Solo enemigos",
+          "allies": "Solo aliados"
+        },
+        "teleport": {
+          "away": "Teletransportarse lejos",
+          "toward": "Teletransportarse cerca"
+        },
+        "speeds": {
+          "all": "Todas las velocidades",
+          "walk": "Solo caminando"
+        }
+      },
+      "reminderPh": "Texto del recordatorio, p. ej. no puede hacer ataques de oportunidad...",
+      "cloudNote": "Se queda en el punto de impacto. Una criatura que empieza su turno dentro hace esta tirada de salvación o recibe el daño.",
+      "preview": {
+        "title": "Vista previa",
+        "locked": "BÁSICA (bloqueada)",
+        "forge": "Forjar runa",
+        "forged": "Forjada",
+        "export": "Exportar JSON",
+        "noActions": "Añade al menos una acción para definir lo que hace esta runa."
+      },
+      "svg": {
+        "title": "Importar glifo desde SVG",
+        "path": "Extraer trazos",
+        "silhouette": "Silueta teñida",
+        "pathNote": "Trazo que se puede recolorear y conserva la animación de dibujo. Mejor para iconos de líneas.",
+        "silhouetteNote": "Forma rellena teñida con el color de la runa. Funciona con dibujos complejos.",
+        "failed": "No se pudo leer ese SVG: {error}",
+        "pickImage": "Elige un archivo .svg."
+      },
+      "combo": {
+        "trio": "Elige el trío",
+        "identity": "Identidad del combo",
+        "existing": "Combos personalizados existentes",
+        "pickHint": "Elige tres runas de una misma categoría. El combo se activa cuando las tres comparten las ranuras de poder de un objeto.",
+        "complete": "Trío completo. Ponle nombre y fórjalo abajo.",
+        "namePh": "Nombre del combo...",
+        "descPh": "Qué cambia cuando el trío está engarzado junto...",
+        "skipSave": "Quitar la tirada de salvación de las runas del trío mientras el combo está activo",
+        "skipSaveFor": "{name} siempre acierta (sin tirada de salvación)",
+        "keepsExtra": "Acciones extra de su archivo: {count}. Siguen con el combo cuando lo forjes otra vez.",
+        "save": "Forjar combo",
+        "saved": "Combo \"{name}\" forjado.",
+        "edit": "Editar",
+        "confirmDelete": "¿Borrar el combo \"{name}\"?",
+        "empty": "Aún no hay combos personalizados.",
+        "issuesHead": "Aún no se puede forjar:",
+        "issueName": "Ponle nombre a este combo.",
+        "issueRunes": "Llena las tres ranuras con runas distintas de la misma categoría.",
+        "issueDescription": "Describe lo que pasa cuando este combo está engarzado.",
+        "issueOther": "{message}",
+        "category": "Categoría"
+      },
+      "err": {
+        "invalid": "No se puede forjar: {errors}"
+      },
+      "phrase": {
+        "listSep": ", ",
+        "listLast": " y ",
+        "sentence": {
+          "save": "{lead} {who} hace una tirada de salvación de {ability} CD {dc}.",
+          "saveOr": "{lead} {who} hace una tirada de salvación de {ability} CD {dc} o {effects}.",
+          "group": "{who} {effects}{suffix}.",
+          "lead": "{lead} {rest}"
+        },
+        "critAuto": "Con un golpe crítico, la tirada de salvación falla automáticamente.",
+        "onSaveHalf": " (a la mitad si supera la tirada de salvación)",
+        "onSaveFull": " pase lo que pase en la tirada de salvación",
+        "onSaveFail": " si falla la tirada de salvación",
+        "trigger": {
+          "onHit": "Al impactar,",
+          "onCrit": "Con un golpe crítico,",
+          "whenStruck": "Cuando un ataque cuerpo a cuerpo golpea al portador,",
+          "halfHp": "Cuando el portador queda ensangrentado,",
+          "turnStart": "Al principio del turno del dueño,",
+          "onMiss": "Cuando el ataque falla,",
+          "onKill": "Cuando el objetivo muere,",
+          "onSpellCast": "Cuando quien la empuña lanza un conjuro,",
+          "whenMissed": "Cuando un ataque cuerpo a cuerpo falla contra el portador,",
+          "concBreak": "Cuando termina la concentración del portador,",
+          "proximity": "Cuando un enemigo se acerca por primera vez a {radius} {unit} o menos del portador,",
+          "combatStart": "Cuando empieza el combate,",
+          "turnEnd": "Al final del turno del dueño,",
+          "allyStruck": "Cuando un ataque cuerpo a cuerpo golpea a un aliado,",
+          "whenProne": "Cuando el portador queda derribado,"
+        },
+        "limit": {
+          "round": "Una vez por ronda.",
+          "combat": "Una vez por combate.",
+          "rest": "Una vez por descanso.",
+          "lands": "Una tirada de salvación superada no lo gasta."
+        },
+        "who": {
+          "target": "el objetivo",
+          "attacker": "el atacante",
+          "self": "quien la empuña",
+          "selfArmor": "el portador",
+          "allies": "los aliados a {radius} {unit} o menos",
+          "enemies": "los enemigos a {radius} {unit} o menos",
+          "area": "cada criatura a {radius} {unit} o menos"
+        },
+        "action": {
+          "move": {
+            "away": "es empujado hasta {die}×{pip} {unit}",
+            "toward": "es arrastrado hasta {die}×{pip} {unit} hacia el punto de impacto"
+          },
+          "stat": {
+            "acBonus": "gana +2 a la CA",
+            "acPenalty": "ve reducida su CA en 2",
+            "speedPenalty": "ve reducida su velocidad en {die}×{pip} {unit}",
+            "speedPenaltyWalk": "ve reducida su velocidad caminando en {die}×{pip} {unit}",
+            "speedHalf": "ve reducido su movimiento a la mitad",
+            "speedHalfWalk": "ve reducida su velocidad caminando a la mitad",
+            "speedZero": "ve reducida su velocidad a 0",
+            "speedZeroWalk": "ve reducida su velocidad caminando a 0",
+            "disadvAttack": "tiene desventaja en las tiradas de ataque",
+            "tempHp": "gana {die} PG temporales",
+            "resistAll": "gana resistencia a todo el daño",
+            "initAdv": "tira la iniciativa con ventaja",
+            "disadvCheck": "tiene desventaja en las pruebas de característica",
+            "denyBonus": "pierde su acción adicional",
+            "denyReaction": "pierde su reacción",
+            "immovable": "no puede ser movido ni derribado"
+          },
+          "damage": "recibe {die} de daño de {type}",
+          "heal": "recupera {die} PG",
+          "status": "queda {status}",
+          "cloud": "Una nube de {radius} {unit} persiste en el punto de impacto durante {rounds} rondas. Una criatura que empieza su turno dentro debe superar una tirada de salvación de {ability} CD {dc} o recibir {die} de daño.",
+          "cloudOne": "Una nube de {radius} {unit} persiste en el punto de impacto durante 1 ronda. Una criatura que empieza su turno dentro debe superar una tirada de salvación de {ability} CD {dc} o recibir {die} de daño.",
+          "cloudTyped": "Una nube de {radius} {unit} persiste en el punto de impacto durante {rounds} rondas. Una criatura que empieza su turno dentro debe superar una tirada de salvación de {ability} CD {dc} o recibir {die} de daño de {type}.",
+          "cloudTypedOne": "Una nube de {radius} {unit} persiste en el punto de impacto durante 1 ronda. Una criatura que empieza su turno dentro debe superar una tirada de salvación de {ability} CD {dc} o recibir {die} de daño de {type}.",
+          "cloudStatus": " Si falla la tirada de salvación, además queda {status}.",
+          "light": "emite luz brillante en un radio de {radius} {unit} durante 1 ronda",
+          "teleport": {
+            "away": "se teletransporta hasta {radius} {unit} más lejos, a un espacio a la vista",
+            "toward": "se teletransporta hasta {radius} {unit} más cerca, a un espacio a la vista"
+          },
+          "brand": "queda marcado - cada golpe tuyo o de tus aliados contra él inflige {die} de daño adicional mientras dure la marca",
+          "brandTyped": "queda marcado - cada golpe tuyo o de tus aliados contra él inflige {die} de daño de {type} adicional mientras dure la marca",
+          "contagion": "se vuelve contagioso - las criaturas que terminan su turno a su lado deben superar una tirada de salvación de {ability} CD {dc} o quedar afectadas y recibir {die} de daño",
+          "contagionWhile": "se vuelve contagioso mientras está {status} - las criaturas que terminan su turno a su lado deben superar una tirada de salvación de {ability} CD {dc} o quedar afectadas y recibir {die} de daño",
+          "contagionTyped": "se vuelve contagioso - las criaturas que terminan su turno a su lado deben superar una tirada de salvación de {ability} CD {dc} o quedar afectadas y recibir {die} de daño de {type}",
+          "contagionWhileTyped": "se vuelve contagioso mientras está {status} - las criaturas que terminan su turno a su lado deben superar una tirada de salvación de {ability} CD {dc} o quedar afectadas y recibir {die} de daño de {type}",
+          "allyDash": "Un aliado cercano puede moverse de inmediato hasta {die}×{pip} {unit} hacia el objetivo.",
+          "guardianRush": "El portador puede usar su reacción para ponerse junto al aliado golpeado. Si llega, el atacante tiene desventaja en sus ataques durante 1 ronda."
+        },
+        "forRound": " durante 1 ronda",
+        "forRounds": " durante {rounds} rondas",
+        "forRoundsDie": " durante {die} rondas",
+        "passiveAc": "Da una bonificación pasiva a la CA según la rareza rúnica mientras está equipada."
+      },
+      "brandNote": "Marca al objetivo. Cada golpe posterior contra él inflige un dado de rareza de daño adicional mientras dure la marca.",
+      "contagionNote": "Las criaturas que terminan su turno junto al objetivo corren el riesgo de contagiarse del estado elegido.",
+      "guardianNote": "El portador puede usar su reacción para ponerse junto al aliado golpeado. Si llega, el atacante tiene desventaja en sus ataques.",
+      "tmpl": {
+        "mirageward": "No puede hacer ataques de oportunidad hasta el principio de tu siguiente turno.",
+        "scorcheye": "No puede beneficiarse de cobertura ni invisibilidad hasta el principio de tu siguiente turno.",
+        "emberveil": "No puede volver a entrar en tu espacio hasta el principio de su siguiente turno.",
+        "wardpulse": "Pierde su acción adicional hasta el final de su siguiente turno."
+      },
+      "issues": {
+        "head": "Aún no se puede forjar:",
+        "name": "Ponle nombre a esta runa.",
+        "actionsNone": "Añade al menos una acción.",
+        "reminderText": "La acción {index} (recordatorio) necesita su texto.",
+        "actionTrigger": "El objetivo o el tipo de la acción {index} ya no encaja con el activador actual.",
+        "trigger": "Elige un activador válido para esta categoría.",
+        "other": "{message}"
+      }
+    },
+    "UpdateCheck": {
+      "Title": "Actualizaciones de Runic Items",
+      "Tooltip": "Actualización disponible: {version}",
+      "ViewHistory": "Ver todo el historial en GitHub",
+      "NoNotes": "Esta versión no tiene notas.",
+      "Close": "Cerrar"
+    },
+    "migration": {
+      "warnFound": "[Runic Items] Hay {count} objeto(s) que usan una runa que ya no existe. Mira la consola para más detalles.",
+      "magicalMissed": "[Runic Items] No se pudieron marcar algunas armas rúnicas como mágicas. Recarga para volver a intentarlo.",
+      "attuneFirst": "[Runic Items] Estas armas ahora son mágicas, así que sus runas necesitan sintonización para funcionar: {names}"
+    },
+    "rune": {
+      "stonecleft": {
+        "description": "Al impactar, el objetivo hace una tirada de salvación de Fuerza CD 13 o es empujado {die}×{pip} {unit} y su movimiento se reduce a la mitad durante 1 ronda. Con un golpe crítico, falla la tirada de salvación automáticamente.",
+        "descriptionNoDc": "Al impactar, el objetivo hace una tirada de salvación de Fuerza o es empujado {die}×{pip} {unit} y su movimiento se reduce a la mitad durante 1 ronda. Con un golpe crítico, falla la tirada de salvación automáticamente."
+      },
+      "mirageward": {
+        "description": "Al impactar, el objetivo pierde la capacidad de hacer ataques de oportunidad hasta el principio de tu siguiente turno."
+      },
+      "emberbrand": {
+        "description": "Con un golpe crítico, el objetivo queda marcado con fuego de ascuas. Hasta el principio de tu siguiente turno, cada golpe tuyo o de tus aliados contra él inflige {die} de daño de fuego o radiante adicional, elegido al azar cuando se pone la marca."
+      },
+      "sandgrasp": {
+        "description": "Al impactar, el objetivo hace una tirada de salvación de Fuerza CD 15 o su velocidad se reduce en {die}×{pip} {unit} hasta el final de su siguiente turno.",
+        "descriptionNoDc": "Al impactar, el objetivo hace una tirada de salvación de Fuerza o su velocidad se reduce en {die}×{pip} {unit} hasta el final de su siguiente turno."
+      },
+      "ruinmark": {
+        "description": "Al impactar, la armadura del objetivo se agrieta. Su CA se reduce en 2 durante {die} rondas. Cualquier atacante aprovecha esta abertura."
+      },
+      "forgebell": {
+        "description": "Al impactar, la runa suena como una campana de forja. Un aliado a {radius} {unit} o menos puede usar su reacción para moverse hasta {die}×{pip} {unit} hacia el objetivo."
+      },
+      "burntrace": {
+        "description": "Al impactar, deja una marca chamuscada en el objetivo. Tiene desventaja en las tiradas de ataque durante 1 ronda."
+      },
+      "sandhold": {
+        "description": "Al impactar, la arena del desierto se endurece alrededor del objetivo. Su velocidad de movimiento se reduce en {die}×{pip} {unit} durante 1 ronda."
+      },
+      "ashcloud": {
+        "description": "Al impactar, una nube de ceniza de la grieta estalla en el punto de impacto y permanece 3 rondas. Tus enemigos en la nube deben superar una tirada de salvación de Constitución CD 14 o quedar envenenados y recibir {die} de daño de veneno, y otra vez cuando empiezan su turno dentro.",
+        "descriptionNoDc": "Al impactar, una nube de ceniza de la grieta estalla en el punto de impacto y permanece 3 rondas. Tus enemigos en la nube deben superar una tirada de salvación de Constitución o quedar envenenados y recibir {die} de daño de veneno, y otra vez cuando empiezan su turno dentro."
+      },
+      "undertow": {
+        "description": "Al impactar, la energía de la grieta arrastra al objetivo {die}×{pip} {unit} hacia ti."
+      },
+      "scorcheye": {
+        "description": "Al impactar, la claridad abrasadora del desierto le quita lo que lo oculta. El objetivo no puede beneficiarse de cobertura ni invisibilidad hasta el principio de tu siguiente turno."
+      },
+      "wasteblight": {
+        "description": "Al impactar, la corrupción de la grieta se extiende por el objetivo. Mientras el objetivo esté envenenado, tus enemigos que terminen su turno a su lado deben superar una tirada de salvación de Constitución CD 13 o quedar envenenados y recibir {die} de daño de veneno.",
+        "descriptionNoDc": "Al impactar, la corrupción de la grieta se extiende por el objetivo. Mientras el objetivo esté envenenado, tus enemigos que terminen su turno a su lado deben superar una tirada de salvación de Constitución o quedar envenenados y recibir {die} de daño de veneno."
+      },
+      "emberveil": {
+        "description": "Da una bonificación pasiva a la CA según la rareza rúnica. Cuando un ataque cuerpo a cuerpo te golpea, el atacante es empujado {die}×{pip} {unit} en línea recta y no puede volver a entrar en tu espacio hasta el principio de su siguiente turno."
+      },
+      "stonewarden": {
+        "description": "Cuando el portador queda ensangrentado, la runa se enciende y le devuelve {die} PG. También se enciende si el portador queda derribado estando ensangrentado. Una vez por combate."
+      },
+      "vanguard": {
+        "description": "Cuando un ataque cuerpo a cuerpo golpea a un aliado, el portador puede usar su reacción para ponerse junto a ese aliado. Si llega a su lado, el atacante tiene desventaja en todos sus ataques hasta el final de la ronda. Una vez por combate."
+      },
+      "wardpulse": {
+        "description": "Cuando un ataque cuerpo a cuerpo te golpea, el atacante hace una tirada de salvación de Constitución CD 14 o pierde su acción adicional hasta el final de su siguiente turno. Una vez por ronda.",
+        "descriptionNoDc": "Cuando un ataque cuerpo a cuerpo te golpea, el atacante hace una tirada de salvación de Constitución o pierde su acción adicional hasta el final de su siguiente turno. Una vez por ronda."
+      },
+      "forgeshield": {
+        "description": "Cuando un ataque cuerpo a cuerpo te golpea, los aliados a {radius} {unit} o menos del portador ganan +2 a la CA durante 2 rondas."
+      },
+      "ashenmantle": {
+        "description": "La primera vez que el portador queda ensangrentado, gana resistencia a todos los tipos de daño durante 1 ronda y no puede ser movido ni derribado mientras la resistencia esté activa. Una vez por descanso."
+      },
+      "ability": {
+        "str": {
+          "description": "Cada marca de Fuerza inscrita da +1 a la característica elegida."
+        },
+        "dex": {
+          "description": "Cada marca de Destreza inscrita da +1 a la característica elegida."
+        },
+        "con": {
+          "description": "Cada marca de Constitución inscrita da +1 a la característica elegida."
+        },
+        "int": {
+          "description": "Cada marca de Inteligencia inscrita da +1 a la característica elegida."
+        },
+        "wis": {
+          "description": "Cada marca de Sabiduría inscrita da +1 a la característica elegida."
+        },
+        "cha": {
+          "description": "Cada marca de Carisma inscrita da +1 a la característica elegida."
+        }
+      }
+    },
+    "validate": {
+      "notObject": "No es una definición de runa válida.",
+      "name": "El nombre es obligatorio (60 caracteres como máximo).",
+      "category": "La categoría tiene que ser cuerpo a cuerpo, a distancia o armadura.",
+      "color": "El color tiene que ser un valor hexadecimal válido.",
+      "glyph": "El glifo es obligatorio.",
+      "glyphMode": "El modo del glifo tiene que ser trazo o silueta.",
+      "glyphView": "La vista del glifo tiene que ser un viewBox de SVG válido.",
+      "passiveAcType": "La CA pasiva tiene que ser verdadero o falso.",
+      "passiveAcCategory": "La CA pasiva solo se aplica a las runas de armadura.",
+      "triggerUnknown": "Activador desconocido: {trigger}.",
+      "triggerCategory": "{trigger} no es válido para esta categoría.",
+      "saveType": "La tirada de salvación tiene que ser un objeto o estar vacía.",
+      "saveWho": "Quien hace la tirada de salvación tiene que ser el objetivo, el atacante o el propio portador.",
+      "saveWhoTrigger": "{who} no está disponible para este activador.",
+      "saveAbility": "La característica de la tirada de salvación no es válida.",
+      "saveDc": "La CD de la tirada de salvación tiene que estar entre 5 y 30.",
+      "saveCritType": "El fallo automático con crítico tiene que ser verdadero o falso.",
+      "usesPer": "El límite de usos tiene que ser ronda, combate o descanso.",
+      "usesLands": "La opción de tirada de salvación superada del límite de usos tiene que estar activada o desactivada.",
+      "actionsCount": "Añade entre 1 y 8 acciones.",
+      "actionType": "La acción {index} tiene un tipo desconocido.",
+      "actionKey": "La acción {index} necesita una clave.",
+      "actionTypeTrigger": "La acción {index} no está disponible para este activador.",
+      "actionRounds": "La duración de la acción {index} tiene que ser de 1 a 10 rondas.",
+      "actionRadius": "El radio de la acción {index} tiene que ser de {min} a {max} {unit}.",
+      "actionDc": "La CD de la acción {index} tiene que estar entre 5 y 30.",
+      "actionAbility": "La característica de salvación de la acción {index} no es válida.",
+      "actionStatus": "La acción {index} tiene un estado desconocido.",
+      "actionAffectsCloud": "Los objetivos de la acción {index} tienen que ser todos o enemigos.",
+      "actionImmediate": "La opción inmediata de la acción {index} tiene que ser verdadero o falso.",
+      "actionAffectsContagion": "Los objetivos de la acción {index} no son válidos.",
+      "actionTargetPoint": "La acción {index} tiene que apuntar a un punto.",
+      "actionTargetTrigger": "El objetivo de la acción {index} no es válido para este activador.",
+      "actionOnSave": "El resultado de la tirada de salvación de la acción {index} no es válido.",
+      "actionOnSaveHalf": "Solo las acciones de daño se pueden reducir a la mitad con una tirada de salvación.",
+      "actionDir": "La dirección de la acción {index} tiene que ser lejos o hacia.",
+      "actionStat": "La acción {index} tiene una opción de estadística desconocida.",
+      "actionSpeeds": "La acción {index} tiene una opción de velocidades desconocida.",
+      "actionKind": "La acción {index} tiene que ser daño o curación.",
+      "actionDtype": "La acción {index} tiene un tipo de daño desconocido.",
+      "actionText": "La acción {index} necesita su texto de recordatorio.",
+      "actionDieType": "La fórmula de dados de la acción {index} tiene que ser un texto de 40 caracteres como máximo.",
+      "actionDieFormula": "La fórmula de dados de la acción {index} ({die}) no es válida.",
+      "comboGlyph": "El glifo del combo es obligatorio.",
+      "comboRunesCount": "Elige exactamente 3 runas distintas.",
+      "comboRuneUnresolved": "La runa \"{id}\" ya no existe.",
+      "comboRuneCategory": "Las tres runas tienen que ser de la misma categoría.",
+      "comboSkipSaveFor": "La lista de las que siempre aciertan tiene que usar runas del trío.",
+      "comboExtraActions": "Añade 4 acciones extra como máximo.",
+      "comboDescription": "La descripción es obligatoria (400 caracteres como máximo).",
+      "actionDistance": "La distancia de teletransporte de la acción {index} tiene que ser una de {options} {unit}."
+    },
+    "store": {
+      "invalidJson": "JSON no válido: {message}",
+      "newerSchema": "Este archivo necesita una versión más nueva del módulo (esquema {fileVersion}, esta instalación admite hasta {maxSchema}).",
+      "emptyImport": "No hay runas ni combos en el archivo.",
+      "runeImportError": "Runa \"{name}\": {errors}",
+      "comboImportError": "Combo \"{name}\": {message}",
+      "trioCoreCombo": "Este trío ya forma un combo básico.",
+      "trioCustomCombo": "Este trío ya forma un combo personalizado."
+    },
+    "narrate": {
+      "header": "{item} no impactó en nada seleccionado como objetivo. Resuelve esto a mano:",
+      "saveGate": "{who} debe hacer una tirada de salvación de {ability} CD {dc}.",
+      "scripted": "{rune} se resuelve contra su objetivo.",
+      "teleport": {
+        "away": "{name} se teletransporta hasta {radius} {unit} más lejos.",
+        "toward": "{name} se teletransporta hasta {radius} {unit} más cerca."
+      },
+      "allyDash": "Un aliado a {radius} {unit} o menos puede moverse hasta {distance} {unit} hacia el objetivo.",
+      "guardianRush": "El portador puede usar su reacción para ponerse junto al aliado golpeado.",
+      "contagionSave": "Las criaturas adyacentes deben hacer una tirada de salvación de {ability} CD {dc}.",
+      "who": {
+        "self": "El portador",
+        "target": "El objetivo",
+        "attacker": "El atacante",
+        "allies": "Cada aliado a {radius} {unit} o menos",
+        "enemies": "Cada enemigo a {radius} {unit} o menos",
+        "area": "Cada criatura a {radius} {unit} o menos"
+      }
+    },
+    "cards": {
+      "trigger": {
+        "onHit": "{actor} impacta a {target}.",
+        "onCrit": "{actor} asesta un golpe crítico a {target}.",
+        "onMiss": "{actor} falla contra {target}.",
+        "onKill": "{actor} deja a {target} con 0 PG.",
+        "onSpellCast": "{actor} lanza un conjuro.",
+        "whenStruck": "{attacker} impacta a {actor} con un ataque cuerpo a cuerpo.",
+        "whenMissed": "{attacker} falla un ataque cuerpo a cuerpo contra {actor}.",
+        "halfHp": "{actor} queda ensangrentado.",
+        "concBreak": "La concentración de {actor} termina.",
+        "proximity": "{attacker} se acerca a {distance} {unit} o menos de {actor}.",
+        "allyStruck": "{attacker} impacta a {target} con un ataque cuerpo a cuerpo.",
+        "whenProne": "{actor} queda derribado.",
+        "combatStart": "Empieza el combate.",
+        "turnStart": "Empieza el turno de {actor}.",
+        "turnEnd": "Termina el turno de {actor}.",
+        "brandTick": "{actor} impacta a {target}, que está marcado.",
+        "cloudTick": "{target} empieza su turno en la nube.",
+        "contagionSpread": "{target} termina su turno junto a {attacker}.",
+        "untargeted": "{actor} ataca sin ningún objetivo seleccionado.",
+        "onHitSeveral": "{actor} impacta a más de una criatura.",
+        "onCritSeveral": "{actor} asesta un golpe crítico a más de una criatura."
+      },
+      "roll": {
+        "distance": "Tirar distancia",
+        "speedLoss": "Tirar pérdida de velocidad",
+        "runeDamage": "Tirar daño de la runa",
+        "healing": "Tirar curación",
+        "duration": "Tirar duración",
+        "tempHp": "Tirar PG temporales"
+      },
+      "rolled": {
+        "distance": "Distancia",
+        "speedLoss": "Pérdida de velocidad",
+        "runeDamage": "Daño de la runa",
+        "healing": "Curación",
+        "duration": "Duración",
+        "tempHp": "PG temporales"
+      },
+      "rollFlavor": "{rune}: {label}",
+      "rollSave": "Tirar salvación de {ability}",
+      "savingThrow": "Tirada de salvación de {ability}, CD {dc}",
+      "savingThrowNoDc": "Tirada de salvación de {ability}",
+      "savePassed": "{name} supera la tirada de salvación.",
+      "saveFailed": "{name} falla la tirada de salvación.",
+      "saveAtTable": "Resuelve en la mesa la tirada de salvación de {ability} CD {dc}.",
+      "saveAtTableNoDc": "Resuelve en la mesa la tirada de salvación de {ability}.",
+      "critFails": "El golpe crítico hace que la tirada de salvación falle.",
+      "alwaysLands": "El combo elimina esta tirada de salvación.",
+      "noEffect": "Sin efecto si se supera la tirada de salvación.",
+      "noDamage": "{name} no recibe daño tras reducirlo a la mitad.",
+      "push": "Empujar hasta {distance} {unit} lejos de {from}",
+      "speedHalved": "Movimiento reducido a la mitad durante 1 ronda",
+      "speedReduced": "Velocidad reducida en {distance} {unit} hasta el final de su siguiente turno",
+      "noOpportunity": "Sin ataques de oportunidad hasta el principio del siguiente turno de {from}",
+      "shielded": "A salvo de ataques de oportunidad hasta el principio del siguiente turno de {from}",
+      "rush": "Mover junto a {ally}",
+      "disadvantage": "Desventaja en las tiradas de ataque hasta el final de la ronda",
+      "mustReach": "{name} tiene que llegar junto a {ally} primero.",
+      "damage": "{total} de daño de {type}",
+      "damageHalf": "{total} de daño de {type}, la mitad por superar la tirada de salvación",
+      "heal": "Recupera {total} PG",
+      "moved": "Se movió {distance} {unit}",
+      "targets": "Objetivos",
+      "button": {
+        "applyPush": "Aplicar empujón",
+        "applyEffect": "Aplicar efecto",
+        "addReminder": "Añadir recordatorio",
+        "applyDamage": "Aplicar daño",
+        "applyHealing": "Aplicar curación",
+        "applyDisadvantage": "Aplicar desventaja",
+        "move": "Mover a {name}",
+        "useReaction": "Usar reacción",
+        "rush": "Usar la Carga del guardián",
+        "applyPull": "Aplicar arrastre",
+        "applyBlink": "Aplicar teletransporte",
+        "applyTempHp": "Aplicar PG temporales",
+        "applyCondition": "Aplicar estado",
+        "applyLight": "Aplicar luz",
+        "placeCloud": "Colocar nube",
+        "useTarget": "Usar ficha objetivo",
+        "pick": "Elegir"
+      },
+      "chose": {
+        "useReaction": "Reacción usada.",
+        "rush": "Carga del guardián usada."
+      },
+      "chosen": {
+        "useReaction": "{name} usa una reacción para {rune}.",
+        "rush": "{name} usa {rune}."
+      },
+      "applied": "Aplicado",
+      "kept": "Se mantiene el {effect} más fuerte sobre {name}.",
+      "expired": "Esta oportunidad ya pasó.",
+      "used": {
+        "round": "Usada esta ronda.",
+        "combat": "Usada este combate.",
+        "rest": "Usada hasta un descanso."
+      },
+      "gmOnly": "Un GM puede hacerlo por {name}.",
+      "ownerOnly": "El jugador de {name} o un GM puede hacerlo.",
+      "gone": "{name} ya no está en esta escena.",
+      "hiddenCreature": "una criatura oculta",
+      "notHere": "{name} no está en la escena que estás viendo. Abre su escena para aplicar esto.",
+      "notOnLevel": "{name} está en un nivel que no estás viendo. Abre ese nivel para aplicar esto.",
+      "receipt": {
+        "moved": "{name} se mueve {distance} {unit}.",
+        "blocked": "{name} no puede avanzar más por este camino.",
+        "held": "{name} no puede ser movido ni derribado mientras dure Ashen Mantle.",
+        "heldBy": "{name} no puede ser movido ni derribado mientras dure {rune}.",
+        "effect": "{name} recibe {effect}.",
+        "damage": "{name} recibe {amount} de daño de {type}.",
+        "heal": "{name} recupera {amount} PG.",
+        "rolled": "La tirada fue {rolled}.",
+        "rolledSaved": "La tirada fue {rolled}, {saved} tras la tirada de salvación.",
+        "damagePlain": "{name} recibe {amount} de daño.",
+        "cloud": "La nube queda colocada donde estaba {name} cuando se activó la runa.",
+        "cloudHere": "La nube queda colocada sobre {name}."
+      },
+      "noSheet": "{name} no tiene hoja de personaje, así que las runas no se pueden resolver contra esa criatura.",
+      "failed": "No se pudo completar ese paso. Comprueba que la ficha sigue en la escena e inténtalo de nuevo.",
+      "gmLeft": "El GM se fue mientras lo aplicaba. Comprueba si se aplicó antes de volver a pulsarlo.",
+      "stat": {
+        "statAcBonus": "+2 a la CA",
+        "statAcPenalty": "CA reducida en 2",
+        "statSpeedHalf": "Movimiento reducido a la mitad",
+        "statSpeedHalfWalk": "Velocidad caminando a la mitad",
+        "statSpeedZero": "Velocidad reducida a 0",
+        "statSpeedZeroWalk": "Velocidad caminando reducida a 0",
+        "statDisadvAttack": "Desventaja en las tiradas de ataque",
+        "statDisadvCheck": "Desventaja en las pruebas de característica",
+        "statResistAll": "Resistencia a todo el daño",
+        "statInitAdv": "Ventaja en la iniciativa",
+        "statDenyBonus": "Sin acción adicional",
+        "statDenyReaction": "Sin reacción",
+        "statImmovable": "No puede ser movido ni derribado"
+      },
+      "slowed": "Velocidad reducida en {distance} {unit}",
+      "slowedWalk": "Velocidad caminando reducida en {distance} {unit}",
+      "tempHp": "{total} PG temporales",
+      "condition": "Estado: {status}",
+      "pull": "Arrastrar hasta {distance} {unit} hacia {from}",
+      "blinkAway": "Teletransportar hasta {distance} {unit} lejos de {from}",
+      "blinkToward": "Teletransportar hasta {distance} {unit} hacia {from}",
+      "light": "Luz brillante en un radio de {radius} {unit}",
+      "forRound": "{what} (1 ronda)",
+      "forRounds": "{what} ({rounds} rondas)",
+      "untilTurnStart": "{what} hasta el principio del siguiente turno de {name}",
+      "untilTurnEnd": "{what} hasta el final del siguiente turno de {name}",
+      "noConcealment": "Sin beneficio de cobertura ni invisibilidad",
+      "noReentry": "No puede entrar en el espacio de {name} hasta el principio de su siguiente turno",
+      "immovable": "No se le puede mover contra su voluntad",
+      "disadvAttackCheck": "Desventaja en las tiradas de ataque y las pruebas de característica",
+      "dash": "Mover hasta {distance} {unit} hacia {to}",
+      "cloud": "Nube con un radio de {radius} {unit} centrada donde estaba {name} cuando se activó la runa",
+      "cloudHere": "Nube con un radio de {radius} {unit} centrada en {name}",
+      "branded": "Recibe {die} de daño de {type} cada vez que {by} o un aliado lo impacta",
+      "brandedPlain": "Recibe {die} de daño cada vez que {by} o un aliado lo impacta",
+      "contagion": "Puede contagiar a las criaturas que terminan su turno a su lado",
+      "contagionWhile": "Puede contagiar a las criaturas que terminan su turno a su lado mientras está {status}",
+      "damagePlain": "{total} de daño",
+      "applying": "{user} lo está aplicando.",
+      "unfinished": "{user} empezó a aplicarlo y no llegó a terminar. Compruébalo antes de aplicarlo otra vez.",
+      "swing": {
+        "subtitle": "Esperando un objetivo",
+        "rule": "No había nada seleccionado como objetivo cuando se tiró este ataque, así que sus runas están esperando. Selecciona como objetivo a la criatura atacada y pulsa Usar ficha objetivo. Entonces la tirada se compara con la CA de esa criatura y las runas siguen desde ahí.",
+        "what": "Compara la tirada con la ficha que tienes como objetivo y publica las tarjetas de las runas del arma.",
+        "targetFirst": "No hay nada seleccionado como objetivo. Selecciona a la criatura atacada y pulsa esto otra vez.",
+        "otherScene": "Este ataque se tiró en otra escena. Abre esa escena para elegir su objetivo.",
+        "aimed": "El ataque de {actor} se compara con {targets}.",
+        "hit": "Impacta",
+        "miss": "Falla",
+        "waiting": "Tiene que haber un GM conectado para resolverlo.",
+        "subtitleDone": "Objetivo elegido",
+        "ruleDone": "No había nada seleccionado como objetivo cuando se tiró este ataque. El objetivo se eligió después. Para usar sus runas en otra criatura, selecciónala como objetivo y pulsa Usar ficha objetivo otra vez. Lo que ya se aplicó se mantiene.",
+        "pickRule": "Este ataque impactó a más de una criatura, y sus runas afectan a una de ellas. Pulsa Elegir junto a esa criatura y las runas siguen desde ahí.",
+        "pickRuleDone": "Este ataque impactó a más de una criatura, y sus runas afectan a una de ellas. Para usarlas en otra criatura, pulsa Elegir junto a ella. Lo que ya se aplicó se mantiene.",
+        "pickWhat": "La tirada impactó a más de una criatura. Elegir publica las tarjetas de las runas del arma para esa.",
+        "pickFor": "Elegir a {name}",
+        "picked": "Las runas de {actor} se publican para {target}."
+      },
+      "byHand": {
+        "rule": "Este movimiento no se hizo porque {gm} estaba viendo otra escena. Pulsa el botón cuando estés viendo la escena, o mueve la ficha a mano.",
+        "ruleLevel": "Este movimiento no se hizo porque {gm} estaba viendo otro nivel. Pulsa el botón cuando estés viendo ese nivel, o mueve la ficha a mano."
+      }
+    },
+    "movement": {
+      "forced": "Movimiento forzado"
+    }
+  }
+}

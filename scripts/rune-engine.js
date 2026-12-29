@@ -1,560 +1,113 @@
-import { rollSave, gridSquaresForFeet, feetPerGridSquare, feetToSceneDistance, sceneDistanceToFeet, dnd5eDisplayDistance, withinFeet, feetToActorUnits, actorUnitsToFeet, actorSpeedInSceneUnits } from "./utils.js";
-import { AURA_RADIUS, ACTION_TYPES, validateRuneDef, formatValidationError, teleportDir, teleportFeet, resolveDie, resolveRoundsDie } from "./rune-defs.js";
-import { getActiveComboMerged, getCustomCombos } from "./rune-store.js";
-import { measureDist, angleBetween, computeBlinkDestination, findReachableCells, findBestCellTowardTarget, findBestCellAwayFrom, findBestAdjacentCell } from "./movement.js";
-import { dnd5eVersionAtLeast, midiDenyBonusChanges, midiDenyReactionChanges, midiDisadvCheckChanges, speedKey, movementSpeed } from "./compat.js";
-import {
-  gateMove, gateDocUpdate, gateDamage, gateStatus, gateEffect, gateTemplate,
-  gateSaveCard, registerSaveResume, isManualMode
-} from "./manual-actions.js";
+import { runeText, runeHtml } from "./utils.js";
+import { validateRuneDef, formatValidationError } from "./rune-defs.js";
+import { getActiveComboMerged, getCustomCombos, getRuneDef } from "./rune-store.js";
+import { measureDist } from "./movement.js";
+import { ranOut } from "./compat.js";
+import { tokenSide, areAllies, areEnemies, resolveRole, cloudBurns, cloudOwner } from "./rune-roles.js";
+import { checkUseLimit, useClosed, clearUseLimits, tokenLight, sameLight, lightSources, runeLightHeld, moveOffLevel } from "./rune-ops.js";
+import { occurrence, runAutomatic } from "./rune-table.js";
+import { RULES, hasScripted } from "./rune-rules.js";
+import { cardsMode, postCard } from "./rune-cards.js";
+import { sceneOf, sceneOfContext, tokenFor, cloudsOn, combatOn } from "./scene-stage.js";
 
 const MODULE_ID = "gm-runic-items";
 
-const _scripted = {};
+const i18n = (key, data) => runeText(`engine.${key}`, data);
 
-export function registerScripted(key, fn) {
-  _scripted[key] = fn;
+function lightTokenDoc(flags) {
+  const doc = flags.lightToken ? fromUuidSync(flags.lightToken) : null;
+  return doc ?? canvas?.tokens?.get(flags.lightTokenId)?.document ?? null;
 }
 
-function i18n(key, data) {
-  if (!data) return game.i18n.localize(`${MODULE_ID}.engine.${key}`);
-  const out = { ...data };
-  for (const field of ["distance", "penalty", "remaining", "radius"]) {
-    if (typeof out[field] !== "number") continue;
-    const shown = dnd5eDisplayDistance(out[field]);
-    out[field] = shown.value;
-    out.unit = shown.unit;
-  }
-  return game.i18n.format(`${MODULE_ID}.engine.${key}`, out);
-}
-
-function safeFlagKey(id) {
-  return String(id).replace(/[.\s]/g, "_");
-}
-
-export function checkUseLimit(def, actor) {
-  if (!def.uses?.per) return true;
-  const uses = actor.getFlag(MODULE_ID, "runeUses") ?? {};
-  const entry = uses[safeFlagKey(def.id)];
-  if (!entry) return true;
-  if (def.uses.per === "round") {
-    return entry.combatId !== (game.combat?.id ?? null) || entry.round !== (game.combat?.round ?? 0);
-  }
-  if (def.uses.per === "combat") {
-    return entry.combatId !== (game.combat?.id ?? null);
-  }
-  return false;
-}
-
-async function markUse(def, actor) {
-  if (!def.uses?.per) return;
-  const uses = foundry.utils.deepClone(actor.getFlag(MODULE_ID, "runeUses") ?? {});
-  uses[safeFlagKey(def.id)] = {
-    per: def.uses.per,
-    combatId: game.combat?.id ?? null,
-    round: game.combat?.round ?? 0
-  };
-  await actor.setFlag(MODULE_ID, "runeUses", uses);
-}
-
-export async function clearUseLimits(actor, scope) {
-  const uses = actor.getFlag(MODULE_ID, "runeUses");
-  if (!uses) return;
-  const keep = {};
-  if (scope === "combat") {
-    for (const [key, entry] of Object.entries(uses)) {
-      if (entry?.per === "rest") keep[key] = entry;
-    }
-  }
-  await actor.unsetFlag(MODULE_ID, "runeUses");
-  if (Object.keys(keep).length) await actor.setFlag(MODULE_ID, "runeUses", keep);
-}
-
-function ownerToken(ctx) {
-  return ctx.ownerToken ?? ctx.actor?.getActiveTokens?.()[0] ?? null;
-}
-
-function tokensNear(centerToken, filter, radius = AURA_RADIUS) {
-  if (!centerToken || !canvas?.tokens) return [];
-  return canvas.tokens.placeables.filter(t =>
-    t.actor && t.id !== centerToken.id && withinFeet(centerToken, t, radius) && filter(t)
-  );
-}
-
-export function tokenSide(token) {
-  const disp = token?.document?.disposition;
-  if (disp === CONST.TOKEN_DISPOSITIONS.FRIENDLY) return "party";
-  if (disp === CONST.TOKEN_DISPOSITIONS.HOSTILE) return "hostile";
-  return null;
-}
-
-// "ally" and "enemy" are both relative to the rune bearer
-export function areAllies(a, b) {
-  const side = tokenSide(a);
-  return side !== null && side === tokenSide(b);
-}
-
-export function areEnemies(a, b) {
-  const sa = tokenSide(a);
-  const sb = tokenSide(b);
-  return sa !== null && sb !== null && sa !== sb;
-}
-
-export function resolveRole(role, ctx, radius) {
-  const self = ownerToken(ctx);
-  switch (role) {
-    case "target": return ctx.targetToken ? [ctx.targetToken] : [];
-    case "attacker": return ctx.attackerToken ? [ctx.attackerToken] : [];
-    case "self": return self ? [self] : [];
-    case "allies": return tokensNear(self, t => areAllies(self, t), radius);
-    case "enemies": return tokensNear(self, t => areEnemies(self, t), radius);
-    case "area": return ctx.areaTokens ?? tokensNear(self, () => true, radius);
-    default: return [];
-  }
-}
-
-function resolveSaver(who, ctx) {
-  return resolveRole(who, ctx)[0] ?? null;
-}
-
-async function rollDie(die) {
-  const roll = await new Roll(die).evaluate();
-  return roll.total;
-}
-
-async function resolveRounds(action, ctx) {
-  if (action.rounds === "die") return Math.max(1, await rollDie(resolveRoundsDie(action, ctx)));
-  const n = Number(action.rounds);
-  return Number.isInteger(n) && n >= 1 ? n : 1;
-}
-
-function roundsSuffix(env, rounds, always = false) {
-  if (!always && rounds === 1) return;
-  env.lines.push(i18n(rounds === 1 ? "lastsRound" : "lastsRounds", { rounds }));
-}
-
-function effectData(def, item, name, description, changes, rounds, actionKey, extraFlags = {}) {
-  return {
-    name,
-    img: item?.img ?? "icons/svg/aura.svg",
-    origin: item?.uuid,
-    duration: { rounds: rounds ?? 1, startRound: game.combat?.round ?? 0 },
-    changes: changes ?? [],
-    description,
-    flags: { [MODULE_ID]: { effectKey: `engine.${def.id}.${actionKey}`, sourceItem: item?.id, ...extraFlags } }
-  };
-}
-
-async function replaceEffect(targetActor, def, data) {
-  const existing = targetActor.effects.find(e =>
-    e.flags?.[MODULE_ID]?.effectKey === data.flags[MODULE_ID].effectKey && e.origin === data.origin
-  );
-  if (existing) await targetActor.deleteEmbeddedDocuments("ActiveEffect", [existing.id]);
-  await gateEffect(targetActor, data, { name: def.name, color: def.color });
-}
-
-const ALL_DAMAGE_TYPES = [
-  "bludgeoning", "piercing", "slashing", "fire", "cold", "lightning",
-  "acid", "poison", "necrotic", "radiant", "psychic", "thunder", "force"
-];
-
-const STAT_BUILDERS = {
-  "ac-bonus": () => ({ changes: [{ key: "system.attributes.ac.bonus", type: "add", value: "2", priority: 20 }], descKey: "statAcBonus", data: {} }),
-  "ac-penalty": () => ({ changes: [{ key: "system.attributes.ac.bonus", type: "add", value: "-2", priority: 20 }], descKey: "statAcPenalty", data: {} }),
-  "speed-half": (targetActor) => ({ changes: [{ key: speedKey(targetActor), type: "multiply", value: "0.5", priority: 20 }], descKey: "statSpeedHalf", data: {} }),
-  "speed-zero": (targetActor) => ({ changes: [{ key: speedKey(targetActor), type: "override", value: "0", priority: 30 }], descKey: "statSpeedZero", data: {} }),
-  "disadv-attack": () => ({ changes: [{ key: "flags.midi-qol.disadvantage.attack.all", type: "override", value: "1", priority: 20 }], descKey: "statDisadvAttack", data: {} }),
-  "disadv-check": () => ({ changes: [
-    ...midiDisadvCheckChanges(),
-    // handle per-ability in core
-    ...["str", "dex", "con", "int", "wis", "cha"].map(a => ({ key: `system.abilities.${a}.check.roll.mode`, type: "add", value: "-1", priority: 20 }))
-  ], descKey: "statDisadvCheck", data: {} }),
-  // action economy has no core dnd5e equivalent; midi-qol honors these flags
-  "deny-bonus": () => ({ changes: midiDenyBonusChanges(), descKey: "statDenyBonus", data: {} }),
-  "deny-reaction": () => ({ changes: midiDenyReactionChanges(), descKey: "statDenyReaction", data: {} }),
-  // writes to whichever initiative flag is live
-  "init-adv": () => dnd5eVersionAtLeast(5, 1)
-    ? { changes: [{ key: "system.attributes.init.roll.mode", type: "add", value: "1", priority: 20 }], descKey: "statInitAdv", data: {} }
-    : { changes: [{ key: "flags.dnd5e.initiativeAdv", type: "override", value: "1", priority: 20 }], descKey: "statInitAdv", data: {} },
-  "resist-all": (targetActor) => {
-    const current = Array.from(targetActor.system.traits?.dr?.value ?? []);
-    const toAdd = ALL_DAMAGE_TYPES.filter(t => !current.includes(t));
-    return {
-      changes: toAdd.map(t => ({ key: "system.traits.dr.value", type: "add", value: t, priority: 20 })),
-      descKey: "statResistAll",
-      data: {}
-    };
-  }
-};
-
-// the narration composer needs the label without an actor to build it from
-export function statNarrationKey(stat) {
-  return STAT_BUILDERS[stat]?.({ system: {} })?.descKey ?? null;
-}
-
-const PRIMITIVES = {
-  async move(action, token, ctx, env) {
-    const anchor = ctx.attackerToken && token.id !== ctx.attackerToken.id ? ctx.attackerToken : ownerToken(ctx);
-    const reference = token.id === anchor?.id ? (ctx.targetToken ?? ctx.attackerToken) : anchor;
-    if (!reference || reference.id === token.id) return;
-    const rolled = await rollDie(resolveDie(action, ctx));
-    const feet = rolled * 5;
-    const reachable = findReachableCells(token, feetToSceneDistance(feet));
-    const cell = action.dir === "toward"
-      ? findBestCellTowardTarget(reachable, reference.center)
-      : findBestCellAwayFrom(reachable, reference.center, token.center);
-    const distance = cell ? Math.round(sceneDistanceToFeet(cell.cost) * 10) / 10 : 0;
-    if (!cell || distance <= 0) {
-      env.lines.push(i18n("moveBlocked", { name: token.name }));
-      return;
-    }
-    const key = action.dir === "toward" ? "pulled" : "pushed";
-    await gateMove(token, cell, { name: env.def.name, color: env.def.color, icon: env.item?.img, verb: key, distance });
-    env.lines.push(i18n(key, { name: token.name, distance }));
-  },
-
-  async stat(action, token, ctx, env) {
-    const targetActor = token.actor;
-    const rounds = await resolveRounds(action, ctx);
-    if (action.stat === "temp-hp") {
-      const total = await rollDie(resolveDie(action, ctx));
-      const current = targetActor.system.attributes?.hp?.temp ?? 0;
-      if (total > current) await gateDocUpdate(targetActor, { "system.attributes.hp.temp": total }, { name: env.def.name, color: env.def.color, icon: env.item?.img });
-      env.lines.push(i18n("tempHp", { name: token.name, total: Math.max(total, current) }));
-      return;
-    }
-    if (action.stat === "speed-penalty") {
-      const total = await rollDie(resolveDie(action, ctx));
-      const penalty = feetToActorUnits(targetActor, total * 5);
-      const floor = feetToActorUnits(targetActor, 5);
-      const currentSpeed = movementSpeed(targetActor) ?? feetToActorUnits(targetActor, 30);
-      const actual = Math.max(0, Math.min(penalty, currentSpeed - floor));
-      await replaceEffect(targetActor, env.def, effectData(
-        env.def, env.item,
-        env.def.name,
-        i18n("statSpeedPenaltyDesc", { penalty: actorUnitsToFeet(targetActor, actual), rune: env.def.name }),
-        [{ key: speedKey(targetActor), type: "add", value: `-${actual}`, priority: 20 }],
-        rounds,
-        "stat.speed-penalty"
-      ));
-      env.lines.push(i18n("statSpeedPenalty", { name: token.name, penalty: actorUnitsToFeet(targetActor, actual) }));
-      roundsSuffix(env, rounds, true);
-      return;
-    }
-    const builder = STAT_BUILDERS[action.stat];
-    if (!builder) return;
-    const built = builder(targetActor);
-    await replaceEffect(targetActor, env.def, effectData(
-      env.def, env.item,
-      env.def.name,
-      i18n(`${built.descKey}Desc`, { rune: env.def.name }),
-      built.changes,
-      rounds,
-      `stat.${action.stat}`
-    ));
-    env.lines.push(i18n(built.descKey, { name: token.name }));
-    roundsSuffix(env, rounds, true);
-  },
-
-  async damage(action, token, ctx, env) {
-    let total = await rollDie(resolveDie(action, ctx));
-    const dmgMeta = { name: env.def.name, color: env.def.color, icon: env.item?.img };
-    if (action.kind === "heal") {
-      await gateDamage(token, total, { multiplier: -1 }, dmgMeta);
-      env.lines.push(i18n("healed", { name: token.name, total }));
-      return;
-    }
-    if (env.halved) total = Math.floor(total / 2);
-    if (total <= 0) return;
-    // let resistances and immunities apply to the damage
-    await gateDamage(token, action.dtype ? [{ value: total, type: action.dtype }] : [{ value: total }], {}, dmgMeta);
-    const typeCfg = CONFIG.DND5E?.damageTypes?.[action.dtype];
-    const dtype = typeCfg ? game.i18n.localize(typeCfg.label ?? typeCfg) : action.dtype;
-    env.lines.push(i18n(env.halved ? "damagedHalf" : "damaged", { name: token.name, total, type: dtype }));
-  },
-
-  async status(action, token, ctx, env) {
-    await gateStatus(token.actor, action.status, { name: env.def.name, color: env.def.color, icon: env.item?.img });
-    const label = CONFIG.statusEffects?.find(s => s.id === action.status)?.name;
-    env.lines.push(i18n("status", { name: token.name, status: label ? game.i18n.localize(label) : action.status }));
-  },
-
-  async reminder(action, token, ctx, env) {
-    const rounds = await resolveRounds(action, ctx);
-    await replaceEffect(token.actor, env.def, effectData(
-      env.def, env.item, env.def.name, action.text, [], rounds, `reminder.${env.actionIndex}`
-    ));
-    env.lines.push(i18n("reminder", { name: token.name, text: action.text }));
-    roundsSuffix(env, rounds);
-  },
-
-  async brand(action, token, ctx, env) {
-    const die = resolveDie(action, ctx);
-    await replaceEffect(token.actor, env.def, effectData(
-      env.def, env.item, env.def.name,
-      i18n("brandDesc", { die, rune: env.def.name }),
-      [], 1, `brand.${env.actionIndex}`, { brandDie: die }
-    ));
-    env.lines.push(i18n("brand", { name: token.name, die }));
-  },
-
-  async contagion(action, token, ctx, env) {
-    const rounds = await resolveRounds(action, ctx);
-    const spreadAffects = action.target === "enemies" ? "enemies"
-      : action.target === "allies" ? "allies"
-      : (action.affects ?? "all");
-    await replaceEffect(token.actor, env.def, effectData(
-      env.def, env.item, env.def.name,
-      i18n("contagionDesc", { rune: env.def.name, die: resolveDie(action, ctx) }),
-      [], rounds,
-      `contagion.${env.actionIndex}`,
-      {
-        contagionDie: resolveDie(action, ctx),
-        contagionDc: action.dc ?? 13,
-        contagionAbility: action.ability ?? "con",
-        contagionStatus: action.status ?? "poisoned",
-        contagionAffects: spreadAffects
-      }
-    ));
-    env.lines.push(i18n("contagion", { name: token.name }));
-    roundsSuffix(env, rounds);
-  },
-
-  async allyDash(action, token, ctx, env) {
-    const owner = ownerToken(ctx);
-    const target = ctx.targetToken;
-    if (!owner || !target || !canvas?.tokens) return false;
-    const radius = Number(action.radius) || 30;
-    const feet = (await rollDie(resolveDie(action, ctx))) * 5;
-    const maxSceneDistance = feetToSceneDistance(feet);
-    const allies = canvas.tokens.placeables.filter(t =>
-      t.actor && t !== owner && areAllies(owner, t) && withinFeet(owner, t, radius)
-    );
-    if (!allies.length) {
-      env.lines.push(i18n("allyDashNone", { distance: feet }));
-      return;
-    }
-    let ally = allies[0];
-    if (allies.length > 1) {
-      const options = allies.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
-      const picked = await foundry.applications.api.DialogV2.wait({
-        window: { title: env.def.name },
-        content: `<p>${i18n("allyDashPick", { distance: feet })}</p><select name="ally" style="width:100%;margin-top:4px">${options}</select>`,
-        buttons: [
-          { action: "confirm", label: game.i18n.localize(`${MODULE_ID}.common.confirm`), default: true, callback: (event, button) => button.form.elements.ally.value },
-          { action: "cancel", label: game.i18n.localize(`${MODULE_ID}.common.cancel`), callback: () => null }
-        ],
-        rejectClose: false
-      });
-      if (!picked) return false;
-      ally = canvas.tokens.get(picked) ?? ally;
-    }
-    const reachable = findReachableCells(ally, maxSceneDistance);
-    const best = findBestCellTowardTarget(reachable, target.center);
-    const movedFeet = Math.round(sceneDistanceToFeet(best.cost) * 10) / 10;
-    if (movedFeet > 0) await gateMove(ally, best, { name: env.def.name, color: env.def.color, icon: env.item?.img, verb: "moved", distance: movedFeet });
-    env.lines.push(i18n(movedFeet > 0 ? "allyDashMoved" : "allyDashBlocked", {
-      ally: ally.name, target: target.name, distance: movedFeet > 0 ? movedFeet : feet
-    }));
-  },
-
-  async guardianRush(action, token, ctx, env) {
-    const wearer = ownerToken(ctx);
-    const ally = ctx.targetToken;
-    const attacker = ctx.attackerToken;
-    if (!wearer || !ally || !attacker?.actor || !game.combat) return false;
-    const walk = actorSpeedInSceneUnits(ctx.actor);
-    if (measureDist(wearer, ally) > walk) return false;
-    // manual mode consents via the deferred cards instead
-    const confirmed = isManualMode() ? true : await foundry.applications.api.DialogV2.confirm({
-      window: { title: env.def.name },
-      content: `<p>${i18n("guardianRushConfirm", { actor: wearer.name, ally: ally.name })}</p>`,
-      rejectClose: false
-    });
-    if (!confirmed) return false;
-    const reachable = findReachableCells(wearer, walk);
-    const { cell, isAdjacent } = findBestAdjacentCell(reachable, ally, attacker);
-    if (cell.cost === 0 && !isAdjacent) {
-      ui.notifications.warn(i18n("guardianRushNoPath", { name: wearer.name }));
-      return false;
-    }
-    if (cell.cost > 0) await gateMove(wearer, cell, { name: env.def.name, color: env.def.color, icon: env.item?.img, verb: "moved", distance: Math.round(sceneDistanceToFeet(cell.cost) * 10) / 10 });
-    if (!isAdjacent) {
-      env.lines.push(i18n("guardianRushPartial", { name: wearer.name, ally: ally.name }));
-      return;
-    }
-    await replaceEffect(attacker.actor, env.def, effectData(
-      env.def, env.item, env.def.name,
-      i18n("statDisadvAttackDesc", { rune: env.def.name }),
-      [{ key: "flags.midi-qol.disadvantage.attack.all", type: "override", value: "1", priority: 20 }],
-      1,
-      `guardianRush.${env.actionIndex}`
-    ));
-    env.lines.push(i18n("guardianRush", { name: wearer.name, ally: ally.name, attacker: attacker.name }));
-  },
-
-  async cloud(action, token, ctx, env) {
-    const center = ctx.targetToken?.center ?? ownerToken(ctx)?.center;
-    if (!center || !canvas?.scene) return;
-    const templateData = {
-      t: "circle", user: game.user.id, x: center.x, y: center.y, distance: feetToSceneDistance(7.5),
-      fillColor: env.def.color ?? "#8B8000",
-      flags: {
-        [MODULE_ID]: {
-          clusterEffect: "runeCloud",
-          runeId: env.def.id,
-          runeName: env.def.name,
-          damageDie: resolveDie(action, ctx),
-          dc: action.dc ?? env.def.save?.dc ?? 13,
-          ability: action.ability ?? env.def.save?.ability ?? "con",
-          status: action.status ?? null,
-          affects: action.affects ?? "all",
-          ownerActorId: ctx.actor?.id ?? null,
-          roundsRemaining: action.rounds ?? 3,
-          lastRound: game.combat?.round ?? 0
-        }
-      }
-    };
-    await gateTemplate(canvas.scene, templateData, { name: env.def.name, color: env.def.color, icon: env.item?.img }, !!action.immediate);
-    env.lines.push(i18n("cloud", { rune: env.def.name }));
-  },
-
-  async light(action, token, ctx, env) {
-    const prev = foundry.utils.deepClone(token.document.light?.toObject?.() ?? {});
-    await gateDocUpdate(token.document, { light: { bright: feetToSceneDistance(20), dim: feetToSceneDistance(40) } }, { name: env.def.name, color: env.def.color, icon: env.item?.img });
-    await replaceEffect(token.actor, env.def, effectData(
-      env.def, env.item, env.def.name,
-      i18n("lightDesc", { rune: env.def.name }),
-      [], 1,
-      `light.${env.actionIndex}`,
-      { lightPrev: { bright: prev.bright ?? 0, dim: prev.dim ?? 0 }, lightTokenId: token.id }
-    ));
-    env.lines.push(i18n("light", { name: token.name, radius: 20 }));
-  },
-
-  async teleport(action, token, ctx, env) {
-    const reference = ctx.targetToken?.id === token.id ? ownerToken(ctx) : (ctx.targetToken ?? ctx.attackerToken);
-    if (!reference || reference.id === token.id) return;
-    const dir = teleportDir(action.dir, action.target);
-    const angle = dir === "toward"
-      ? angleBetween(token.center, reference.center)
-      : angleBetween(reference.center, token.center);
-    const squares = gridSquaresForFeet(teleportFeet(action.distance));
-    const dest = computeBlinkDestination(token, angle, squares);
-    if (dest.squares === 0) {
-      env.lines.push(i18n("teleportBlocked", { name: token.name }));
-      return;
-    }
-    const teleportDistance = dest.squares * feetPerGridSquare();
-    await gateMove(token, dest, { name: env.def.name, color: env.def.color, icon: env.item?.img, verb: "teleport", distance: teleportDistance });
-    env.lines.push(i18n(dir === "toward" ? "teleportToward" : "teleportAway", { name: token.name, distance: teleportDistance }));
-  }
-};
-
-export function onEngineEffectDeleted(effect) {
+export function onEngineEffectEnded(effect, ending = [effect]) {
   const flags = effect.flags?.[MODULE_ID];
-  if (!flags?.lightPrev || !flags.lightTokenId) return;
-  const token = canvas?.tokens?.get(flags.lightTokenId);
-  if (token) token.document.update({ light: flags.lightPrev }).catch(() => {});
+  if (!flags?.lightPrev || flags.lightReleased) return;
+  const doc = lightTokenDoc(flags);
+  if (!doc || !runeLightHeld({ flags: effect.flags, active: true }, doc)) return;
+  const gone = new Set([effect.id, ...ending.map(e => e.id)]);
+  if (lightSources(doc, effect.parent).some(e => !gone.has(e.id) && e.active !== false && !e.disabled && (!e.flags[MODULE_ID].lightReleased || lightJoining.has(e.id)))) return;
+  doc.update({ light: flags.lightPrev }).catch(err => console.warn(`[${MODULE_ID}] token light couldn't be restored`, err));
 }
 
-async function rollSaveGate(def, ctx) {
-  if (def.save.critAutoFails && ctx.isCritical) return { rolled: true, saved: false };
-  const saver = resolveSaver(def.save.who, ctx);
-  if (!saver?.actor) return { rolled: false, saved: false };
-  const flavor = i18n("saveFlavor", { rune: def.name, dc: def.save.dc });
-  const total = await rollSave(saver.actor, def.save.ability, def.save.dc, flavor);
-  return { rolled: true, saved: total >= def.save.dc, saverName: saver.name };
+export async function releaseRuneLights(effects) {
+  const lit = effects.filter(e => e.flags?.[MODULE_ID]?.lightPrev && !e.flags[MODULE_ID].lightReleased);
+  for (const effect of lit) onEngineEffectEnded(effect, lit);
+  for (const effect of lit) {
+    await effect.update({ [`flags.${MODULE_ID}.lightReleased`]: true }).catch(err => console.warn(`[${MODULE_ID}] couldn't mark a light as ended`, err));
+  }
 }
 
-async function runActionsAndFinish(def, item, ctx, actor, saved, saveRolled, saverName, skipMarkUse = false) {
-  const env = { def, item, halved: false, lines: [] };
-  let fired = false;
-  let actionIndex = -1;
+const lightJoining = new Set();
 
-  for (const action of def.actions ?? []) {
-    actionIndex++;
-    if (action.type === "scripted") {
-      const fn = _scripted[action.key];
-      if (fn) {
-        await fn(ctx);
-        fired = true;
-      } else {
-        console.warn(`[${MODULE_ID}] no scripted handler registered for "${action.key}"; rune "${def.name}" did nothing`);
-      }
-      continue;
+function sharesLight(effect, doc) {
+  const prev = effect.flags[MODULE_ID].lightPrev;
+  return lightSources(doc, effect.parent).some(e => e.id !== effect.id && e.active !== false && !e.disabled
+    && !e.flags[MODULE_ID].lightReleased && sameLight(e.flags[MODULE_ID].lightPrev, prev));
+}
+
+function stillOn(effect) {
+  return !!effect.parent?.effects?.has(effect.id) && effect.active !== false;
+}
+
+export async function onEngineEffectResumed(effect) {
+  const flags = effect.flags?.[MODULE_ID];
+  if (!flags?.lightSet || !flags.lightPrev) return;
+  const doc = lightTokenDoc(flags);
+  if (!doc) return;
+  if (sameLight(tokenLight(doc), flags.lightSet)) {
+    if (!flags.lightReleased || !sharesLight(effect, doc)) return;
+    lightJoining.add(effect.id);
+    try {
+      await effect.update({ [`flags.${MODULE_ID}.lightReleased`]: false });
+      if (!stillOn(effect)) onEngineEffectEnded(effect);
+    } catch (err) {
+      console.warn(`[${MODULE_ID}] token light couldn't be restored`, err);
+    } finally {
+      lightJoining.delete(effect.id);
     }
-    const gate = saveRolled ? (action.onSave ?? "negate") : "full";
-    if (saved && gate === "negate") continue;
-    env.halved = saved && gate === "half";
-    env.actionIndex = actionIndex;
-    const meta = ACTION_TYPES[action.type];
-    const fn = PRIMITIVES[action.type];
-    if (!meta || !fn) continue;
-    const targets = meta.point ? [null] : resolveRole(action.target, ctx, action.radius);
-    for (const token of targets) {
-      if (!meta.point && !token?.actor) continue;
-      if (await fn(action, token, ctx, env) !== false) fired = true;
-    }
+    return;
   }
-
-  if (saveRolled && saved && env.lines.length === 0 && saverName) {
-    env.lines.push(i18n("resisted", { name: saverName, rune: def.name }));
+  if (!sameLight(tokenLight(doc), flags.lightPrev)) return;
+  try {
+    if (flags.lightReleased) await effect.update({ [`flags.${MODULE_ID}.lightReleased`]: false });
+    if (!stillOn(effect)) return;
+    await doc.update({ light: flags.lightSet });
+    if (!stillOn(effect)) onEngineEffectEnded(effect);
+  } catch (err) {
+    console.warn(`[${MODULE_ID}] token light couldn't be restored`, err);
   }
-
-  if (env.lines.length) {
-    ChatMessage.create({
-      speaker: { actor },
-      content: `<strong>${def.name}</strong>: ${env.lines.join(" ")}`
-    });
-  }
-
-  if (!skipMarkUse && (fired || env.lines.length)) await markUse(def, actor);
 }
 
-export async function resumeAfterSave(def, ctx, saved, saverName, opts) {
-  const actor = ctx.item?.actor ?? ctx.actor;
-  if (!actor) return;
-  await runActionsAndFinish(def, ctx.item, ctx, actor, saved, true, saverName, true);
+export function runRune(occ, live) {
+  if (cardsMode()) return postCard(occ, live.ctx);
+  const byHand = move => postCard({ ...occ, rule: "byHand", move: { ...move, gm: game.user.name, level: moveOffLevel(move.op) } }, live.ctx);
+  return runAutomatic(RULES[occ.rule], occ, { ...live, byHand });
 }
-
-registerSaveResume(resumeAfterSave);
 
 export async function executeRune(def, item, ctx, opts = {}) {
   // bail cleanly on invalid stored data
   const check = validateRuneDef(def);
   if (!check.ok) {
     console.warn(`[${MODULE_ID}] rune "${def?.name ?? def?.id ?? "?"}" failed validation and was skipped:`, check.errors.map(formatValidationError));
-    ui.notifications.warn(i18n("misconfigured", { name: def?.name ?? def?.id ?? "?" }));
+    ui.notifications.warn(runeHtml("engine.misconfigured", { name: def?.name ?? def?.id ?? "?" }));
     return;
   }
 
   const actor = item?.actor ?? ctx.actor;
   if (!actor) return;
-  if (!checkUseLimit(def, actor)) return;
+  const fight = combatOn(sceneOfContext(ctx));
+  if (ctx.picked ? useClosed(def, actor, ctx.picked, fight) : !checkUseLimit(def, actor, fight)) return;
 
   const combo = ctx.combo ?? null;
   const skipSave = opts.skipSave === true
     || (combo && Array.isArray(combo.skipSaveFor) && combo.skipSaveFor.includes(def.id));
+  const live = skipSave ? { ...ctx, skipSave: true } : ctx;
 
-  // manual mode defers every action behind a save card
-  if (def.save && !skipSave && isManualMode()) {
-    await markUse(def, actor);
-    await gateSaveCard(def, item, ctx, { name: def.name, color: def.color, icon: item?.img }, opts);
-    return;
+  for (const action of def.actions ?? []) {
+    if (action.type === "scripted" && !hasScripted(action.key)) console.warn(`[${MODULE_ID}] no rule for "${action.key}"; rune "${def.name}" did nothing`);
   }
 
-  let saved = false;
-  let saveRolled = false;
-  let saverName = null;
-  if (def.save && !skipSave) {
-    const outcome = await rollSaveGate(def, ctx);
-    saved = outcome.saved;
-    saveRolled = outcome.rolled;
-    saverName = outcome.saverName ?? null;
-  }
-
-  await runActionsAndFinish(def, item, ctx, actor, saved, saveRolled, saverName);
+  await runRune(occurrence("rune", def, item, live), { ctx: live, holder: actor });
 }
 
 export function triggerMatches(defTrigger, ctx) {
@@ -576,7 +129,9 @@ export async function dispatchDefs(defs, item, ctx) {
       await executeRune({
         id: combo.id,
         name: combo.name,
+        category: def.category,
         color: combo.color,
+        glyph: combo.glyph,
         trigger: def.trigger,
         save: null,
         uses: null,
@@ -586,56 +141,105 @@ export async function dispatchDefs(defs, item, ctx) {
   }
 }
 
-export async function applyCloudTick(template) {
-  if (!template) return;
-  const flags = template.document.flags?.[MODULE_ID] ?? {};
-  const ownerTok = flags.ownerActorId
-    ? canvas.tokens.placeables.find(t => t.actor?.id === flags.ownerActorId) : null;
-  const hostileToOwner = t => (ownerTok ? areEnemies(ownerTok, t) : tokenSide(t) === "hostile");
-  const affected = canvas.tokens.placeables.filter(t =>
-    t.actor && t.actor.id !== flags.ownerActorId &&
-    (flags.affects !== "enemies" || hostileToOwner(t)) &&
-    measureDist(template.center, t.center) <= template.document.distance
-  );
-  for (const token of affected) {
-    const total = await rollSave(token.actor, flags.ability ?? "con", flags.dc ?? 13,
-      i18n("saveFlavor", { rune: flags.runeName ?? "?", dc: flags.dc ?? 13 }));
-    if (total < (flags.dc ?? 13)) {
-      const dmg = await rollDie(flags.damageDie ?? "1d4");
-      const tickMeta = { name: flags.runeName ?? "?" };
-      await gateDamage(token, [{ value: dmg }], {}, tickMeta);
-      if (flags.status) await gateStatus(token.actor, flags.status, tickMeta);
-      ChatMessage.create({
-        speaker: { actor: token.actor },
-        content: i18n("cloudTick", { name: token.name, total: dmg, rune: flags.runeName ?? "?" })
-      });
+function leftBy(runeId, name) {
+  return getRuneDef(runeId) ?? { id: runeId ?? "", name, description: "", trigger: null, save: null, uses: null, actions: [] };
+}
+
+const FORGE_EFFECT = /^engine\.(.+)\.(?:brand|contagion)\.\d+$/;
+
+function sourceOf(effect, coreId) {
+  const item = effect.origin ? fromUuidSync(effect.origin, { strict: false }) : null;
+  const runeId = coreId ?? effect.flags[MODULE_ID].effectKey?.match(FORGE_EFFECT)?.[1];
+  return { def: leftBy(runeId, effect.name), item: item?.documentName === "Item" ? item : null };
+}
+
+function hitsForBrand(flags, attacker, targetToken) {
+  if (!("brandSide" in flags)) return true;
+  const token = tokenFor(attacker, sceneOf(targetToken));
+  if (flags.brandBy && (token?.document?.uuid === flags.brandBy || attacker.uuid === flags.brandBy)) return true;
+  return flags.brandSide !== null && tokenSide(token) === flags.brandSide;
+}
+
+export async function brandHits(attacker, targets, isCritical = false, seen = null) {
+  for (const targetToken of targets) {
+    const brands = (targetToken.actor?.effects ?? []).filter(e => e.active !== false && !ranOut(e) && (
+      e.flags?.[MODULE_ID]?.effectKey === "emberbranded" || e.flags?.[MODULE_ID]?.brandDie
+    ));
+    for (const effect of brands) {
+      const flags = effect.flags[MODULE_ID];
+      const die = flags.damageDie ?? flags.brandDie;
+      if (!die || !hitsForBrand(flags, attacker, targetToken)) continue;
+      const core = flags.effectKey === "emberbranded";
+      const { def, item } = sourceOf(effect, core ? "emberbrand" : null);
+      const ctx = { trigger: "brandTick", actor: attacker, ownerToken: tokenFor(attacker, sceneOf(targetToken)) ?? null, targetToken, targetActor: targetToken.actor, die, isCritical, seen };
+      const brand = { core, name: effect.name, type: core ? flags.damageType ?? "fire" : flags.brandType ?? null };
+      await runRune(occurrence("brandTick", def, item, ctx, { brand }), { ctx, holder: attacker });
     }
   }
+}
+
+export async function cloudTurn(template, token) {
+  const flags = template.document.flags?.[MODULE_ID] ?? {};
+  const core = flags.clusterEffect === "ashcloud";
+  const maker = cloudOwner(sceneOf(token), flags);
+  const burns = cloudBurns(token, maker, !core && flags.affects !== "enemies");
+  const blight = core && !!flags.blightField;
+  if (!burns && !blight) return;
+  const owner = maker.token;
+  const def = leftBy(core ? "ashcloud" : flags.runeId, flags.runeName ?? "?");
+  const item = core ? owner?.actor.items.getName(flags.runeName) ?? null : null;
+  const die = flags.damageDie ?? "1d4";
+  const ctx = { trigger: "cloudTick", actor: owner?.actor ?? token.actor, ownerToken: owner ?? token, targetToken: token, targetActor: token.actor, die,
+    ...(owner ? {} : { wearer: game.actors.get(maker.actorId)?.uuid ?? null }) };
+  const cloud = core
+    ? { core: true, burns, blight, template: template.document.uuid, die, dc: 14, ability: "con", status: "poisoned", type: "poison" }
+    : { burns, die, name: flags.runeName ?? "?", dc: flags.dc ?? 13, ability: flags.ability ?? "con", status: flags.status ?? null, type: flags.damageType ?? null };
+  await runRune(occurrence("cloudTick", def, item, ctx, { cloud }), { ctx, holder: ctx.actor });
+}
+
+export async function contagionReaches(source, carrier, token, plague) {
+  const { def, item } = sourceOf(source, plague.core ? "wasteblight" : null);
+  const wielder = item?.actor ?? null;
+  const ctx = {
+    trigger: "contagionSpread",
+    actor: wielder ?? token.actor,
+    ownerToken: wielder ? tokenFor(wielder, sceneOf(token)) ?? null : token,
+    targetToken: token,
+    targetActor: token.actor,
+    attackerToken: carrier,
+    die: plague.die,
+    ...(wielder ? {} : { wearer: null })
+  };
+  const { die, ...rest } = plague;
+  await runRune(occurrence("contagionSpread", def, item, ctx, { plague: { ...rest, name: source.name } }), { ctx, holder: ctx.actor });
 }
 
 export async function tickRuneClouds(currentToken) {
-  if (!canvas?.templates) return;
-  const templates = canvas.templates.placeables.filter(t =>
+  const templates = cloudsOn(sceneOf(currentToken)).filter(t =>
     t.document.flags?.[MODULE_ID]?.clusterEffect === "runeCloud"
   );
   for (const template of templates) {
-    const flags = template.document.flags[MODULE_ID];
-    if (currentToken && measureDist(currentToken.center, template.center) <= template.document.distance) {
-      await applyCloudTick(template);
-    }
-    const round = game.combat?.round ?? 0;
-    if (round !== flags.lastRound) {
-      const remaining = (flags.roundsRemaining ?? 3) - 1;
-      if (remaining <= 0) {
-        await template.document.delete().catch(() => {});
-      } else {
-        await template.document.update({
-          [`flags.${MODULE_ID}.roundsRemaining`]: remaining,
-          [`flags.${MODULE_ID}.lastRound`]: round
-        });
-      }
+    if (await countDownCloud(template)) continue;
+    if (currentToken && measureDist(currentToken, template.center) <= template.distance) {
+      await cloudTurn(template, currentToken);
     }
   }
 }
 
-export { getActiveComboMerged, getCustomCombos };
+export async function countDownCloud(template) {
+  const flags = template.document.flags?.[MODULE_ID] ?? {};
+  const round = combatOn(sceneOf(template))?.round ?? 0;
+  if (round === flags.lastRound) return false;
+  const remaining = (flags.roundsRemaining ?? 3) - 1;
+  if (remaining <= 0) {
+    await template.document.delete().catch(() => {});
+    return true;
+  }
+  await template.document.update({
+    [`flags.${MODULE_ID}.roundsRemaining`]: remaining,
+    [`flags.${MODULE_ID}.lastRound`]: round
+  });
+  return false;
+}
+
+export { getActiveComboMerged, getCustomCombos, checkUseLimit, clearUseLimits, tokenSide, areAllies, areEnemies, resolveRole };

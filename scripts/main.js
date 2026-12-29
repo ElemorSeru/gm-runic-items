@@ -1,28 +1,47 @@
-import { registerCombatHooks } from "./combat-effects.js";
-import { registerManualActionHooks } from "./manual-actions.js";
-import { registerSheetHooks } from "./sheet-ui.js";
+import { registerCombatHooks, resolveSwing } from "./combat-effects.js";
+import { registerCardHooks } from "./rune-cards.js";
+import { registerSheetHooks, refreshRunicSheets } from "./sheet-ui.js";
 import { registerTidy5eIntegration } from "./tidy5e-compat.js";
 import { clearLegacyCache, refreshLegacyCache } from "./legacy-cache.js";
 import { getPresets, deletePreset, presetRarity } from "./preset-manager.js";
 import { RUNE_REGISTRY } from "./rune-registry.js";
-import { loadTemplatesCompat } from "./utils.js";
-import { openRuneforge } from "./runeforge-app.js";
+import { loadTemplatesCompat, MODULE_ICON, runeNotify, escapeHtml } from "./utils.js";
+import { openRuneforge, resetRuneforgeSize } from "./runeforge-app.js";
+import { canForge } from "./rune-store.js";
 import { registerUpdateChecker } from "./update-checker.js";
 import { runWorldDataCheck } from "./data-migration.js";
 import { reconcileAllEffects } from "./effect-manager.js";
+import { registerForcedMovement, registerCheckModes, registerAcModes } from "./compat.js";
+import { registerMagicWeapons } from "./magic-weapons.js";
 
 const ALL_RUNES = Object.values(RUNE_REGISTRY).flat();
 
 const MODULE_ID = "gm-runic-items";
 
+const calmQuery = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");
+Hooks.once("setup", () => {
+  const apply = () => {
+    const calm = game.settings.get("core", "photosensitiveMode") === true || calmQuery?.matches === true;
+    document.body.classList.toggle("runic-calm", calm);
+    for (const { window: win } of foundry.applications.detached?.windows?.values() ?? []) win.document.body.classList.toggle("runic-calm", calm);
+  };
+  apply();
+  calmQuery?.addEventListener("change", apply);
+});
+
 Hooks.once("init", () => {
+  if (game.release.generation < 13) document.body.classList.add("runic-legacy-theme");
   loadTemplatesCompat([`modules/${MODULE_ID}/templates/rune-panel.hbs`]);
 
   registerCombatHooks();
-  registerManualActionHooks();
+  registerCardHooks({ resolveSwing });
   registerSheetHooks();
   registerTidy5eIntegration();
   registerUpdateChecker();
+  registerForcedMovement();
+  registerCheckModes();
+  registerAcModes();
+  registerMagicWeapons();
 
   Handlebars.registerHelper("ifEquals", function(a, b, options) {
     return a === b ? options.fn(this) : options.inverse(this);
@@ -77,14 +96,16 @@ Hooks.once("init", () => {
     scope: "world",
     config: false,
     type: Array,
-    default: []
+    default: [],
+    onChange: () => refreshRunicSheets()
   });
 
   game.settings.register(MODULE_ID, "customCombos", {
     scope: "world",
     config: false,
     type: Array,
-    default: []
+    default: [],
+    onChange: () => refreshRunicSheets()
   });
 
   game.settings.register(MODULE_ID, "libraryFilter", {
@@ -108,16 +129,15 @@ Hooks.once("init", () => {
     default: 0
   });
 
-  // turn off manual settings for now until it's properly implemented
   game.settings.register(MODULE_ID, "automationMode", {
     name: `${MODULE_ID}.settings.automationMode.name`,
     hint: `${MODULE_ID}.settings.automationMode.hint`,
     scope: "world",
-    config: false,
+    config: true,
     type: String,
     choices: {
       auto: `${MODULE_ID}.settings.automationMode.auto`,
-      manual: `${MODULE_ID}.settings.automationMode.manual`
+      cards: `${MODULE_ID}.settings.automationMode.cards`
     },
     default: "auto",
     onChange: () => {}
@@ -125,7 +145,8 @@ Hooks.once("init", () => {
 
   game.keybindings.register(MODULE_ID, "openRuneforge", {
     name: `${MODULE_ID}.runeforge.keybind`,
-    editable: [{ key: "KeyR", modifiers: ["Control", "Shift"] }],
+    editable: [{ key: "KeyR", modifiers: ["Control", "Alt"] }],
+    restricted: true,
     onDown: () => {
       openRuneforge();
       return true;
@@ -144,7 +165,7 @@ Hooks.on("renderSettingsConfig", (_app, html) => {
 
   let section = root.querySelector(`[data-category="${MODULE_ID}"]`);
   if (!section) {
-    // v13+ settings layout: anchor on one of our own setting rows instead
+    // v13+ settings use a module row as the anchor
     const anySetting = root.querySelector(`[data-setting-id^="${MODULE_ID}."]`);
     section = anySetting?.closest(`section, .category, fieldset, .tab`) ?? anySetting?.parentElement ?? null;
   }
@@ -207,6 +228,24 @@ Hooks.on("renderSettingsConfig", (_app, html) => {
 
   presetSection.querySelector(".runic-btn-manage-presets").addEventListener("click", () => {
     openPresetManager();
+  });
+
+  if (!canForge()) return;
+  const forgeRow = document.createElement("div");
+  forgeRow.className = "form-group runic-cache-controls";
+  forgeRow.innerHTML = `
+    <label>${game.i18n.localize(`${MODULE_ID}.settings.forgeWindowLabel`)}</label>
+    <div class="runic-cache-buttons">
+      <button type="button" class="runic-btn-reset-forge">
+        <i class="fas fa-undo"></i> ${game.i18n.localize(`${MODULE_ID}.settings.forgeWindowReset`)}
+      </button>
+    </div>
+    <p class="notes hint">${game.i18n.localize(`${MODULE_ID}.settings.forgeWindowNotes`)}</p>
+  `;
+  section.appendChild(forgeRow);
+  forgeRow.querySelector(".runic-btn-reset-forge").addEventListener("click", async () => {
+    await resetRuneforgeSize();
+    ui.notifications.info(game.i18n.localize(`${MODULE_ID}.settings.forgeWindowDone`));
   });
 });
 
@@ -291,14 +330,14 @@ function buildPresetManagerContent() {
         const shade = i % 2 === 0 ? "row-shade-a" : "row-shade-b";
         const rarity = presetRarity(preset);
         html += `
-          <div class="preset-manager-row ${shade}" data-preset-id="${preset.id}">
+          <div class="preset-manager-row ${shade}" data-preset-id="${escapeHtml(preset.id)}">
             <div class="preset-manager-info">
               ${presetMiniSockets(preset)}
-              <span class="preset-manager-name">${preset.name}</span>
+              <span class="preset-manager-name">${escapeHtml(preset.name)}</span>
               ${presetMetaMarkup(preset)}
               <span class="preset-entry-rarity" data-rarity="${rarity}">${rarity}</span>
             </div>
-            <button type="button" class="preset-manager-delete" data-preset-id="${preset.id}">
+            <button type="button" class="preset-manager-delete" data-preset-id="${escapeHtml(preset.id)}">
               <i class="fas fa-trash"></i> ${game.i18n.localize(`${MODULE_ID}.presets.delete`)}
             </button>
           </div>`;
@@ -311,8 +350,15 @@ function buildPresetManagerContent() {
   return html;
 }
 
+Hooks.on("renderDialogV2", app => {
+  if (!app.options.classes?.includes("runic-dialog")) return;
+  app.element?.classList.add("themed", "theme-dark");
+  if (app.window?.icon) app.window.icon.className = `window-icon fa-fw ${MODULE_ICON}`;
+});
+
 function openPresetManager() {
   foundry.applications.api.DialogV2.wait({
+    classes: ["runic-dialog"],
     window: { title: game.i18n.localize(`${MODULE_ID}.presets.settingsTitle`) },
     position: { width: 400 },
     content: buildPresetManagerContent(),
@@ -333,17 +379,21 @@ function wirePresetManagerButtons(root) {
       const id = btn.dataset.presetId;
       const name = btn.closest(".preset-manager-row")?.querySelector(".preset-manager-name")?.textContent ?? "";
       const ok = await foundry.applications.api.DialogV2.confirm({
+        classes: ["runic-dialog", "runic-dialog-danger"],
+        position: { width: 400 },
         window: { title: game.i18n.localize(`${MODULE_ID}.presets.settingsTitle`) },
-        content: `<p>${game.i18n.format(`${MODULE_ID}.presets.confirmDelete`, { name })}</p>`,
+        content: `<p>${game.i18n.format(`${MODULE_ID}.presets.confirmDelete`, { name: escapeHtml(name) })}</p>`,
         rejectClose: false
       });
       if (!ok) return;
       await deletePreset(id);
-      ui.notifications.info(game.i18n.format(`${MODULE_ID}.presets.deleted`, { name }));
+      runeNotify("info", game.i18n.format(`${MODULE_ID}.presets.deleted`, { name }));
       const content = root.querySelector(".runic-preset-manager-content");
       if (content) {
+        const top = content.scrollTop;
         content.outerHTML = buildPresetManagerContent();
         wirePresetManagerButtons(root);
+        root.querySelector(".runic-preset-manager-content").scrollTop = top;
       }
     });
   });

@@ -1,13 +1,17 @@
-import { dnd5eDisplayDistance } from "./utils.js";
-import { statNarrationKey, triggerMatches } from "./rune-engine.js";
-import { ACTION_TYPES, teleportDir, teleportFeet, resolveDie, resolveRoundsDie, applyDieTokens } from "./rune-defs.js";
+import { dnd5eDisplayDistance, damageTypeLabel, escapeHtml } from "./utils.js";
+import { triggerMatches } from "./rune-engine.js";
+import { audienceOf } from "./rune-table.js";
+import { ACTION_TYPES, STAT_TEXT, teleportDir, teleportFeet, resolveDie, resolveRoundsDie, applyDieTokens } from "./rune-defs.js";
 
 const MODULE_ID = "gm-runic-items";
+
+// make every line go into a chat card as HTML
+const asText = data => Object.fromEntries(Object.entries(data).map(([field, value]) => [field, typeof value === "string" ? escapeHtml(value) : value]));
 
 // mirrors the engine helper so narrated lines match live ones
 function engine(key, data) {
   if (!data) return game.i18n.localize(`${MODULE_ID}.engine.${key}`);
-  const out = { ...data };
+  const out = asText(data);
   for (const field of ["distance", "penalty", "remaining", "radius"]) {
     if (typeof out[field] !== "number") continue;
     const shown = dnd5eDisplayDistance(out[field]);
@@ -19,7 +23,7 @@ function engine(key, data) {
 
 function narrate(key, data) {
   if (!data) return game.i18n.localize(`${MODULE_ID}.narrate.${key}`);
-  const out = { ...data };
+  const out = asText(data);
   if (typeof out.radius === "number") {
     const shown = dnd5eDisplayDistance(out.radius);
     out.radius = shown.value;
@@ -76,7 +80,7 @@ async function describeAction(action, ctx, def) {
         if (r) lines.push(r);
         break;
       }
-      const key = statNarrationKey(action.stat);
+      const key = STAT_TEXT[action.stat];
       if (!key) break;
       lines.push(engine(key, { name }));
       const r = roundsLine(rounds, true);
@@ -106,9 +110,11 @@ async function describeAction(action, ctx, def) {
       if (r) lines.push(r);
       break;
     }
-    case "brand":
-      lines.push(engine("brand", { name, die }));
+    case "brand": {
+      const by = whoLabel("self", ctx);
+      lines.push(action.dtype ? engine("brandTyped", { name, die, by, dtype: damageTypeLabel(action.dtype) }) : engine("brand", { name, die, by }));
       break;
+    }
     case "contagion": {
       const rounds = await resolveRounds(action, ctx);
       lines.push(engine("contagion", { name }));
@@ -175,15 +181,19 @@ export async function narrateUntargeted(defs, item, ctx) {
   if (!matched.length) return;
 
   const blocks = [];
-  for (const def of matched) {
+  for (const rune of matched) {
+    const def = rune.cursed && !item?.system?.identified
+      ? { ...rune, name: game.i18n.localize(`${MODULE_ID}.runeforge.cursedName`), description: game.i18n.localize(`${MODULE_ID}.runeforge.cursedDesc`) } : rune;
     const lines = await describeRuneOutcome(def, ctx);
     if (!lines.length) continue;
-    blocks.push(`<p class="runic-narrate-line"><strong>${def.name}</strong>: ${lines.join(" ")}</p>`);
+    blocks.push(`<p class="runic-narrate-line"><strong>${escapeHtml(def.name)}</strong>: ${lines.join(" ")}</p>`);
   }
   if (!blocks.length) return;
 
+  const to = audienceOf(ctx.seen, ctx.actor);
   await ChatMessage.create({
     speaker: { actor: ctx.actor },
+    ...(to ? { whisper: to } : {}),
     content:
       `<div class="runic-narrate-card chat-card">` +
       `<p class="runic-narrate-head">${narrate("header", { item: item?.name ?? "" })}</p>` +

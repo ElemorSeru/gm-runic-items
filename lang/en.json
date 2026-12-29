@@ -57,14 +57,18 @@
       "cacheNotes": "Feats and spells are indexed from loaded compendiums on first use each session. Clear empties the cache. Refresh clears and rebuilds from currently loaded compendiums.",
       "automationMode": {
         "name": "Rune Automation",
-        "hint": "Automatic resolves rune effects instantly. Manual posts a chat card for each effect (damage, movement, status, saving throws) so a GM or player applies it with a click, similar to how a normal dnd5e attack's damage sits in chat until applied.",
+        "hint": "Automatic resolves runes as they trigger. With Chat cards, each rune posts its rule to chat with buttons to roll its dice and apply the results.",
         "auto": "Automatic",
-        "manual": "Manual (chat cards)"
+        "cards": "Chat cards"
       },
       "narrateUntargeted": {
         "name": "Describe untargeted rune attacks",
-        "hint": "When an attack with a runed weapon has nothing targeted, post a chat card describing what its runes would have done, with the dice already rolled, so the GM can apply it by hand. A natural 1 is never described."
-      }
+        "hint": "Posts a chat card when an attack with a runed weapon has nothing targeted. Automatic rolls the dice and says what its runes would have done, and Chat cards waits for you to pick the target. A natural 1 posts nothing."
+      },
+      "forgeWindowLabel": "Runeforge Window",
+      "forgeWindowReset": "Reset Window Size",
+      "forgeWindowNotes": "Puts the Runeforge back at its default size in the middle of the screen. Use it if the window ends up too big or out of reach.",
+      "forgeWindowDone": "Runeforge window size reset."
     },
     "presets": {
       "save": "Save Preset",
@@ -95,7 +99,7 @@
         "crystal-anchor": "Undertow's pull triggers Sandhold automatically, dropping speed to zero, while Burntrace's disorientation extends to all ability checks.",
         "blight-field": "The Ashcloud follows the blighted target as they move. Anyone in the cloud loses cover and invisibility.",
         "ironwall": "Emberveil's push triggers Wardpulse with no save, and Forgeshield's AC bonus extends to all allies within {radius} {unit}.",
-        "morrains-resolve": "Guardian's Rush becomes a free action. The defender rushes to protect allies without spending their reaction."
+        "morrains-resolve": "Guardian's Rush becomes a free action, once per round. The defender rushes to protect allies without spending their reaction."
       }
     },
     "crack": {
@@ -125,8 +129,8 @@
         "partial": "{actor} rushes toward {ally} but cannot close the distance in time. {attacker} suffers no penalty."
       },
       "stonewarden": {
-        "flared": "{name}'s Stonewarden rune flares, restoring {total} HP as they fall below half health.",
-        "prone": "Stonewarden pulses as {name} falls prone while wounded, restoring {total} HP."
+        "flared": "{name}'s Stonewarden rune flares as they become Bloodied, restoring {total} HP.",
+        "prone": "Stonewarden pulses as {name} falls prone while Bloodied, restoring {total} HP."
       },
       "ashenmantle": {
         "erupted": "{name}'s Ashen Mantle erupts. They gain resistance to all damage and cannot be moved or knocked prone this round."
@@ -140,7 +144,7 @@
         "active": "Mirageward flickers around {target}. They cannot make opportunity attacks until {attacker}'s next turn."
       },
       "emberbrand": {
-        "ignited": "{target} is branded with ember fire. Allies who hit them deal extra {die} {dtype} until {actor}'s next turn.",
+        "ignited": "{target} is branded with ember fire. {actor} and their allies deal extra {die} {dtype} each time they hit them, until {actor}'s next turn.",
         "tick": "{name} takes {total} additional {dtype} damage from Emberbrand."
       },
       "sandgrasp": {
@@ -166,40 +170,42 @@
         "held": "{target}'s movement is reduced by {penalty} {unit} from Sandhold."
       },
       "ashcloud": {
-        "erupted": "Ashcloud erupts. Creatures in the cloud must save or be poisoned.",
+        "erupted": "Ashcloud erupts. The attacker's enemies in the cloud must save or be poisoned.",
         "failed": "{name} fails the save and takes {total} poison damage."
       },
       "undertow": {
-        "pulled": "{target} is dragged {distance} {unit} toward the impact by Undertow."
+        "pulled": "{target} is dragged {distance} {unit} toward {actor} by Undertow."
       },
       "scorcheye": {
         "stripped": "Scorcheye strips {target}'s concealment. They cannot use cover or invisibility until your next turn."
       },
       "wasteblight": {
-        "poisoned": "{target} is infected by Wasteblight. Nearby creatures risk spreading corruption.",
+        "poisoned": "{target} is infected by Wasteblight. The attacker's enemies who end their turn next to them risk catching the corruption.",
         "spread": "{name} fails the save and takes {total} poison damage from spreading Wasteblight.",
         "resisted": "{name} resists the Wasteblight spread."
-      }
+      },
+      "noGm": "Couldn't run the runes. A GM has to be connected."
     },
     "effects": {
-      "emberveilBlocked": "Repelled by Emberveil. Cannot move into {target}'s space until the end of the round.",
-      "wardpulseBlock": "Bonus action is blocked this round by Wardpulse.",
+      "emberveilBlocked": "Repelled by Emberveil. Cannot move into {target}'s space until the start of its next turn.",
+      "wardpulseBlock": "Bonus action blocked by Wardpulse until the end of its next turn.",
       "forgeshield": "AC increased by 2 for 2 rounds from the Forgeshield aura.",
       "vanguardDisadvantage": "Disadvantage on all attack rolls until the end of the round due to Guardian's Rush.",
-      "stonecleft": "Movement speed is halved until the end of the round due to Stonecleft.",
-      "mirageward": "Cannot make opportunity attacks until {attacker}'s next turn due to Mirageward.",
+      "stonecleft": "Movement speed is halved for 1 round due to Stonecleft.",
+      "mirageward": "Cannot make opportunity attacks until the start of {attacker}'s next turn due to Mirageward.",
+      "miragewardParty": "Safe from opportunity attacks until the start of {attacker}'s next turn due to Mirageward.",
       "ruinmark": "AC reduced by 2 for {rounds} round(s) due to Ruinmark.",
-      "emberbranded": "Marked by Emberbrand. Allies who hit this creature deal an extra {die} {dtype} damage.",
+      "emberbranded": "Marked by Emberbrand. Whoever branded it and their allies deal an extra {die} {dtype} damage each time they hit this creature.",
       "sandgrasp": "Movement speed reduced by {penalty} {unit} due to Sandgrasp.",
       "burntrace": "Marked by Burntrace. Disadvantage on attack rolls for 1 round.",
       "burntraceAnchored": "Marked by Burntrace. Disadvantage on attack rolls and ability checks for 1 round.",
       "sandhold": "Movement speed reduced by {penalty} {unit} due to Sandhold.",
       "sandholdAnchored": "Movement speed reduced to 0 due to Sandhold (Anchored).",
-      "scorcheye": "Concealment stripped by Scorcheye. Cannot benefit from cover or invisibility for 1 round.",
+      "scorcheye": "Concealment stripped by Scorcheye. Cannot benefit from cover or invisibility until the start of {attacker}'s next turn.",
       "scorcheyeBlightField": "Concealment stripped by Scorcheye while standing in the blight field. Cannot benefit from cover or invisibility.",
-      "wasteblight": "Infected by Wasteblight and poisoned. Adjacent creatures risk catching the corruption at the start of each of their turns.",
-      "ashenmantleResistance": "Resistance to all damage types this round due to Ashen Mantle.",
-      "ashenmantleImmovable": "Cannot be moved, pushed, or knocked prone this round due to Ashen Mantle.",
+      "wasteblight": "Infected by Wasteblight and poisoned. Enemies of whoever infected it risk catching the corruption if they end their turn next to it.",
+      "ashenmantleResistance": "Resistance to all damage types for 1 round due to Ashen Mantle.",
+      "ashenmantleImmovable": "Cannot be moved, pushed, or knocked prone for 1 round due to Ashen Mantle.",
       "armorAc": "AC increased by {bonus} due to Runic Ward."
     },
     "common": {
@@ -232,13 +238,19 @@
     },
     "saves": {
       "wardpulse": "Wardpulse (DC {dc})",
+      "wardpulseNoDc": "Wardpulse",
       "stonecleft": "Stonecleft (DC {dc})",
+      "stonecleftNoDc": "Stonecleft",
       "sandgrasp": "Sandgrasp (DC {dc})",
+      "sandgraspNoDc": "Sandgrasp",
       "ashcloud": "Ashcloud (DC {dc})",
-      "wasteblight": "Wasteblight Spread (DC {dc})"
+      "ashcloudNoDc": "Ashcloud",
+      "wasteblight": "Wasteblight Spread (DC {dc})",
+      "wasteblightNoDc": "Wasteblight Spread"
     },
     "engine": {
       "saveFlavor": "{rune} (DC {dc})",
+      "saveFlavorNoDc": "{rune}",
       "resisted": "{name} resists {rune}.",
       "pushed": "{name} is pushed {distance} {unit} away.",
       "pulled": "{name} is dragged {distance} {unit}.",
@@ -251,6 +263,7 @@
       "reminder": "{name}: {text}.",
       "cloud": "{rune} leaves a lingering cloud at the impact point.",
       "cloudTick": "{name} fails the save and takes {total} damage inside the {rune} cloud.",
+      "cloudTickTyped": "{name} fails the save and takes {total} {dtype} damage inside the {rune} cloud.",
       "light": "{name} sheds bright light in a {radius} {unit} radius.",
       "lightDesc": "Shedding bright light from {rune}.",
       "statAcBonus": "{name} gains +2 AC.",
@@ -259,10 +272,16 @@
       "statAcPenaltyDesc": "AC reduced by 2 due to {rune}.",
       "statSpeedPenalty": "{name} has their speed reduced by {penalty} {unit}.",
       "statSpeedPenaltyDesc": "Movement speed reduced by {penalty} {unit} due to {rune}.",
+      "statSpeedPenaltyWalk": "{name} has their walking speed reduced by {penalty} {unit}.",
+      "statSpeedPenaltyWalkDesc": "Walking speed reduced by {penalty} {unit} due to {rune}.",
       "statSpeedHalf": "{name} has their movement halved.",
       "statSpeedHalfDesc": "Movement speed halved due to {rune}.",
+      "statSpeedHalfWalk": "{name} has their walking speed halved.",
+      "statSpeedHalfWalkDesc": "Walking speed halved due to {rune}.",
       "statSpeedZero": "{name} has their speed reduced to 0.",
       "statSpeedZeroDesc": "Movement speed reduced to 0 due to {rune}.",
+      "statSpeedZeroWalk": "{name} has their walking speed reduced to 0.",
+      "statSpeedZeroWalkDesc": "Walking speed reduced to 0 due to {rune}.",
       "statDisadvAttack": "{name} suffers disadvantage on attack rolls.",
       "statDisadvAttackDesc": "Disadvantage on attack rolls due to {rune}.",
       "statInitAdv": "{name} rolls initiative with advantage.",
@@ -273,12 +292,17 @@
       "statDisadvCheckDesc": "Disadvantage on ability checks due to {rune}.",
       "lastsRound": "Lasts 1 round.",
       "lastsRounds": "Lasts {rounds} rounds.",
-      "brand": "{name} is branded: hits against them deal an extra {die} damage.",
-      "brandDesc": "Hits against this creature deal an extra {die} damage ({rune}).",
+      "brand": "{name} is branded: hits by {by} and their allies deal an extra {die} damage.",
+      "brandTyped": "{name} is branded: hits by {by} and their allies deal an extra {die} {dtype} damage.",
+      "brandDesc": "Hits against this creature by {by} and their allies deal an extra {die} damage ({rune}).",
+      "brandDescTyped": "Hits against this creature by {by} and their allies deal an extra {die} {dtype} damage ({rune}).",
       "brandTick": "{name} takes {total} extra damage from {rune}.",
+      "brandTickTyped": "{name} takes {total} extra {dtype} damage from {rune}.",
       "contagion": "{name} becomes contagious.",
       "contagionDesc": "Creatures ending their turn adjacent to this creature must save or be afflicted ({rune}).",
+      "contagionWhileDesc": "While this creature is {status}, creatures ending their turn adjacent to it must save or be afflicted ({rune}).",
       "contagionSpread": "{name} is afflicted by {rune} and takes {total} damage.",
+      "contagionSpreadTyped": "{name} is afflicted by {rune} and takes {total} {dtype} damage.",
       "contagionResisted": "{name} resists {rune}.",
       "allyDashNone": "The rune calls out, but no ally is in range to answer (up to {distance} {unit}).",
       "allyDashPick": "Choose an ally to move up to {distance} {unit} toward the target.",
@@ -293,6 +317,8 @@
       "statDenyReaction": "{name} loses their reaction.",
       "statDenyBonusDesc": "Bonus action denied by {rune}.",
       "statDenyReactionDesc": "Reaction denied by {rune}.",
+      "statImmovable": "{name} can't be moved or knocked prone.",
+      "statImmovableDesc": "Can't be moved or knocked prone due to {rune}.",
       "teleportToward": "{name} blinks {distance} {unit} closer.",
       "teleportAway": "{name} blinks {distance} {unit} away.",
       "teleportBlocked": "{name} cannot blink. No visible space in that direction."
@@ -369,8 +395,8 @@
           "desc": "Fires when the wearer is hit by a melee attack."
         },
         "halfHp": {
-          "name": "Below Half HP",
-          "desc": "Fires when damage drops the wearer below half HP."
+          "name": "Bloodied",
+          "desc": "Fires when damage makes the wearer Bloodied, which is half HP or less unless your world changes it."
         },
         "turnStart": {
           "name": "Turn Start Aura",
@@ -398,7 +424,7 @@
         },
         "proximity": {
           "name": "Enemy Approach",
-          "desc": "Fires when an enemy first moves within {radius} {unit} of the wearer."
+          "desc": "Fires in combat when an enemy first moves within {radius} {unit} of the wearer."
         },
         "combatStart": {
           "name": "Combat Start",
@@ -437,7 +463,8 @@
         "none": "Unlimited",
         "round": "Once / Round",
         "combat": "Once / Combat",
-        "rest": "Once / Rest"
+        "rest": "Once / Rest",
+        "lands": "A passed save doesn't use it up"
       },
       "act": {
         "add": "+ Add Action",
@@ -459,8 +486,10 @@
         "distance": "Distance",
         "direction": "Direction",
         "effect": "Effect",
+        "speeds": "Speeds",
         "mode": "Mode",
         "damageType": "Damage type",
+        "damageTypeNone": "None",
         "condition": "Condition",
         "dieRange": {
           "damage": "{min} - {max} damage",
@@ -532,7 +561,8 @@
           "initAdv": "Initiative adv.",
           "disadvCheck": "Check disadv.",
           "denyBonus": "Deny Bonus Action",
-          "denyReaction": "Deny Reaction"
+          "denyReaction": "Deny Reaction",
+          "immovable": "Can't be moved"
         },
         "damage": {
           "damage": "Damage",
@@ -546,10 +576,14 @@
         "teleport": {
           "away": "Blink away",
           "toward": "Blink toward"
+        },
+        "speeds": {
+          "all": "All speeds",
+          "walk": "Walking only"
         }
       },
       "reminderPh": "Reminder text, e.g. cannot make opportunity attacks...",
-      "cloudNote": "Anchored at the impact point. Uses this rune's save gate and rarity die for its per-round tick, for 3 rounds.",
+      "cloudNote": "Stays at the impact point. A creature that starts its turn in it makes this save or takes the damage.",
       "preview": {
         "title": "Live Preview",
         "locked": "CORE (locked)",
@@ -577,6 +611,7 @@
         "descPh": "What changes when the trio is socketed together...",
         "skipSave": "Remove the saving throw from member runes while the combo is active",
         "skipSaveFor": "{name} always lands (no save)",
+        "keepsExtra": "Extra actions from its file: {count}. They stay with the combo when you forge it again.",
         "save": "Forge Combo",
         "saved": "Combo \"{name}\" forged.",
         "edit": "Edit",
@@ -593,9 +628,14 @@
         "invalid": "Cannot forge: {errors}"
       },
       "phrase": {
-        "and": "and",
-        "saveOr": "or",
-        "save": "{who} makes a DC {dc} {ability} save",
+        "listSep": ", ",
+        "listLast": " and ",
+        "sentence": {
+          "save": "{lead} {who} makes a DC {dc} {ability} save.",
+          "saveOr": "{lead} {who} makes a DC {dc} {ability} save or {effects}.",
+          "group": "{who} {effects}{suffix}.",
+          "lead": "{lead} {rest}"
+        },
         "critAuto": "On a critical hit, the save automatically fails.",
         "onSaveHalf": " (halved on a successful save)",
         "onSaveFull": " regardless of the save",
@@ -604,7 +644,7 @@
           "onHit": "On a hit,",
           "onCrit": "On a critical hit,",
           "whenStruck": "When the wearer is struck by a melee attack,",
-          "halfHp": "When the wearer drops below half HP,",
+          "halfHp": "When the wearer becomes Bloodied,",
           "turnStart": "At the start of the owner's turn,",
           "onMiss": "When the attack misses,",
           "onKill": "When the target is slain,",
@@ -620,7 +660,8 @@
         "limit": {
           "round": "Once per round.",
           "combat": "Once per combat.",
-          "rest": "Once per rest."
+          "rest": "Once per rest.",
+          "lands": "A passed save doesn't use it up."
         },
         "who": {
           "target": "the target",
@@ -640,29 +681,41 @@
             "acBonus": "gains +2 AC",
             "acPenalty": "has their AC reduced by 2",
             "speedPenalty": "has their speed reduced by {die}×{pip} {unit}",
+            "speedPenaltyWalk": "has their walking speed reduced by {die}×{pip} {unit}",
             "speedHalf": "has their movement halved",
+            "speedHalfWalk": "has their walking speed halved",
             "speedZero": "has their speed reduced to 0",
+            "speedZeroWalk": "has their walking speed reduced to 0",
             "disadvAttack": "suffers disadvantage on attack rolls",
             "tempHp": "gains {die} temporary HP",
             "resistAll": "gains resistance to all damage",
             "initAdv": "rolls initiative with advantage",
             "disadvCheck": "suffers disadvantage on ability checks",
             "denyBonus": "loses their bonus action",
-            "denyReaction": "loses their reaction"
+            "denyReaction": "loses their reaction",
+            "immovable": "can't be moved or knocked prone"
           },
           "damage": "takes {die} {type} damage",
           "heal": "regains {die} HP",
           "status": "is {status}",
-          "cloud": "A {radius} {unit} cloud lingers at the impact point, repeating this rune's save and damage each round for 3 rounds.",
+          "cloud": "A {radius} {unit} cloud lingers at the impact point for {rounds} rounds. A creature that starts its turn in it must make a DC {dc} {ability} save or take {die} damage.",
+          "cloudOne": "A {radius} {unit} cloud lingers at the impact point for 1 round. A creature that starts its turn in it must make a DC {dc} {ability} save or take {die} damage.",
+          "cloudTyped": "A {radius} {unit} cloud lingers at the impact point for {rounds} rounds. A creature that starts its turn in it must make a DC {dc} {ability} save or take {die} {type} damage.",
+          "cloudTypedOne": "A {radius} {unit} cloud lingers at the impact point for 1 round. A creature that starts its turn in it must make a DC {dc} {ability} save or take {die} {type} damage.",
+          "cloudStatus": " On a failed save it's also {status}.",
           "light": "sheds bright light in a {radius} {unit} radius for 1 round",
           "teleport": {
             "away": "blinks up to {radius} {unit} away, to a space in view",
             "toward": "blinks up to {radius} {unit} closer, to a space in view"
           },
-          "brand": "is branded - creatures that hit them deal an extra {die} damage while the brand lasts",
-          "contagion": "becomes contagious - creatures ending their turn adjacent to them must make a DC {dc} {ability} save or be afflicted",
+          "brand": "is branded - you and your allies deal an extra {die} damage on each hit against them while the brand lasts",
+          "brandTyped": "is branded - you and your allies deal an extra {die} {type} damage on each hit against them while the brand lasts",
+          "contagion": "becomes contagious - creatures ending their turn adjacent to them must make a DC {dc} {ability} save or be afflicted and take {die} damage",
+          "contagionWhile": "becomes contagious while {status} - creatures ending their turn adjacent to them must make a DC {dc} {ability} save or be afflicted and take {die} damage",
+          "contagionTyped": "becomes contagious - creatures ending their turn adjacent to them must make a DC {dc} {ability} save or be afflicted and take {die} {type} damage",
+          "contagionWhileTyped": "becomes contagious while {status} - creatures ending their turn adjacent to them must make a DC {dc} {ability} save or be afflicted and take {die} {type} damage",
           "allyDash": "One nearby ally may immediately move up to {die}×{pip} {unit} toward the target.",
-          "guardianRush": "The wearer may use their reaction to move adjacent to the struck ally; reaching them imposes disadvantage on the attacker's attacks for 1 round."
+          "guardianRush": "The wearer may use their reaction to move adjacent to the struck ally. Reaching them imposes disadvantage on the attacker's attacks for 1 round."
         },
         "forRound": " for 1 round",
         "forRounds": " for {rounds} rounds",
@@ -670,14 +723,13 @@
         "passiveAc": "Grants a passive AC bonus based on runic rarity while equipped."
       },
       "brandNote": "Marks the target. Each later hit against them deals an extra rarity die of damage while the brand lasts.",
-      "contagionNote": "The target spreads the chosen status to adjacent creatures at the start of each combat turn.",
+      "contagionNote": "Creatures that end their turn next to the target risk catching the chosen status.",
       "guardianNote": "The wearer may use their reaction to move adjacent to the struck ally. If they reach them, the attacker suffers attack disadvantage.",
       "tmpl": {
         "mirageward": "Cannot make opportunity attacks until the start of your next turn.",
         "scorcheye": "Cannot benefit from cover or invisibility until the start of your next turn.",
         "emberveil": "Cannot re-enter your space until the start of their next turn.",
-        "wardpulse": "Loses their bonus action until the end of their next turn.",
-        "ashenmantle": "Cannot be moved or knocked prone while the resistance is active."
+        "wardpulse": "Loses their bonus action until the end of their next turn."
       },
       "issues": {
         "head": "Not ready to forge yet:",
@@ -690,27 +742,31 @@
       }
     },
     "UpdateCheck": {
-      "Title": "Release Notes",
+      "Title": "Runic Items Updates",
       "Tooltip": "Update available: {version}",
       "ViewHistory": "View full history on GitHub",
       "NoNotes": "No release notes provided for this version.",
       "Close": "Close"
     },
     "migration": {
-      "warnFound": "[Runic Items] Found {count} item(s) referencing a rune that no longer exists - check the console for details."
+      "warnFound": "[Runic Items] Found {count} item(s) referencing a rune that no longer exists - check the console for details.",
+      "magicalMissed": "[Runic Items] Couldn't mark some runic weapons as magical. Reload to try again.",
+      "attuneFirst": "[Runic Items] These weapons are magical now, so their runes need attunement to work: {names}"
     },
     "rune": {
       "stonecleft": {
-        "description": "On a hit, the target makes a DC 13 Strength save or is pushed {die}×{pip} {unit} away and has their movement halved for 1 round. On a critical hit, they automatically fail the save."
+        "description": "On a hit, the target makes a DC 13 Strength save or is pushed {die}×{pip} {unit} away and has their movement halved for 1 round. On a critical hit, they automatically fail the save.",
+        "descriptionNoDc": "On a hit, the target makes a Strength save or is pushed {die}×{pip} {unit} away and has their movement halved for 1 round. On a critical hit, they automatically fail the save."
       },
       "mirageward": {
         "description": "On a hit, the target loses the ability to make opportunity attacks until the start of your next turn."
       },
       "emberbrand": {
-        "description": "On a critical hit, the target is branded with ember fire. Until the start of your next turn, allies who hit the target deal an extra {die} fire or radiant damage."
+        "description": "On a critical hit, the target is branded with ember fire. Until the start of your next turn, you and your allies deal an extra {die} fire or radiant damage each time you hit it, picked at random when the brand goes on."
       },
       "sandgrasp": {
-        "description": "On a hit, the target makes a DC 15 Strength save or their speed is reduced by {die}×{pip} {unit} until the end of their next turn."
+        "description": "On a hit, the target makes a DC 15 Strength save or their speed is reduced by {die}×{pip} {unit} until the end of their next turn.",
+        "descriptionNoDc": "On a hit, the target makes a Strength save or their speed is reduced by {die}×{pip} {unit} until the end of their next turn."
       },
       "ruinmark": {
         "description": "On a hit, the target's armor is cracked. Their AC is reduced by 2 for {die} rounds. Any attacker benefits from this opening."
@@ -725,34 +781,37 @@
         "description": "On a hit, desert sand hardens around the target. Their movement speed is reduced by {die}×{pip} {unit} for 1 round."
       },
       "ashcloud": {
-        "description": "On a hit, a cloud of rift ash erupts at the impact point. Creatures in the cloud must make a DC 14 Constitution save or be poisoned and take {die} poison damage."
+        "description": "On a hit, a cloud of rift ash erupts at the impact point and lingers for 3 rounds. Your enemies in the cloud must make a DC 14 Constitution save or be poisoned and take {die} poison damage, and again when they start their turn in it.",
+        "descriptionNoDc": "On a hit, a cloud of rift ash erupts at the impact point and lingers for 3 rounds. Your enemies in the cloud must make a Constitution save or be poisoned and take {die} poison damage, and again when they start their turn in it."
       },
       "undertow": {
-        "description": "On a hit, rift energy drags the target {die}×{pip} {unit} toward the impact point."
+        "description": "On a hit, rift energy drags the target {die}×{pip} {unit} toward you."
       },
       "scorcheye": {
         "description": "On a hit, the heat-haze clarity of the desert strips concealment. The target cannot benefit from cover or invisibility until the start of your next turn."
       },
       "wasteblight": {
-        "description": "On a hit, rift corruption spreads through the target. While poisoned, creatures ending their turn adjacent to them must make a DC 13 Constitution save or become poisoned and take {die} poison damage."
+        "description": "On a hit, rift corruption spreads through the target. While the target is poisoned, your enemies ending their turn adjacent to it must make a DC 13 Constitution save or become poisoned and take {die} poison damage.",
+        "descriptionNoDc": "On a hit, rift corruption spreads through the target. While the target is poisoned, your enemies ending their turn adjacent to it must make a Constitution save or become poisoned and take {die} poison damage."
       },
       "emberveil": {
         "description": "Grants a passive AC bonus based on runic rarity. When struck by a melee attack, the attacker is pushed {die}×{pip} {unit} directly away and cannot re-enter your space until the start of their next turn."
       },
       "stonewarden": {
-        "description": "When the wearer drops below half HP, the rune flares and restores {die} HP. Once per combat."
+        "description": "When the wearer becomes Bloodied, the rune flares and restores {die} HP. It also flares if the wearer falls prone while Bloodied. Once per combat."
       },
       "vanguard": {
-        "description": "When an ally is struck by a melee attack, the wearer may use their reaction to move adjacent to that ally. The attacker suffers disadvantage on all attacks until the end of the round. Once per combat."
+        "description": "When an ally is struck by a melee attack, the wearer may use their reaction to move adjacent to that ally. If they reach the ally's side, the attacker suffers disadvantage on all attacks until the end of the round. Once per combat."
       },
       "wardpulse": {
-        "description": "When struck by a melee attack, the attacker makes a DC 14 Constitution save or loses their bonus action until the end of their next turn. Once per round."
+        "description": "When struck by a melee attack, the attacker makes a DC 14 Constitution save or loses their bonus action until the end of their next turn. Once per round.",
+        "descriptionNoDc": "When struck by a melee attack, the attacker makes a Constitution save or loses their bonus action until the end of their next turn. Once per round."
       },
       "forgeshield": {
         "description": "When struck by a melee attack, allies within {radius} {unit} of the wearer gain +2 AC for 2 rounds."
       },
       "ashenmantle": {
-        "description": "When the wearer drops to or below half HP for the first time, they gain resistance to all damage types for 1 round and cannot be moved or knocked prone while the resistance is active. Once per rest."
+        "description": "When the wearer becomes Bloodied for the first time, they gain resistance to all damage types for 1 round and cannot be moved or knocked prone while the resistance is active. Once per rest."
       },
       "ability": {
         "str": {
@@ -794,6 +853,7 @@
       "saveDc": "Save DC must be between 5 and 30.",
       "saveCritType": "Critical auto-fail must be true or false.",
       "usesPer": "Use limit must be round, combat, or rest.",
+      "usesLands": "The use limit's passed save option must be on or off.",
       "actionsCount": "Add between 1 and 8 actions.",
       "actionType": "Action {index} has an unknown type.",
       "actionKey": "Action {index} needs a key.",
@@ -812,9 +872,12 @@
       "actionOnSaveHalf": "Only damage actions can be halved on a save.",
       "actionDir": "Action {index}'s direction must be away or toward.",
       "actionStat": "Action {index} has an unknown stat option.",
+      "actionSpeeds": "Action {index} has an unknown speeds option.",
       "actionKind": "Action {index} must be damage or heal.",
       "actionDtype": "Action {index} has an unknown damage type.",
       "actionText": "Action {index} needs its reminder text filled in.",
+      "actionDieType": "Action {index}'s dice formula must be text of 40 characters or fewer.",
+      "actionDieFormula": "Action {index}'s dice formula ({die}) isn't valid.",
       "comboGlyph": "Combo glyph is required.",
       "comboRunesCount": "Pick exactly 3 distinct runes.",
       "comboRuneUnresolved": "The rune \"{id}\" no longer exists.",
@@ -832,23 +895,6 @@
       "comboImportError": "Combo \"{name}\": {message}",
       "trioCoreCombo": "This trio already forms a core combo.",
       "trioCustomCombo": "This trio already forms a custom combo."
-    },
-    "manual": {
-      "apply": "Apply",
-      "applied": "Applied",
-      "genericDamage": "damage",
-      "bodyHeal": "{name} regains {total} hit points.",
-      "bodyDamage": "{name} takes {total} {type} damage.",
-      "bodyPulled": "{name} is pulled {distance} {unit}.",
-      "bodyPushed": "{name} is pushed {distance} {unit}.",
-      "bodyMoved": "{name} moves {distance} {unit}.",
-      "bodyStatus": "{name} becomes {status}.",
-      "bodyEffect": "{name} is affected by {effect}.",
-      "bodyUpdate": "{name} is updated.",
-      "bodyTemplate": "{name} places an area effect.",
-      "saveFlavor": "{rune} - saving throw (DC {dc})",
-      "bodySave": "A saving throw (DC {dc} {ability}) determines the outcome.",
-      "rollSave": "Saving Throw DC {dc} ({ability})"
     },
     "narrate": {
       "header": "{item} hit nothing that was targeted. Resolve these by hand:",
@@ -869,6 +915,196 @@
         "enemies": "Each enemy within {radius} {unit}",
         "area": "Each creature within {radius} {unit}"
       }
+    },
+    "cards": {
+      "trigger": {
+        "onHit": "{actor} hits {target}.",
+        "onCrit": "{actor} scores a critical hit on {target}.",
+        "onMiss": "{actor} misses {target}.",
+        "onKill": "{actor} drops {target} to 0 HP.",
+        "onSpellCast": "{actor} casts a spell.",
+        "whenStruck": "{attacker} hits {actor} with a melee attack.",
+        "whenMissed": "{attacker} misses {actor} with a melee attack.",
+        "halfHp": "{actor} becomes Bloodied.",
+        "concBreak": "{actor}'s concentration ends.",
+        "proximity": "{attacker} moves within {distance} {unit} of {actor}.",
+        "allyStruck": "{attacker} hits {target} with a melee attack.",
+        "whenProne": "{actor} is knocked prone.",
+        "combatStart": "Combat starts.",
+        "turnStart": "{actor}'s turn starts.",
+        "turnEnd": "{actor}'s turn ends.",
+        "brandTick": "{actor} hits {target}, who is branded.",
+        "cloudTick": "{target} starts its turn in the cloud.",
+        "contagionSpread": "{target} ends its turn next to {attacker}.",
+        "untargeted": "{actor} attacks with nothing targeted.",
+        "onHitSeveral": "{actor} hits more than one creature.",
+        "onCritSeveral": "{actor} scores a critical hit on more than one creature."
+      },
+      "roll": {
+        "distance": "Roll distance",
+        "speedLoss": "Roll speed loss",
+        "runeDamage": "Roll rune damage",
+        "healing": "Roll healing",
+        "duration": "Roll duration",
+        "tempHp": "Roll temporary HP"
+      },
+      "rolled": {
+        "distance": "Distance",
+        "speedLoss": "Speed loss",
+        "runeDamage": "Rune damage",
+        "healing": "Healing",
+        "duration": "Duration",
+        "tempHp": "Temporary HP"
+      },
+      "rollFlavor": "{rune}: {label}",
+      "rollSave": "Roll {ability} save",
+      "savingThrow": "{ability} saving throw, DC {dc}",
+      "savingThrowNoDc": "{ability} saving throw",
+      "savePassed": "{name} succeeds on the saving throw.",
+      "saveFailed": "{name} fails the saving throw.",
+      "saveAtTable": "Resolve the DC {dc} {ability} saving throw at the table.",
+      "saveAtTableNoDc": "Resolve the {ability} saving throw at the table.",
+      "critFails": "The critical hit causes the saving throw to fail.",
+      "alwaysLands": "The combo removes this saving throw.",
+      "noEffect": "No effect on a successful save.",
+      "noDamage": "{name} takes no damage after halving.",
+      "push": "Push up to {distance} {unit} away from {from}",
+      "speedHalved": "Movement halved for 1 round",
+      "speedReduced": "Speed reduced by {distance} {unit} until the end of its next turn",
+      "noOpportunity": "No opportunity attacks until the start of {from}'s next turn",
+      "shielded": "Safe from opportunity attacks until the start of {from}'s next turn",
+      "rush": "Move next to {ally}",
+      "disadvantage": "Disadvantage on attack rolls until the end of the round",
+      "mustReach": "{name} has to reach {ally} first.",
+      "damage": "{total} {type} damage",
+      "damageHalf": "{total} {type} damage, halved by the successful save",
+      "heal": "Regains {total} HP",
+      "moved": "Moved {distance} {unit}",
+      "targets": "Targets",
+      "button": {
+        "applyPush": "Apply push",
+        "applyEffect": "Apply effect",
+        "addReminder": "Add reminder",
+        "applyDamage": "Apply damage",
+        "applyHealing": "Apply healing",
+        "applyDisadvantage": "Apply disadvantage",
+        "move": "Move {name}",
+        "useReaction": "Use reaction",
+        "rush": "Use Guardian's Rush",
+        "applyPull": "Apply pull",
+        "applyBlink": "Apply blink",
+        "applyTempHp": "Apply temporary HP",
+        "applyCondition": "Apply condition",
+        "applyLight": "Apply light",
+        "placeCloud": "Place cloud",
+        "useTarget": "Use targeted token",
+        "pick": "Pick"
+      },
+      "chose": {
+        "useReaction": "Reaction used.",
+        "rush": "Guardian's Rush used."
+      },
+      "chosen": {
+        "useReaction": "{name} uses a reaction for {rune}.",
+        "rush": "{name} uses {rune}."
+      },
+      "applied": "Applied",
+      "kept": "{name} keeps the stronger {effect}.",
+      "expired": "This opportunity has passed.",
+      "used": {
+        "round": "Used this round.",
+        "combat": "Used this combat.",
+        "rest": "Used until a rest."
+      },
+      "gmOnly": "A GM can do this for {name}.",
+      "ownerOnly": "{name}'s player or a GM can do this.",
+      "gone": "{name} isn't on this scene anymore.",
+      "hiddenCreature": "a hidden creature",
+      "notHere": "{name} isn't on the scene you're viewing. View its scene to apply this.",
+      "notOnLevel": "{name} is on a Level you aren't viewing. View that Level to apply this.",
+      "receipt": {
+        "moved": "{name} moves {distance} {unit}.",
+        "blocked": "{name} can't move farther along this path.",
+        "held": "{name} can't be moved or knocked prone while Ashen Mantle lasts.",
+        "heldBy": "{name} can't be moved or knocked prone while {rune} lasts.",
+        "effect": "{name} gains {effect}.",
+        "damage": "{name} takes {amount} {type} damage.",
+        "heal": "{name} regains {amount} HP.",
+        "rolled": "The roll was {rolled}.",
+        "rolledSaved": "The roll was {rolled}, {saved} after the save.",
+        "damagePlain": "{name} takes {amount} damage.",
+        "cloud": "The cloud is placed where {name} stood when the rune went off.",
+        "cloudHere": "The cloud is placed on {name}."
+      },
+      "noSheet": "{name} has no character sheet, so runes can't be resolved against it.",
+      "failed": "Couldn't finish that step. Check the token is still on the scene and try again.",
+      "gmLeft": "The GM left while applying this. Check whether it went through before you press it again.",
+      "stat": {
+        "statAcBonus": "+2 AC",
+        "statAcPenalty": "AC reduced by 2",
+        "statSpeedHalf": "Movement halved",
+        "statSpeedHalfWalk": "Walking speed halved",
+        "statSpeedZero": "Speed reduced to 0",
+        "statSpeedZeroWalk": "Walking speed reduced to 0",
+        "statDisadvAttack": "Disadvantage on attack rolls",
+        "statDisadvCheck": "Disadvantage on ability checks",
+        "statResistAll": "Resistance to all damage",
+        "statInitAdv": "Advantage on initiative",
+        "statDenyBonus": "No bonus action",
+        "statDenyReaction": "No reaction",
+        "statImmovable": "Can't be moved or knocked prone"
+      },
+      "slowed": "Speed reduced by {distance} {unit}",
+      "slowedWalk": "Walking speed reduced by {distance} {unit}",
+      "tempHp": "{total} temporary HP",
+      "condition": "Condition: {status}",
+      "pull": "Pull up to {distance} {unit} toward {from}",
+      "blinkAway": "Blink up to {distance} {unit} away from {from}",
+      "blinkToward": "Blink up to {distance} {unit} toward {from}",
+      "light": "Bright light in a {radius} {unit} radius",
+      "forRound": "{what} (1 round)",
+      "forRounds": "{what} ({rounds} rounds)",
+      "untilTurnStart": "{what} until the start of {name}'s next turn",
+      "untilTurnEnd": "{what} until the end of {name}'s next turn",
+      "noConcealment": "No benefit from cover or invisibility",
+      "noReentry": "Can't move into {name}'s space until the start of its next turn",
+      "immovable": "Can't be moved against its will",
+      "disadvAttackCheck": "Disadvantage on attack rolls and ability checks",
+      "dash": "Move up to {distance} {unit} toward {to}",
+      "cloud": "Cloud with a {radius} {unit} radius centered where {name} stood when the rune went off",
+      "cloudHere": "Cloud with a {radius} {unit} radius centered on {name}",
+      "branded": "Takes {die} {type} damage each time {by} or an ally hits it",
+      "brandedPlain": "Takes {die} damage each time {by} or an ally hits it",
+      "contagion": "Can spread to creatures that end their turn next to it",
+      "contagionWhile": "Can spread to creatures that end their turn next to it while it's {status}",
+      "damagePlain": "{total} damage",
+      "applying": "{user} is applying this.",
+      "unfinished": "{user} started applying this and it never finished. Check before applying it again.",
+      "swing": {
+        "subtitle": "Waiting for a target",
+        "rule": "Nothing was targeted when this attack was rolled, so its runes are waiting. Target the creature that was attacked and press Use targeted token. The roll is then checked against that creature's AC and the runes carry on from there.",
+        "what": "Checks the roll against the token you've targeted, then posts the weapon's runes for it.",
+        "targetFirst": "Nothing is targeted. Target the creature that was attacked, then press this again.",
+        "otherScene": "This attack was rolled on another scene. View that scene to pick its target.",
+        "aimed": "{actor}'s attack is checked against {targets}.",
+        "hit": "Hit",
+        "miss": "Miss",
+        "waiting": "A GM has to be connected to resolve this.",
+        "subtitleDone": "Target picked",
+        "ruleDone": "Nothing was targeted when this attack was rolled. Its target was picked afterwards. To use its runes on another creature, target it and press Use targeted token again. Nothing already applied is taken back.",
+        "pickRule": "This attack hit more than one creature, and its runes affect one of them. Press Pick beside that creature and the runes carry on from there.",
+        "pickRuleDone": "This attack hit more than one creature, and its runes affect one of them. To use them on another creature, press Pick beside it. Nothing already applied is taken back.",
+        "pickWhat": "The roll hit more than one creature. Pick posts the weapon's runes for that one.",
+        "pickFor": "Pick {name}",
+        "picked": "{actor}'s runes are posted for {target}."
+      },
+      "byHand": {
+        "rule": "This move wasn't made because {gm} was viewing another scene. Press the button once you're viewing the scene, or move the token by hand.",
+        "ruleLevel": "This move wasn't made because {gm} was viewing another Level. Press the button once you're viewing that Level, or move the token by hand."
+      }
+    },
+    "movement": {
+      "forced": "Forced Movement"
     }
   }
 }

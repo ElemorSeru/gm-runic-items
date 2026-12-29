@@ -2,7 +2,7 @@
   "id": "gm-runic-items",
   "title": "GM Tools: Upgradable Runic Items",
   "description": "Inscribe named runes onto weapons and armor to grant combat effects, stat boosts, feats, and spells. Designed for GMs who want fast, thematic item upgrades without the crafting overhead.",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "compatibility": {
     "minimum": "12.328",
     "verified": "14"
@@ -19,7 +19,8 @@
   ],
   "styles": [
     "styles/runic-styles.css",
-    "styles/update-checker.css"
+    "styles/update-checker.css",
+    "styles/window-states.css"
   ],
   "languages": [
     {
@@ -38,7 +39,7 @@
         "type": "system",
         "compatibility": {
           "minimum": "4.1.0",
-          "maximum": "6.999",
+          "maximum": "6.1.999",
           "verified": "6.0.5"
         }
       }

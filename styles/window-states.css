@@ -1,0 +1,254 @@
+
+.application.runeforge-app,
+.application.runic-dialog,
+.application.runeforge-app :is(button, a.button, input, select, textarea),
+.application.runic-dialog :is(button, a.button, input, select, textarea) {
+  --button-focus-outline-color: transparent;
+  --input-focus-outline-color: var(--rf-gold-hi);
+  --button-hover-background-color: rgba(159, 146, 117, 0.22);
+  --button-hover-text-color: var(--rf-strong);
+  --button-hover-border-color: var(--rf-gold);
+  --color-shadow-primary: var(--rf-gold);
+  --color-scrollbar: var(--rf-gold);
+  --input-box-shadow: none;
+}
+
+.application.runeforge-app :is(button, a, summary, [role="button"], [role="tab"], [role="menuitem"], [role="menuitemradio"], [tabindex]):focus-visible,
+.application.runic-dialog :is(button, a, summary, [role="button"], [role="tab"], [role="menuitem"], [role="menuitemradio"], [tabindex]):focus-visible {
+  outline: 2px solid var(--rf-gold-hi);
+  outline-offset: 1px;
+}
+
+.application.runeforge-app :is(button, input, select, textarea):disabled,
+.application.runic-dialog :is(button, input, select, textarea):disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.application.runeforge-app .window-content :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select, textarea):focus,
+.application.runic-dialog .window-content :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select, textarea):focus {
+  outline: none;
+  border-color: var(--rf-gold-hi);
+  box-shadow: 0 0 6px var(--rf-gold);
+}
+
+.application.runeforge-app .window-content textarea,
+.application.runic-dialog .window-content textarea {
+  font-family: inherit;
+}
+
+.application.runeforge-app a:hover,
+.application.runic-dialog a:hover {
+  text-shadow: 0 0 8px var(--rf-gold);
+}
+
+.application.runeforge-app input[type="checkbox"],
+.application.runic-dialog input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid var(--rf-gold);
+  border-radius: 3px;
+  background: var(--rf-input);
+  cursor: pointer;
+}
+
+.application.runeforge-app input[type="checkbox"]::before,
+.application.runic-dialog input[type="checkbox"]::before,
+.application.runeforge-app input[type="checkbox"]:checked::before,
+.application.runic-dialog input[type="checkbox"]:checked::before {
+  content: none;
+}
+
+.application.runeforge-app input[type="checkbox"]:checked,
+.application.runic-dialog input[type="checkbox"]:checked {
+  border-color: var(--rf-gold-hi);
+  background: var(--rf-gold-fill);
+}
+
+.application.runeforge-app input[type="checkbox"]:checked::after,
+.application.runic-dialog input[type="checkbox"]:checked::after {
+  content: "\f00c";
+  width: auto;
+  height: auto;
+  font-family: var(--font-awesome, "Font Awesome 6 Pro");
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--rf-ink);
+}
+
+.application.runeforge-app input[type="checkbox"]:focus-visible,
+.application.runic-dialog input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--rf-gold-hi);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+.application.runeforge-app input[type="checkbox"]:disabled,
+.application.runic-dialog input[type="checkbox"]:disabled {
+  cursor: default;
+}
+
+body.runic-legacy-theme.theme-light .application.runeforge-app,
+body.runic-legacy-theme.theme-light .application.runic-dialog {
+  --background: var(--color-cool-5-90);
+  --color-text-primary: var(--color-light-2);
+  --color-header-background: rgba(0, 0, 0, 0.5);
+  --color-fieldset-border: var(--color-light-6);
+  --color-form-hint: var(--color-light-5);
+  --color-form-hint-hover: var(--color-light-4);
+  --color-form-label: var(--color-light-4);
+  --color-form-label-hover: var(--color-light-2);
+  --color-select-option-bg: transparent;
+}
+
+body.runic-legacy-theme.theme-light .application.runeforge-app :is(input, select),
+body.runic-legacy-theme.theme-light .application.runic-dialog :is(input, select) {
+  --input-background-color: var(--color-cool-4);
+  --input-border-color: transparent;
+  --input-text-color: var(--color-light-3);
+  --input-placeholder-color: var(--color-light-4);
+}
+
+body.runic-legacy-theme.theme-light .application.runeforge-app .window-content :is(a.button, button),
+body.runic-legacy-theme.theme-light .application.runic-dialog .window-content :is(a.button, button) {
+  --button-background-color: var(--color-cool-5-50);
+  --button-border-color: var(--color-light-5);
+  --button-text-color: var(--color-light-3);
+}
+
+body.runic-legacy-theme.theme-light .application.runeforge-app .window-content :is(a.button, button):disabled,
+body.runic-legacy-theme.theme-light .application.runic-dialog .window-content :is(a.button, button):disabled {
+  --button-background-color: var(--color-cool-5);
+  --button-border-color: transparent;
+  --button-text-color: var(--color-light-5);
+}
+
+body.runic-legacy-theme.theme-light .application.runeforge-app .window-resize-handle,
+body.runic-legacy-theme.theme-light .application.runic-dialog .window-resize-handle {
+  filter: invert(1);
+}
+
+:where(body.runic-legacy-theme .application.runeforge-app, body.runic-legacy-theme .application.runic-dialog) {
+  line-height: 1.25;
+}
+
+body.runic-legacy-theme .application.runeforge-app,
+body.runic-legacy-theme .application.runic-dialog,
+body.runic-legacy-theme .application.runeforge-app :is(button, a.button, input, select, textarea),
+body.runic-legacy-theme .application.runic-dialog :is(button, a.button, input, select, textarea) {
+  --color-shadow-primary: transparent;
+}
+
+:where(body.runic-legacy-theme .application.runeforge-app, body.runic-legacy-theme .application.runic-dialog) button {
+  width: auto;
+  height: var(--button-size, 2em);
+  min-height: var(--button-size, 2em);
+  margin: 0;
+  gap: 0.25rem;
+  font-weight: inherit;
+  line-height: normal;
+}
+
+:where(body.runic-legacy-theme .application.runeforge-app .standard-form, body.runic-legacy-theme .application.runic-dialog .standard-form) button {
+  --button-size: var(--input-height);
+}
+
+:where(body.runic-legacy-theme .application.runeforge-app .standard-form .form-footer, body.runic-legacy-theme .application.runic-dialog .standard-form .form-footer) > button {
+  --button-size: calc(1.25 * var(--input-height));
+}
+
+:where(body.runic-legacy-theme .application.runeforge-app, body.runic-legacy-theme .application.runic-dialog) .standard-form .form-footer > button {
+  min-width: auto;
+}
+
+body.runic-legacy-theme .application.runeforge-app,
+body.runic-legacy-theme .application.runic-dialog {
+  color-scheme: dark;
+}
+
+:where(body.runic-legacy-theme .application.runeforge-app, body.runic-legacy-theme .application.runic-dialog) input[type="file"] {
+  font: inherit;
+}
+
+:where(body.runic-legacy-theme) .application:where(.runeforge-app) textarea,
+:where(body.runic-legacy-theme) .application:where(.runic-dialog) textarea {
+  min-height: 60px;
+  line-height: inherit;
+}
+
+:where(body.runic-legacy-theme) .application:where(.runeforge-app) input[type="range"],
+:where(body.runic-legacy-theme) .application:where(.runic-dialog) input[type="range"] {
+  --range-track-border-color: var(--input-border-color);
+  height: var(--input-height);
+  border-radius: 4px;
+}
+
+:where(body.runic-legacy-theme) .application:where(.runeforge-app) input[type="range"]::-webkit-slider-runnable-track,
+:where(body.runic-legacy-theme) .application:where(.runic-dialog) input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--range-track-color);
+  border: 1px solid var(--range-track-border-color);
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+:where(body.runic-legacy-theme) .application:where(.runeforge-app) input[type="range"]::-moz-range-track,
+:where(body.runic-legacy-theme) .application:where(.runic-dialog) input[type="range"]::-moz-range-track {
+  height: 4px;
+  background: var(--range-track-color);
+  border: 1px solid var(--range-track-border-color);
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+:where(body.runic-legacy-theme) .application:where(.runeforge-app) input[type="range"]::-webkit-slider-thumb,
+:where(body.runic-legacy-theme) .application:where(.runic-dialog) input[type="range"]::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  background: var(--range-thumb-background-color);
+  border: 1px solid var(--range-thumb-border-color);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+:where(body.runic-legacy-theme) .application:where(.runeforge-app) input[type="range"]::-moz-range-thumb,
+:where(body.runic-legacy-theme) .application:where(.runic-dialog) input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: var(--range-thumb-background-color);
+  border: 1px solid var(--range-thumb-border-color);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+body.runic-legacy-theme .application.runeforge-app input[type="range"]:disabled,
+body.runic-legacy-theme .application.runic-dialog input[type="range"]:disabled {
+  filter: grayscale(1);
+}
+
+:where(body.runic-legacy-theme .application.runeforge-app, body.runic-legacy-theme .application.runic-dialog) img:where(:not(figure img)) {
+  border: none;
+  border-radius: 0;
+}
+
+:where(body.runic-legacy-theme .application.runeforge-app, body.runic-legacy-theme .application.runic-dialog) select {
+  cursor: pointer;
+}
+
+:where(body.runic-legacy-theme .application).runeforge-app button > i,
+:where(body.runic-legacy-theme .application).runic-dialog button > i {
+  margin-right: 0;
+}
+
+body.runic-legacy-theme .application.runeforge-app .window-header button.header-control:hover,
+body.runic-legacy-theme .application.runic-dialog .window-header button.header-control:hover {
+  background: var(--button-hover-background-color);
+}
